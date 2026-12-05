@@ -1790,8 +1790,8 @@
       function drawFilter() {
         $("#r-tools").innerHTML = `<div class="filters">
       <select data-f="type" aria-label="Loại phim">${opt("", "Tất cả loại", F.type)}${opt("le", "Phim lẻ", F.type)}${opt("bo", "Phim bộ", F.type)}</select>
-      <select data-f="genre" aria-label="Thể loại">${opt("", "Thể loại", F.genre)}${uniq(genresOf).map(g => opt(g, g, F.genre)).join("")}</select>
-      <select data-f="country" aria-label="Quốc gia">${opt("", "Quốc gia", F.country)}${uniq(m => [m.country]).map(g => opt(g, g, F.country)).join("")}</select>
+      <select data-f="genre" aria-label="Thể loại">${opt("", "Thể loại", F.genre)}${uniq(genresOf).sort((a, b) => a.localeCompare(b, "vi", { sensitivity: "base" })).map(g => opt(g, g, F.genre)).join("")}</select>
+      <select data-f="country" aria-label="Quốc gia">${opt("", "Quốc gia", F.country)}${uniq(m => [m.country]).sort((a, b) => a.localeCompare(b, "vi", { sensitivity: "base" })).map(g => opt(g, g, F.country)).join("")}</select>
       <select data-f="quality" aria-label="Chất lượng">${opt("", "Chất lượng", F.quality)}${["HD", "4K", "8K"].map(g => opt(g, g, F.quality)).join("")}</select>
       <select data-f="year" aria-label="Năm phát hành">${opt("", "Năm phát hành", F.year)}${uniq(m => [m.year]).sort((a, b) => b - a).map(y => opt(y, y, F.year)).join("")}</select>
       <select data-f="sort" aria-label="Sắp xếp">${opt("new", "Mới ra lò", F.sort)}${opt("pop", "Phổ biến", F.sort)}</select></div>`;

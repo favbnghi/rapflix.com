@@ -54,7 +54,7 @@ const MOVIES = [
   },
   {
     yt: "n6BvlDdH84E", trailer: "1pZcWrsqg5E", title: "Opened", year: 2022, min: 6, genre: "Hoạt hình, Hài hước, Kinh dị",
-    desc: "Cậu bé nhân vật chính cực kỳ sợ và từ chối ăn rau. Trong trí tưởng tượng của cậu, những đĩa rau củ ở nhà lẫn ở căn-tin trường học biến thành những 'quái vật' đáng sợ đang rình rập và tấn công mình.",
+    desc: "Cậu bé nhân vật chính cực kỳ sợ và từ chối ăn rau. Trong trí tưởng tượng của cậu, những đĩa rau củ ở nhà lẫn ở căn-tin trường học biến thành những “quái vật” đáng sợ đang rình rập và tấn công mình.",
     credit: "“Opened” © Nathanich Chanttharojwong, Standard YouTube License."
   },
   {
@@ -99,12 +99,12 @@ const MOVIES = [
   },
   {
     trailer: "Sn2ZCxOxsN0", teaser: "Pv9aII3wd5c", title: "Dead-End Job", year: 2026, runtime: "33-44 phút/tập", type: "bo", genre: "Bí ẩn, Kinh dị, Giả tưởng",
-    desc: "Hyuk-jun, một người đàn ông ngoài ba mươi tuổi, tình cờ gặp một công ty môi giới việc làm bí ẩn hứa hẹn công việc bán thời gian 'hoàn hảo' với mức lương cao gấp gần 50 lần bình thường. Tuyệt vọng muốn thoát khỏi khoản nợ ngày càng chồng chất, anh đăng ký công việc bí mật này. Điều bắt đầu như một cơ hội thoát khỏi khó khăn nhanh chóng biến thành cơn ác mộng, kéo anh vào một môi trường làm việc kinh hoàng, địa ngục với những điều anh chưa từng tưởng tượng.",
+    desc: "Hyuk-jun, một người đàn ông ngoài ba mươi tuổi, tình cờ gặp một công ty môi giới việc làm bí ẩn hứa hẹn công việc bán thời gian “hoàn hảo” với mức lương cao gấp gần 50 lần bình thường. Tuyệt vọng muốn thoát khỏi khoản nợ ngày càng chồng chất, anh đăng ký công việc bí mật này. Điều bắt đầu như một cơ hội thoát khỏi khó khăn nhanh chóng biến thành cơn ác mộng, kéo anh vào một môi trường làm việc kinh hoàng, địa ngục với những điều anh chưa từng tưởng tượng.",
     credit: "“Dead-End Job” © Netflix."
   },
   {
     trailer: "v6KNnhkLnnY", teaser: "p8w-mvmIykc", title: "Doctor X: Mafia in White", year: 2026, runtime: "60 phút/tập", type: "bo", genre: "Y tế, Đen tối, Hài kịch đen",
-    desc: "Gye Su-jeong là một bác sĩ phẫu thuật khẳng định giá trị của mình thông qua tài năng phẫu thuật trong một thế giới mà tham nhũng và quan liêu thống trị hệ thống y tế. Thường được gọi là 'con chó điên của phòng mổ', cô đảm nhận những ca bệnh tưởng chừng như không thể vượt qua và vạch trần nạn tham nhũng tại Trung tâm Y tế Seonam thuộc Đại học Guseo danh tiếng.",
+    desc: "Gye Su-jeong là một bác sĩ phẫu thuật khẳng định giá trị của mình thông qua tài năng phẫu thuật trong một thế giới mà tham nhũng và quan liêu thống trị hệ thống y tế. Thường được gọi là “con chó điên của phòng mổ”, cô đảm nhận những ca bệnh tưởng chừng như không thể vượt qua và vạch trần nạn tham nhũng tại Trung tâm Y tế Seonam thuộc Đại học Guseo danh tiếng.",
     credit: "“Doctor X: Mafia in White” © Netflix."
   },
   {
@@ -159,7 +159,7 @@ const MOVIES = [
   },
   {
     yt: "Z4C82eyhwgU", title: "Caminandes 2: Gran Dillama", year: 2013, min: 2, genre: "Hài hước, Thiếu nhi, Gia đình",
-    desc: "Trên thảo nguyên Patagonia rộng lớn, chú lạc đà không bướu Koro phát hiện những bụi cỏ xanh tươi ngon lành nằm ở phía bên kia một hàng rào điện. Nhìn thấy chú tatu (armadillo) dễ dàng chui qua rào mà không hề hấn gì, Koro tìm mọi cách bắt chước theo và liên tục nhận lấy những cú giật điện 'nhớ đời' đầy hài hước.",
+    desc: "Trên thảo nguyên Patagonia rộng lớn, chú lạc đà không bướu Koro phát hiện những bụi cỏ xanh tươi ngon lành nằm ở phía bên kia một hàng rào điện. Nhìn thấy chú tatu (armadillo) dễ dàng chui qua rào mà không hề hấn gì, Koro tìm mọi cách bắt chước theo và liên tục nhận lấy những cú giật điện “nhớ đời” đầy hài hước.",
     credit: "“Caminandes 2: Gran Dillama” © Blender Foundation, studio.blender.org, CC BY 3.0"
   },
   {
@@ -183,7 +183,7 @@ const MOVIES = [
     credit: "“The Ancestral Home” © 17 Production / CJ HK Entertainment."
   },
   {
-    yt: "TnMrrg9ssXA", trailer: "ydaCggwv0Zc", title: "Hem Cut", year: 2022,
+    yt: "TnMrrg9ssXA", trailer: "ydaCggwv0Zc", title: "Hẻm Cụt", year: 2022,
     episodes: [
       { name: "Tập 1 | TIẾNG LÀNH ĐỒN XA", yt: "JHLMP_iQWGo" },
       { name: "Tập 2 | NGƯỜI VĂN MINH", yt: "xPrIFCTHicw" },
@@ -194,7 +194,7 @@ const MOVIES = [
     ],
     totalEps: 5, min: 200, genre: "Hài hước, Tâm lý, Đời sống, Gia đình",
     desc: "Phim nói về cuộc sống, tính cách của nhiều người sống chung tại một con hẻm. Sáu Ngọt (Trấn Thành) làm nghề bán chè, khó tính, nhiều chuyện, hay soi xét người khác.",
-    credit: "“Hem Cut” © Trấn Thành Town / A Tô Film Group."
+    credit: "“Hẻm Cụt” © Trấn Thành Town / A Tô Film Group."
   },
   {
     yt: "oA-BhGNK7qw", trailer: "RT5agCvvDz8", teaser: "rQ5Xa_pXueM", title: "Dad, I'm Sorry", year: 2021,
@@ -209,6 +209,91 @@ const MOVIES = [
     totalEps: 5, min: 128, genre: "Hài hước, Chính kịch, Gia đình",
     desc: "Tại một xóm lao động nghèo tại Sài Gòn, có bốn anh em Giàu, Sang, Phú và Quý. Trong đó, Ba Sang là cha đơn thân, một mình nuôi hai con Quắn và Bù Tọt. Quắn là một YouTuber kiếm tiền từ những lượt xem trên YouTube. Anh ta có sở thích sưu tập những món hàng hiệu đắt tiền. Sống gần nhà cha con ông Sang là bà Cẩm Lệ, chủ một cửa hiệu may đồ. Bà Lệ tỏ ra rất thân thiết với gia đình ông Sang và thường xuyên giúp đỡ họ.",
     credit: "“Dad, I'm Sorry” © Trấn Thành Town / Galaxy Studio / HKFilm."
+  },
+  {
+    yt: "orvlp8ikMsA", title: "Cuc's Uncle", year: 2022, min: 90, genre: "Hài hước, Tâm lý, Gia đình, Tình cảm",
+    desc: "Câu chuyện kể về Dì Hai - là một người mẹ chờ con gái của mình về ăn Tết. Dì Hai sống cùng với đứa em trai của mình, mọi người hay gọi là Cậu Út (Huỳnh Lập thủ vai). Dì Hai hay gọi Cậu Út là Cậu con Cúc. Tuy vai vế là Cậu, nhưng tâm hồn luôn trẻ trung, năng động và có chút tưng tưng. Với mái tóc thề dài đen mượt, cùng với bộ râu lúng phúng, tạo hình của Cậu Út rất lãng tử nhưng đôi khi cũng không kém phần quyến rũ. Bảo (Duy Khánh thủ vai) vừa xem cậu Út là mẹ, vừa xem là ba, vừa xem cậu Út là Cậu và vừa xem là bạn, vì tuổi của cả hai không quá xa nhau. Và cuối cùng, Cúc là ai? Cúc có chịu về hay không? Cúc có lí do gì mà không dám về quê 2 năm qua. “Cậu Út Cậu Con Cúc” sẽ cho khán giả câu trả lời, một câu chuyện vừa hài hước, vừa sâu sắc về tình cảm gia đình trong thời buổi dịch bệnh vào dịp Tết.",
+    credit: "“Cuc's Uncle” © Huỳnh Lập / 17 Production."
+  },
+  {
+    yt: "aw6rLeAo4gk", title: "Cuc's Uncle 2", year: 2023,
+    episodes: [
+      { name: "Tập FULL", yt: "aw6rLeAo4gk" },
+      { name: "Ngoại Truyện", yt: "pFv43WykSWw" }
+    ],
+    min: 99, genre: "Hài hước, Tâm lý, Gia đình, Tình cảm",
+    desc: "Với câu nói “Tết tới, mọi người có bị áp lực khi phải kiếm thật nhiều tiền cho gia đình không?” là câu hỏi không còn của riêng ai nữa.",
+    credit: "“Cuc's Uncle 2” © Huỳnh Lập / 17 Production."
+  },
+  {
+    yt: "eNgBeQqgbKo", title: "Cuc's Uncle 3", year: 2024, min: 138, genre: "Hài hước, Tâm lý, Gia đình, Tình cảm",
+    desc: "Câu chuyện kể về quá trình đi tìm giá trị bản thân của Cậu Út qua việc kiếm nhiều tiền với nhiều chông gai thử thách và vấp ngã. Cuối cùng cậu Út có nhận ra được giá trị của bản thân đối với gia đình hay không, có đủ điều kiện cưới Mợ Thơ hay không khi cả hai đang bị cấm cản. Bộ phim sẽ là tấm gương phản ánh rõ nét tâm lý chung của thể hệ trẻ trên con đường đi tìm giá trị bản thân trong xã hội khắc nghiệt này.",
+    credit: "“Cuc's Uncle 3” © Huỳnh Lập / 17 Production."
+  },
+  {
+    yt: "0DVVomZLJQs", trailer: "QJ1re6OzRR0", title: "Cuc's Uncle 4", year: 2025, min: 117, genre: "Hài hước, Tâm lý, Gia đình, Tình cảm",
+    desc: "Phần 4 của Cậu Út xoay quanh cuộc sống hậu hôn nhân của Cậu Út và Mợ Thơ, tưởng chừng là một kết thúc viên mãn, nhưng không nhờ Sui gia hai bên lục đục, làm dâu không được, ở rể càng khó hơn, mâu thuẫn ngày một gây gắt giữa hai bên gia đình. Bên cạnh đó sự xuất hiện của Du - người yêu của Cúc lại càng cho mọi chuyện vốn rối nay một rối hơn. Với những sự thật khủng khiếp đằng sau chàng trai này cũng sẽ tạo nhiều bất ngờ cho người xem.",
+    credit: "“Cuc's Uncle 4” © Huỳnh Lập / 17 Production."
+  },
+  {
+    yt: "aw6rLeAo4gk", trailer: "qhgo0r0WBVY", title: "Cuc's Uncle 5", year: 2025, min: 155, genre: "Hài hước, Tâm lý, Gia đình, Tình cảm",
+    desc: "Cuộc sống hôn nhân có phần “bừa bộn” của cậu Út có thể cải thiện được chút nào không sau nhiều biến cố của gia đình. Sự chào đời của đứa bé cũng làm nên bao phiền toái của Cậu Út khi quá nhiều ý kiến xung quanh chỉ dạy Cậu và Mợ cách nuôi con. Từ đó Cậu Út phải thực hiện một “kế hoạch” mong tìm được nhiều tiền để có cuộc sống tốt hơn cho đứa con đầu lòng của mình.",
+    credit: "“Cuc's Uncle 5” © Huỳnh Lập / 17 Production."
+  },
+  {
+    yt: "kwYGEaZxrDc", trailer: "RT5agCvvDz8", title: "Gia đình Cục Súc", year: 2021,
+    episodes: [
+      { name: "Tập 1", yt: "cVXTzkdGN90" },
+      { name: "Tập 2", yt: "SWhv1p1_uUg" },
+      { name: "Tập 3", yt: "W409CXA8Drw" },
+      { name: "Tập 4", yt: "65okDAm3IwM" },
+      { name: "Tập 5", yt: "xr_9RpBf6bw" },
+      { name: "Tập 6", yt: "MnotadcASzw" },
+      { name: "Tập 7", yt: "_obcYLJFe6o" },
+      { name: "Tập 8", yt: "v48mivx0YpY" },
+      { name: "Tập 9", yt: "To_2DTAmcCo" },
+      { name: "Tập 10", yt: "tGHA3McpW20" },
+      { name: "Tập 11", yt: "sNCNDxOdcAU" },
+      { name: "Tập FULL", yt: "kwYGEaZxrDc" }
+    ],
+    totalEps: 11, min: 341, genre: "Hài hước, Đời sống, Gia đình",
+    desc: "GIA ĐÌNH CỤC SÚC xoay quanh gia đình ông Bảy Cục (Võ Tấn Phát) là một ông chú khó tính, có vợ là bà Bảy Súc (Minh Dự) và có hai đứa con gái Ngọc Quạu & Ngọc Quọ (Ngọc Phước & Ngọc Hoa). Gia đình Bảy Cục là hộ nghèo, kinh doanh nhỏ trên một vựa ve chai cũng nhỏ nằm ven thành thị. Điểm đặc biệt của gia đình này là rất hay quạu, cái gì cũng quạu mà quạu thì hay chửi. Với sự quạu quọ bất bình thường của những thành viên trong gia đình công thêm sự tập trung ồn ào của vựa ve chai nên gia đình ông bà Bảy luôn đón nhận những chuyện bất thường.",
+    credit: "“Gia đình Cục Súc” © Võ Tấn Phát."
+  },
+  {
+    yt: "CuwAafEPe40", trailer: "sqvOmjbE53c", title: "Gia đình Cục Súc đón Tết 2026", year: 2026, min: 137, genre: "Hài hước, Đời sống, Gia đình",
+    desc: "GIA ĐÌNH CỤC SÚC xoay quanh gia đình ông Bảy Cục (Võ Tấn Phát) là một ông chú khó tính, có vợ là bà Bảy Súc (Minh Dự) và có hai đứa con gái Ngọc Quạu & Ngọc Quọ (Ngọc Phước & Ngọc Hoa). Gia đình Bảy Cục là hộ nghèo, kinh doanh nhỏ trên một vựa ve chai cũng nhỏ nằm ven thành thị. Điểm đặc biệt của gia đình này là rất hay quạu, cái gì cũng quạu mà quạu thì hay chửi. Với sự quạu quọ bất bình thường của những thành viên trong gia đình công thêm sự tập trung ồn ào của vựa ve chai nên gia đình ông bà Bảy luôn đón nhận những chuyện bất thường.",
+    credit: "“Gia đình Cục Súc đón Tết 2026” © Võ Tấn Phát."
+  },
+  {
+    yt: "b8ht8FzcBKc", title: "Gia đình Cục Súc 2", year: 2022, min: 117, genre: "Hài hước, Đời sống, Gia đình",
+    desc: "GIA ĐÌNH CỤC SÚC xoay quanh gia đình ông Bảy Cục (Võ Tấn Phát) là một ông chú khó tính, có vợ là bà Bảy Súc (Minh Dự) và có hai đứa con gái Ngọc Quạu & Ngọc Quọ (Ngọc Phước & Ngọc Hoa). Gia đình Bảy Cục là hộ nghèo, kinh doanh nhỏ trên một vựa ve chai cũng nhỏ nằm ven thành thị. Điểm đặc biệt của gia đình này là rất hay quạu, cái gì cũng quạu mà quạu thì hay chửi. Với sự quạu quọ bất bình thường của những thành viên trong gia đình công thêm sự tập trung ồn ào của vựa ve chai nên gia đình ông bà Bảy luôn đón nhận những chuyện bất thường.",
+    credit: "“Gia đình Cục Súc 2” © Võ Tấn Phát."
+  },
+  {
+    yt: "jV4itYTI8wo", title: "Gia đình Cục Súc 3", year: 2022, min: 137, genre: "Hài hước, Đời sống, Gia đình",
+    desc: "GIA ĐÌNH CỤC SÚC xoay quanh gia đình ông Bảy Cục (Võ Tấn Phát) là một ông chú khó tính, có vợ là bà Bảy Súc (Minh Dự) và có hai đứa con gái Ngọc Quạu & Ngọc Quọ (Ngọc Phước & Ngọc Hoa). Gia đình Bảy Cục là hộ nghèo, kinh doanh nhỏ trên một vựa ve chai cũng nhỏ nằm ven thành thị. Điểm đặc biệt của gia đình này là rất hay quạu, cái gì cũng quạu mà quạu thì hay chửi. Với sự quạu quọ bất bình thường của những thành viên trong gia đình công thêm sự tập trung ồn ào của vựa ve chai nên gia đình ông bà Bảy luôn đón nhận những chuyện bất thường.",
+    credit: "“Gia đình Cục Súc 3” © Võ Tấn Phát."
+  },
+  {
+    yt: "enLK4lIgB0s", teaser: "o5GIAAu0nto", title: "Gia đình Cục Súc đón Tết", year: 2022, min: 137, genre: "Hài hước, Đời sống, Gia đình",
+    desc: "GIA ĐÌNH CỤC SÚC xoay quanh gia đình ông Bảy Cục (Võ Tấn Phát) là một ông chú khó tính, có vợ là bà Bảy Súc (Minh Dự) và có hai đứa con gái Ngọc Quạu & Ngọc Quọ (Ngọc Phước & Ngọc Hoa). Gia đình Bảy Cục là hộ nghèo, kinh doanh nhỏ trên một vựa ve chai cũng nhỏ nằm ven thành thị. Điểm đặc biệt của gia đình này là rất hay quạu, cái gì cũng quạu mà quạu thì hay chửi. Với sự quạu quọ bất bình thường của những thành viên trong gia đình công thêm sự tập trung ồn ào của vựa ve chai nên gia đình ông bà Bảy luôn đón nhận những chuyện bất thường.",
+    credit: "“Gia đình Cục Súc đón Tết” © Võ Tấn Phát."
+  },
+  {
+    yt: "U3ScHadoJ_U", trailer: "gRK6oVDrjP0", title: "Gia đình Cục Súc đón Tết 2", year: 2024, min: 76, genre: "Hài hước, Đời sống, Gia đình",
+    desc: "GIA ĐÌNH CỤC SÚC xoay quanh gia đình ông Bảy Cục (Võ Tấn Phát) là một ông chú khó tính, có vợ là bà Bảy Súc (Minh Dự) và có hai đứa con gái Ngọc Quạu & Ngọc Quọ (Ngọc Phước & Ngọc Hoa). Gia đình Bảy Cục là hộ nghèo, kinh doanh nhỏ trên một vựa ve chai cũng nhỏ nằm ven thành thị. Điểm đặc biệt của gia đình này là rất hay quạu, cái gì cũng quạu mà quạu thì hay chửi. Với sự quạu quọ bất bình thường của những thành viên trong gia đình công thêm sự tập trung ồn ào của vựa ve chai nên gia đình ông bà Bảy luôn đón nhận những chuyện bất thường.",
+    credit: "“Gia đình Cục Súc đón Tết 2” © Võ Tấn Phát."
+  },
+  {
+    trailer: "EX6clvId19s", teaser: "VweAKEjYw8c", title: "Mai", year: 2024, min: 131, genre: "Tình cảm, Tâm lý",
+    desc: "Mai là một cô gái sinh ra trong một gia đình bất hạnh, cô đã từng trải qua một bi kịch không thể kinh khủng hơn. Khi đang ở độ tuổi đẹp nhất của một người con gái, Mai phải làm đủ mọi việc để kiếm tiền hòng tồn tại giữa thành phố hoa lệ. Từ đây, số phận đưa đẩy khiến cô trở thành một cô gái mát-xa. Tất nhiên, khác với những người đồng nghiệp, Mai chỉ “bán nghệ chứ không bán thân”. Tuy nhiên, công việc này vẫn khiến cô chịu nhiều điều tiếng khi bị xem như gái bán hoa. Cuộc đời Mai bất ngờ rẽ sang hướng khác khi cô gặp Trùng Dương – gã hàng xóm có biệt danh là Sâu sống đối diện căn phòng trọ của cô. Trái ngược với Mai, Dương lại là chàng công tử sinh ra ở vạch đích, chuyển ra ngoài sống chỉ để tìm kiếm cảm hứng sáng tác theo đam mê của mình. Anh sống cuộc đời phóng túng, là tay “sát gái” và quyết tâm chiếm lấy Mai sau một lời thách đố với tay bạn thân.",
+    credit: "“Mai” © Trấn Thành Town / CJ HK Entertainment."
+  },
+  {
+    trailer: "0H368WGBb_I", title: "Bunnie!!", year: 2026, min: 127, genre: "Lãng mạn, Giật gân, Chính kịch",
+    desc: "Hải Linh là một nữ người dẫn chương trình nổi tiếng của talk show về tình yêu Chị bờ vai, gây thiện cảm với công chúng nhờ hình ảnh dịu dàng và những lời khuyên tỉnh táo dành cho các tâm hồn lạc lối. Trong chương trình, cô là biểu tượng của sự thấu hiểu và cân bằng trong các mối quan hệ, còn ngoài đời thì cô có một cuộc hôn nhân viên mãn với Thế Phong – một doanh nhân thành đạt, luôn thể hiện tình yêu và sự ủng hộ dành cho cô. Thế nhưng, biến cố bắt đầu ập đến khi Nhật Hạ xuất hiện với tư cách khách mời trong chương trình. Câu chuyện tình yêu đầy uẩn khúc, rối ren của Hạ với Trần Trung Kim không chỉ gây chấn động trường quay mà còn vô tình chạm đến những bí mật trong chính cuộc sống của Hải Linh. Từ một người quen đứng ở vị trí tư vấn, Hải Linh dần bị kéo vào vòng xoáy của sự thật, từ đây cô buộc phải đối diện với những sự thật ngỡ ngàng có thể làm lung lay mọi niềm tin mà cô từng nắm giữ.",
+    credit: "“Bunnie!!” © Trấn Thành Town / Galaxy Studio / HKFilm."
   },
   // <<< HẾT DANH SÁCH PHIM (dòng dưới là dấu đóng danh sách, đừng xóa) >>>
 ];
@@ -230,6 +315,11 @@ const EXTRA = {
   "Agent 327: Operation Barbershop": { country: "Hà Lan", type: "le", score: 6.9 }, "Caminandes 3: Llamigos": { country: "Hà Lan", type: "le", score: 6.9 }, "Glass Half ": { country: "Hà Lan", type: "le", score: 6.9 },
   "Tantara": { country: "Hàn Quốc", type: "bo" }, "Boyfriend on Demand": { country: "Hàn Quốc", type: "bo", score: 7.3 }, "Perfect Crown": { country: "Hàn Quốc", type: "bo", score: 7.8 },
   "The Ancestral Home": { country: "Việt Nam", type: "le", score: 6.8 }, "Hem Cut": { country: "Việt Nam", type: "bo" }, "Dad, I'm Sorry": { country: "Việt Nam", type: "bo", score: 6.6 },
+  "Cuc's Uncle": { country: "Việt Nam", type: "le" }, "Cuc's Uncle 2": { country: "Việt Nam", type: "le" }, "Cuc's Uncle 3": { country: "Việt Nam", type: "le" },
+  "Cuc's Uncle 4": { country: "Việt Nam", type: "le" }, "Cuc's Uncle 5": { country: "Việt Nam", type: "le" }, "Bunnie!!": { country: "Việt Nam", type: "le", score: 5.6 },
+  "Mai": { country: "Việt Nam", type: "le", score: 6.9 }, "Gia đình Cục Súc": { country: "Việt Nam", type: "bo" }, "Gia đình Cục Súc đón Tết 2026": { country: "Việt Nam", type: "le" },
+  "Gia đình Cục Súc 2": { country: "Việt Nam", type: "le" }, "Gia đình Cục Súc 3": { country: "Việt Nam", type: "le" }, "Gia đình Cục Súc đón Tết": { country: "Việt Nam", type: "le" },
+  "Gia đình Cục Súc đón Tết 2": { country: "Việt Nam", type: "le" },
 };
 
 // =====================================================================
@@ -250,6 +340,11 @@ const VI_TITLES = {
   "The Ancestral Home": "Nhà Gia Tiên",
   "Boyfriend on Demand": "Bạn trai theo yêu cầu",
   "Perfect Crown": "Phu Nhân Đại Quân Thế Kỉ 21",
-  "Hem Cut": "Hẻm Cụt",
   "Dad, I'm Sorry": "Bố Già",
+  "Cuc's Uncle": "Cậu Út cậu con Cúc",
+  "Cuc's Uncle 2": "Cậu Út cậu con Cúc 2",
+  "Cuc's Uncle 3": "Cậu Út cậu con Cúc 3",
+  "Cuc's Uncle 4": "Cậu Út cậu con Cúc 4",
+  "Cuc's Uncle 5": "Cậu Út cậu con Cúc 5",
+  "Bunnie!!": "Thỏ ơi!!",
 };

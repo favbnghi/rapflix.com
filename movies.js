@@ -177,9 +177,33 @@ const MOVIES = [
     desc: "Lấy bối cảnh một chế độ quân chủ lập hiến thế kỷ 21 , Seong Hui-ju là một người thừa kế giàu có của một tập đoàn chaebol, người tìm cách vượt qua sự kỳ thị xã hội về thân phận thường dân, chưa kết hôn của mình bằng cách đề nghị một hợp đồng hôn nhân với Đại hoàng tử I-an. Trong khi I-an phải đối mặt với áp lực chính trị từ Thái hậu Yoon Yi-rang để kết hôn và dập tắt những tin đồn về tham vọng lên ngôi của mình, cuộc hôn nhân của anh với Hui-ju vấp phải sự phản đối dữ dội từ hoàng gia, Thủ tướng Min Jeong-woo và công chúng hoài nghi. Khi cặp đôi phải vượt qua những nghi thức cung đình cứng nhắc và những lời đe dọa về thể chất nhắm vào Hui-ju, liên minh giao dịch của họ dần dần biến thành một mối tình lãng mạn thực sự, tập trung vào cuộc đấu tranh chung của họ để phá bỏ các hệ thống phân cấp xã hội và bảo vệ lẫn nhau khỏi những ràng buộc của thể chế.",
     credit: "“Perfect Crown” © Netflix."
   },
+  {
+    trailer: "hXGozmNBwt4", teaser: "IwS0d1KPgy8", title: "The Ancestral Home", year: 2025, min: 117, genre: "Hài hước, Tâm linh, Chính kịch",
+    desc: "Phim xoay quanh gia đình họ Huỳnh với nghề bán bánh xèo truyền thống. Cô cháu gái Mỹ Tiên chào đời ngay khi cha cô rời khỏi trần thế. Lớn lên trong bầu không khí u uất của một ngôi nhà nặng gánh quá khứ, Mỹ Tiên tiếp tục đối diện với nỗi đau khi anh trai Gia Minh – niềm hy vọng của dòng họ, cũng bất ngờ ra đi trong một vụ tai nạn. Sống trong một gia tộc trọng nam khinh nữ, Mỹ Tiên bị bủa vây bởi những lời dị nghị, rằng cô là nguyên nhân gây nên cái chết của cha và anh.",
+    credit: "“The Ancestral Home” © 17 Production / CJ HK Entertainment."
+  },
+  {
+    yt: "TnMrrg9ssXA", trailer: "ydaCggwv0Zc", title: "Hem Cut", year: 2022,
+    episode: [
+      { title: "Tập 1 | TIẾNG LÀNH ĐỒN XA", yt: "JHLMP_iQWGo" }, { title: "Tập 2 | NGƯỜI VĂN MINH", yt: "xPrIFCTHicw" }, { title: "Tập 3 | GIA ĐÌNH, GIA ĐÌNH", yt: "vLfB38iI2lA" }, { title: "Tập 4 | THẾ GIỚI TRÊN MÔI", yt: "YBN6_nKStZg" }, { title: "Tập 5 | TRANH THỦ YÊU THƯƠNG", yt: "l3LpC22F2Ww" }, { title: "Tập FULL", yt: "TnMrrg9ssXA" },
+    ], 
+    totalEps: 5, min: 200, genre: "Hài hước, Tâm lý, Đời sống, Gia đình", 
+    desc: "Phim nói về cuộc sống, tính cách của nhiều người sống chung tại một con hẻm. Sáu Ngọt (Trấn Thành) làm nghề bán chè, khó tính, nhiều chuyện, hay soi xét người khác.",
+    credit: "“Hem Cut” © METUB Network."
+  },
+  {
+    yt: "oA-BhGNK7qw", trailer: "RT5agCvvDz8", teaser: "rQ5Xa_pXueM", title: "Dad, I'm Sorry", year: 2021,
+    episode: [
+      { title: "Tập 1", yt: "Lz8nvVp3MNE" }, { title: "Tập 2", yt: "UYgH1TJGXGU" }, { title: "Tập 3", yt: "q3GTCsRLzhA" }, { title: "Tập 4", yt: "idOvtFZ7I4U" }, { title: "Tập 5", yt: "RoxTuNvji3Q" }, { title: "Tập FULL", yt: "oA-BhGNK7qw" },
+    ], 
+    totalEps: 5, min: 128, genre: "Hài hước, Chính kịch, Gia đình", 
+    desc: "Tại một xóm lao động nghèo tại Sài Gòn, có bốn anh em Giàu, Sang, Phú và Quý. Trong đó, Ba Sang là cha đơn thân, một mình nuôi hai con Quắn và Bù Tọt. Quắn là một YouTuber kiếm tiền từ những lượt xem trên YouTube. Anh ta có sở thích sưu tập những món hàng hiệu đắt tiền. Sống gần nhà cha con ông Sang là bà Cẩm Lệ, chủ một cửa hiệu may đồ. Bà Lệ tỏ ra rất thân thiết với gia đình ông Sang và thường xuyên giúp đỡ họ.",
+    credit: "“Dad, I'm Sorry” © Trấn Thành Town / Galaxy Studio / HKFilm."
+  },
   // <<< HẾT DANH SÁCH PHIM (dòng dưới là dấu đóng danh sách, đừng xóa) >>>
 ];
 
+// =====================================================================
 // Thông tin thêm cho từng phim (theo tên). Muốn sửa thì sửa ở đây hoặc ghi thẳng vào khối phim.
 // Trường dùng được: country, quality ("HD" | "4K" | "8K"), type ("le" | "bo"), pop (số), added ("2026-11-30"),
 // critic: { score: 8.1, source: "IMDb", url: "https://..." }  <- điểm từ trang uy tín, tự điền theo nguồn thật
@@ -195,4 +219,27 @@ const EXTRA = {
   "Sprite Fright": { country: "Hà Lan", type: "le", score: 7.5 }, "Coffee Run": { country: "Hà Lan", type: "le", score: 7.1 }, "The Daily Dweebs": { country: "Hà Lan", type: "le", score: 6.4, quality: "8K" },
   "Agent 327: Operation Barbershop": { country: "Hà Lan", type: "le", score: 6.9 }, "Caminandes 3: Llamigos": { country: "Hà Lan", type: "le", score: 6.9 }, "Glass Half ": { country: "Hà Lan", type: "le", score: 6.9 },
   "Tantara": { country: "Hàn Quốc", type: "bo" }, "Boyfriend on Demand": { country: "Hàn Quốc", type: "bo", score: 7.3 }, "Perfect Crown": { country: "Hàn Quốc", type: "bo", score: 7.8 },
+  "The Ancestral Home": { country: "Việt Nam", type: "le", score: 6.8 }, "Hem Cut": { country: "Việt Nam", type: "bo" }, "Dad, I'm Sorry": { country: "Việt Nam", type: "bo", score: 6.6 },
+};
+
+// =====================================================================
+// Tên tiếng Việt: KHÓA bên trái phải giống HỆT "title" của phim trong danh sách.
+// Đây là bản dịch sát nghĩa do mình gợi ý, KHÔNG phải tên chính thức.
+// Hãy sửa theo tên của đơn vị phát hành (ví dụ tên trên Netflix Việt Nam).
+// Phim nào để trống hoặc không có ở đây thì chỉ hiện tên gốc.
+// Muốn đặt riêng cho một phim: thêm viTitle: "Tên Việt" ngay trong khối phim đó.
+const VI_TITLES = {
+  "Love Untangled": "Gỡ Rối Tình Yêu",
+  "When Life Gives You Tangerines": "Khi cuộc đời cho bạn quả quýt",
+  "The Great Flood": "Đại Hồng Thủy",
+  "If Wishes Could Kill": "Điều Ước Đoạt Mạng",
+  "Dead-End Job": "Việc Ma, Lương Quái",
+  "Doctor X: Mafia in White": "Bác sĩ X: Mafia Áo Trắng",
+  "Teach You a Lesson": "Bài học đáng đời",
+  "100 Days of Deception": "100 Ngày Lừa Dối",
+  "The Ancestral Home": "Nhà Gia Tiên",
+  "Boyfriend on Demand": "Bạn trai theo yêu cầu",
+  "Perfect Crown": "Phu Nhân Đại Quân Thế Kỉ 21",
+  "Hem Cut": "Hẻm Cụt",
+  "Dad, I'm Sorry": "Bố Già",
 };

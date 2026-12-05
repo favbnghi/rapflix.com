@@ -184,19 +184,29 @@ const MOVIES = [
   },
   {
     yt: "TnMrrg9ssXA", trailer: "ydaCggwv0Zc", title: "Hem Cut", year: 2022,
-    episode: [
-      { title: "Tập 1 | TIẾNG LÀNH ĐỒN XA", yt: "JHLMP_iQWGo" }, { title: "Tập 2 | NGƯỜI VĂN MINH", yt: "xPrIFCTHicw" }, { title: "Tập 3 | GIA ĐÌNH, GIA ĐÌNH", yt: "vLfB38iI2lA" }, { title: "Tập 4 | THẾ GIỚI TRÊN MÔI", yt: "YBN6_nKStZg" }, { title: "Tập 5 | TRANH THỦ YÊU THƯƠNG", yt: "l3LpC22F2Ww" }, { title: "Tập FULL", yt: "TnMrrg9ssXA" },
-    ], 
-    totalEps: 5, min: 200, genre: "Hài hước, Tâm lý, Đời sống, Gia đình", 
+    episodes: [
+      { name: "Tập 1 | TIẾNG LÀNH ĐỒN XA", yt: "JHLMP_iQWGo" },
+      { name: "Tập 2 | NGƯỜI VĂN MINH", yt: "xPrIFCTHicw" },
+      { name: "Tập 3 | GIA ĐÌNH, GIA ĐÌNH", yt: "vLfB38iI2lA" },
+      { name: "Tập 4 | THẾ GIỚI TRÊN MÔI", yt: "YBN6_nKStZg" },
+      { name: "Tập 5 | TRANH THỦ YÊU THƯƠNG", yt: "l3LpC22F2Ww" },
+      { name: "Tập FULL", yt: "TnMrrg9ssXA" }
+    ],
+    totalEps: 5, min: 200, genre: "Hài hước, Tâm lý, Đời sống, Gia đình",
     desc: "Phim nói về cuộc sống, tính cách của nhiều người sống chung tại một con hẻm. Sáu Ngọt (Trấn Thành) làm nghề bán chè, khó tính, nhiều chuyện, hay soi xét người khác.",
-    credit: "“Hem Cut” © METUB Network."
+    credit: "“Hem Cut” © Trấn Thành Town / A Tô Film Group."
   },
   {
     yt: "oA-BhGNK7qw", trailer: "RT5agCvvDz8", teaser: "rQ5Xa_pXueM", title: "Dad, I'm Sorry", year: 2021,
-    episode: [
-      { title: "Tập 1", yt: "Lz8nvVp3MNE" }, { title: "Tập 2", yt: "UYgH1TJGXGU" }, { title: "Tập 3", yt: "q3GTCsRLzhA" }, { title: "Tập 4", yt: "idOvtFZ7I4U" }, { title: "Tập 5", yt: "RoxTuNvji3Q" }, { title: "Tập FULL", yt: "oA-BhGNK7qw" },
-    ], 
-    totalEps: 5, min: 128, genre: "Hài hước, Chính kịch, Gia đình", 
+    episodes: [
+      { name: "Tập 1", yt: "Lz8nvVp3MNE" },
+      { name: "Tập 2", yt: "UYgH1TJGXGU" },
+      { name: "Tập 3", yt: "q3GTCsRLzhA" },
+      { name: "Tập 4", yt: "idOvtFZ7I4U" },
+      { name: "Tập 5", yt: "RoxTuNvji3Q" },
+      { name: "Tập FULL", yt: "oA-BhGNK7qw" }
+    ],
+    totalEps: 5, min: 128, genre: "Hài hước, Chính kịch, Gia đình",
     desc: "Tại một xóm lao động nghèo tại Sài Gòn, có bốn anh em Giàu, Sang, Phú và Quý. Trong đó, Ba Sang là cha đơn thân, một mình nuôi hai con Quắn và Bù Tọt. Quắn là một YouTuber kiếm tiền từ những lượt xem trên YouTube. Anh ta có sở thích sưu tập những món hàng hiệu đắt tiền. Sống gần nhà cha con ông Sang là bà Cẩm Lệ, chủ một cửa hiệu may đồ. Bà Lệ tỏ ra rất thân thiết với gia đình ông Sang và thường xuyên giúp đỡ họ.",
     credit: "“Dad, I'm Sorry” © Trấn Thành Town / Galaxy Studio / HKFilm."
   },

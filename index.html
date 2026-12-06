@@ -380,7 +380,34 @@
       background: var(--pink);
       color: var(--pink-ink);
       font-size: 12px;
-      font-weight: 600
+      font-weight: 600;
+
+      /* Nút yêu thích trên poster */
+      .card-fav {
+        position: absolute;
+        top: 9px;
+        right: 9px;
+        z-index: 5;
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, .2);
+        border-radius: 50%;
+        background: rgba(15, 17, 26, .8);
+        color: white;
+        font-size: 21px;
+        cursor: pointer;
+        transition: .2s;
+      }
+
+      .card-fav.on {
+        color: var(--pink);
+      }
+
+      .card-fav:hover {
+        transform: scale(1.12);
+      }
     }
 
     .play {
@@ -1465,15 +1492,46 @@
     }
 
     function cardHTML(i, k) {
-      const m = MOVIES[i];
-      if (k === "full" && !m.yt) k = m.trailer ? "trailer" : (m.teaser ? "teaser" : "full");
-      const id = k === "full" ? m.yt : (m[k] || m.yt);
-      return `<button class="card" data-i="${i}" data-k="${k}">
-    <div class="thumb">${id ? `<img src="${hq(id)}" alt="" loading="lazy" onerror="this.remove()">` : ""}
-      ${k === "full" ? "" : `<span class="tag">${KINDS[k]}</span>`}
-      <span class="play"><i>${PLAY}</i></span>
-      <div class="cap"><b>${esc(m.title)}</b><span>${meta(m)}</span></div>
-    </div></button>`;
+      function cardHTML(i, k) {
+        const m = MOVIES[i];
+
+        if (k === "full" && !m.yt)
+          k = m.trailer ? "trailer" : (m.teaser ? "teaser" : "full");
+
+        const id = k === "full" ? m.yt : (m[k] || m.yt);
+
+        const isFav = !!(
+          window.RF &&
+          window.RF.data().fav.includes(movieKey(m))
+        );
+
+        return `
+    <button class="card" data-i="${i}" data-k="${k}">
+      <div class="thumb">
+
+        ${id ? `<img src="${hq(id)}" alt="" loading="lazy" onerror="this.remove()">` : ""}
+
+        <span
+          class="card-fav ${isFav ? "on" : ""}"
+          data-card-fav="${i}"
+          role="button"
+          tabindex="0"
+          aria-label="Yêu thích"
+          aria-pressed="${isFav}"
+        >${isFav ? "♥" : "♡"}</span>
+
+        ${k === "full" ? "" : `<span class="tag">${KINDS[k]}</span>`}
+
+        <span class="play"><i>${PLAY}</i></span>
+
+        <div class="cap">
+          <b>${esc(m.title)}</b>
+          <span>${meta(m)}</span>
+        </div>
+
+      </div>
+    </button>`;
+      }
     }
 
     function renderRows() {
@@ -1862,6 +1920,83 @@
         if (d && confirm("Xóa bình luận này?")) { try { await cloud.delComment(movieKey(MOVIES[cur]), d.dataset.cdel); renderComments(); } catch (x) { msg.textContent = x.message; } }
       });
       window.RF = { get cloud() { return cloud; }, get cu() { return cu; }, get me() { return me; }, isAdmin, uid, data, save, av, openAcct, after, SAMPLES, ADMIN };
+      // ===== XEM GẦN ĐÂY =====
+
+      // Lưu phim vừa mở
+      const _openMovieRecent = openMovie;
+
+      openMovie = function (i, k) {
+        const d = data();
+        const key = movieKey(MOVIES[i]);
+
+        d.recent = [
+          key,
+          ...(d.recent || []).filter(x => x !== key)
+        ].slice(0, 12);
+
+        save(d);
+        _openMovieRecent(i, k);
+      };
+
+      // Hiển thị hàng Xem gần đây
+      const _renderRowsRecent = renderRows;
+
+      renderRows = function () {
+        _renderRowsRecent();
+
+        const recent = data().recent || [];
+
+        const items = recent
+          .map(key => MOVIES.findIndex(m => movieKey(m) === key))
+          .filter(i => i >= 0);
+
+        if (!items.length) return;
+
+        $("#rows").insertAdjacentHTML(
+          "afterbegin",
+          `<section class="row" id="recent">
+      <h2>Tiếp tục khám phá</h2>
+      <button class="arrow l" data-dir="-1"
+        aria-label="Cuộn trái">‹</button>
+      <div class="rail">
+        ${items.map(i => cardHTML(i, "full")).join("")}
+      </div>
+      <button class="arrow r" data-dir="1"
+        aria-label="Cuộn phải">›</button>
+    </section>`
+        );
+      };
+      // ===== YÊU THÍCH TRỰC TIẾP TRÊN POSTER =====
+      document.addEventListener("click", e => {
+        const btn = e.target.closest("[data-card-fav]");
+        if (!btn) return;
+
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        const i = Number(btn.dataset.cardFav);
+        const m = MOVIES[i];
+        const k = movieKey(m);
+
+        const d = RF.data();
+        const on = d.fav.includes(k);
+
+        d.fav = on
+          ? d.fav.filter(x => x !== k)
+          : [...d.fav, k];
+
+        RF.save(d);
+
+        document.querySelectorAll(
+          `[data-card-fav="${i}"]`
+        ).forEach(b => {
+          b.textContent = on ? "♡" : "♥";
+          b.classList.toggle("on", !on);
+          b.setAttribute("aria-pressed", String(!on));
+        });
+
+        renderSave();
+      }, true);
 
       // ---- kết nối máy chủ (nếu có)
       function useCloud(c) {

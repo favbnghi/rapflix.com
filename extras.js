@@ -12,6 +12,10 @@ const $x = s => document.querySelector(s);
 // ---------- CSS ----------
 document.head.insertAdjacentHTML("beforeend", `<style id="rf-x">
 .vi{display:block;font:italic 12px/1.3 var(--body);color:#ffd6e0}
+.card{align-self:start}
+.ctitle{padding:8px 2px 0}
+.ctitle b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:600 15px/1.35 var(--body);color:var(--text)}
+.ctitle .vi{display:block;font:italic 13px/1.3 var(--body);color:var(--muted);margin-top:1px}
 .vi-h{font:600 clamp(16px,2.4vw,22px)/1.3 var(--body);color:#ffd6e0;margin:-4px 0 10px}
 .vi-m{display:block;font:italic 500 14px/1.3 var(--body);color:var(--pink);margin-top:2px}
 .rail.two{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:clamp(190px,21vw,300px);gap:12px 10px}
@@ -79,8 +83,10 @@ theme((() => { try { return localStorage.getItem("rf_theme") === "light" ? "ligh
 const vi = m => m.viTitle || (typeof VI_TITLES !== "undefined" && VI_TITLES[m.title]) || "";
 const _ch = cardHTML;
 cardHTML = function (i, k) {
+  // tên phim (Anh + Việt) nằm DƯỚI ảnh, bỏ dòng năm, số phút, thể loại (chi tiết chỉ hiện khi mở phim)
   const h = _ch(i, k), v = vi(MOVIES[i]);
-  return v ? h.replace(/(<div class="cap"><b>[^<]*<\/b>)/, (s) => s + '<em class="vi">' + esc(v) + "</em>") : h;
+  return h.replace(/<div class="cap"><b>([^<]*)<\/b><span>[^<]*<\/span><\/div>\s*<\/div>\s*<\/button>/,
+    (s, t) => '</div><div class="ctitle"><b>' + t + "</b>" + (v ? '<em class="vi">' + esc(v) + "</em>" : "") + "</div></button>");
 };
 const _rb = renderBillboard;
 renderBillboard = function () { _rb(); const h = $x("#billboard h1"); if (!h) return; const i = MOVIES.findIndex(m => m.title === h.textContent); const v = i >= 0 ? vi(MOVIES[i]) : ""; if (v) h.insertAdjacentHTML("afterend", '<div class="vi-h">' + esc(v) + "</div>"); };
@@ -214,7 +220,7 @@ async function renderCmts() {
   const tok = ++tok2, key = movieKey(MOVIES[cur]), cu = RF.cu;
   const form = !cu ? '<p class="note">Hãy <button type="button" class="linkbtn" id="cLogin">đăng nhập</button> để bình luận.</p>'
     : !cu.verified ? '<p class="note">Cần xác minh email để bình luận (bấm link trong email Firebase gửi cho bạn, nhớ xem mục Spam). <button type="button" class="chip2" id="cResend">Gửi lại email</button> <button type="button" class="chip2" id="cVerified">Tôi đã xác minh</button></p>'
-    : '<form id="cForm2" data-parent=""><textarea name="t" maxlength="500" rows="2" placeholder="Viết bình luận (tối đa 500 ký tự, không chèn link)" aria-label="Bình luận" required></textarea><button class="btn main" type="submit">Gửi</button></form>';
+      : '<form id="cForm2" data-parent=""><textarea name="t" maxlength="500" rows="2" placeholder="Viết bình luận (tối đa 500 ký tự, không chèn link)" aria-label="Bình luận" required></textarea><button class="btn main" type="submit">Gửi</button></form>';
   box.innerHTML = "<h4>Bình luận</h4>" + form + '<div id="cMsg2" class="note"></div><div id="cList2"><p class="note">Đang tải bình luận…</p></div>';
   try {
     if (!await ensureFB()) throw 0;
@@ -274,9 +280,11 @@ cm.addEventListener("click", async e => {
   const rp = g("[data-report]");
   if (rp) {
     const c = (cm._all || []).find(x => x.id === rp.dataset.report); const reason = (prompt("Lý do báo cáo (ví dụ: spam, quảng cáo, xúc phạm, spoil):", "Spam") || "").trim().slice(0, 100); if (!reason) return;
-    try { const { S, db } = FB, u = RF.cu, b = S.writeBatch(db);
+    try {
+      const { S, db } = FB, u = RF.cu, b = S.writeBatch(db);
       b.set(S.doc(db, "reports", c.id + "__" + u.uid), { movie: key, cid: c.id, uid: u.uid, tuid: c.uid, cname: c.name, reason, text: c.text.slice(0, 200), at: S.serverTimestamp(), status: "open" });
-      b.update(S.doc(colRef(key), c.id), { reports: S.increment(1) }); await b.commit(); say("Đã gửi báo cáo cho admin. Cảm ơn bạn!"); renderCmts(); }
+      b.update(S.doc(colRef(key), c.id), { reports: S.increment(1) }); await b.commit(); say("Đã gửi báo cáo cho admin. Cảm ơn bạn!"); renderCmts();
+    }
     catch (x) { say(perm(x, "Bạn đã báo cáo bình luận này rồi, hoặc email chưa xác minh.").message); }
   }
 });
@@ -291,8 +299,10 @@ async function drawMod() {
     if (!await ensureFB()) throw 0; const { S, db } = FB;
     const snap = await S.getDocs(S.query(S.collection(db, "reports"), S.where("status", "==", "open"), S.limit(100)));
     const R = snap.docs.map(d => ({ id: d.id, ...d.data(), at: ms(d.data().at) })).sort((a, b) => a.at - b.at);
-    body.innerHTML = R.length ? R.map(r => { const i = idxOf(r.movie); return '<div class="rep" data-rid="' + esc(r.id) + '"><b>' + esc(i >= 0 ? MOVIES[i].title : r.movie) + "</b> · lý do: " + esc(r.reason) + " · " + ago(r.at) + "<p>“" + esc(r.text) + "” — " + esc(r.cname) + "</p>"
-      + '<button class="chip2" data-m="del">Xóa bình luận</button><button class="chip2" data-m="ban">Xóa + cấm người này</button><button class="chip2" data-m="ok">Bỏ qua (bình luận ổn)</button></div>'; }).join("") : '<p class="note">Không có báo cáo nào. 🎉</p>';
+    body.innerHTML = R.length ? R.map(r => {
+      const i = idxOf(r.movie); return '<div class="rep" data-rid="' + esc(r.id) + '"><b>' + esc(i >= 0 ? MOVIES[i].title : r.movie) + "</b> · lý do: " + esc(r.reason) + " · " + ago(r.at) + "<p>“" + esc(r.text) + "” — " + esc(r.cname) + "</p>"
+        + '<button class="chip2" data-m="del">Xóa bình luận</button><button class="chip2" data-m="ban">Xóa + cấm người này</button><button class="chip2" data-m="ok">Bỏ qua (bình luận ổn)</button></div>';
+    }).join("") : '<p class="note">Không có báo cáo nào. 🎉</p>';
     body._R = R;
   } catch (e) { body.innerHTML = '<p class="note">Không tải được báo cáo (cần đăng nhập bằng Gmail admin đã xác minh).</p>'; }
 }

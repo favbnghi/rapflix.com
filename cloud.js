@@ -27,13 +27,33 @@ const fail = e => { const m = new Error(VI[e && e.code] || "Có lỗi, hãy th�
       import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`),
       import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`)
     ]);
-    const app = initializeApp(cfg), auth = A.getAuth(app), db = S.getFirestore(app);
+    const app = initializeApp(cfg);
+    const auth = A.getAuth(app);
+    const db = S.getFirestore(app);
+
+    // Giữ trạng thái đăng nhập trên trình duyệt
+    await A.setPersistence(auth, A.browserLocalPersistence);
     const uref = u => S.doc(db, "users", u.uid);
     let regName = "", timer = 0, pending = null;
 
     const flushNow = async () => {
-      clearTimeout(timer); const u = auth.currentUser, d = pending; pending = null;
-      if (u && d) { try { await S.updateDoc(uref(u), { data: d }); } catch (e) { console.warn("Không lưu được dữ liệu:", e.code || e); } }
+      clearTimeout(timer);
+
+      const u = auth.currentUser;
+      const d = pending;
+      pending = null;
+
+      if (u && d) {
+        try {
+          await S.setDoc(
+            uref(u),
+            { data: d },
+            { merge: true }
+          );
+        } catch (e) {
+          console.warn("Không lưu được dữ liệu:", e.code || e);
+        }
+      }
     };
 
     window.RFCloud = {

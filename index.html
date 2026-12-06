@@ -1492,20 +1492,19 @@
     }
 
     function cardHTML(i, k) {
-      function cardHTML(i, k) {
-        const m = MOVIES[i];
+      const m = MOVIES[i];
 
-        if (k === "full" && !m.yt)
-          k = m.trailer ? "trailer" : (m.teaser ? "teaser" : "full");
+      if (k === "full" && !m.yt)
+        k = m.trailer ? "trailer" : (m.teaser ? "teaser" : "full");
 
-        const id = k === "full" ? m.yt : (m[k] || m.yt);
+      const id = k === "full" ? m.yt : (m[k] || m.yt);
 
-        const isFav = !!(
-          window.RF &&
-          window.RF.data().fav.includes(movieKey(m))
-        );
+      const isFav = !!(
+        window.RF &&
+        window.RF.data().fav.includes(movieKey(m))
+      );
 
-        return `
+      return `
     <button class="card" data-i="${i}" data-k="${k}">
       <div class="thumb">
 
@@ -1531,7 +1530,7 @@
 
       </div>
     </button>`;
-      }
+    }
     }
 
     function renderRows() {

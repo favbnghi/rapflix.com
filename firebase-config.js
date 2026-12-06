@@ -10,8 +10,30 @@
 //  (Các giá trị này không phải mật khẩu bí mật, bảo vệ nằm ở luật trong file firestore.rules.)
 // =====================================================================
 window.RF_FIREBASE = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  appId: ""
+  apiKey: "AIzaSyATNTAzun8RwQ2whq3W5LuHnw0mYphGpIE",
+  authDomain: "rapflix-bbc01.firebaseapp.com",
+  projectId: "rapflix-bbc01",
+  appId: "1:565435860051:web:96fffc9d2733f18e9572a6"
 };
+
+// Import the functions you need from the SDKs you need
+//import { initializeApp } from "firebase/app";
+//import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+//const firebaseConfig = {
+  //apiKey: "AIzaSyATNTAzun8RwQ2whq3W5LuHnw0mYphGpIE",
+  //authDomain: "rapflix-bbc01.firebaseapp.com",
+  //projectId: "rapflix-bbc01",
+  //storageBucket: "rapflix-bbc01.firebasestorage.app",
+  //messagingSenderId: "565435860051",
+  //appId: "1:565435860051:web:96fffc9d2733f18e9572a6",
+  //measurementId: "G-ZMMHKM52KE"
+//};
+
+// Initialize Firebase
+//const app = initializeApp(firebaseConfig);
+//const analytics = getAnalytics(app);

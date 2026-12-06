@@ -386,12 +386,12 @@ const MOVIES = [
     credit: "“My Demon” © Netflix."
   },
   {
-    trailer: "50kLmhGpt1s", teaser: "M9GJ4tq59-g", title: "Alchemy Of Souls", totalEps: 16, year: 2022, runtime: "60 phút/tập", genre: "Kỳ ảo, Lãng mạn, Lịch sử, Hành động",
+    trailer: "50kLmhGpt1s", teaser: "M9GJ4tq59-g", title: "Alchemy Of Souls", totalEps: 20, year: 2022, runtime: "60 phút/tập", genre: "Kỳ ảo, Lãng mạn, Lịch sử, Hành động",
     desc: "Lấy bối cảnh một đất nước hư cấu tên là Daeho không tồn tại trong lịch sử, bộ phim nói về tình yêu và sự trưởng thành của những pháp sư trẻ khi họ vượt qua số phận nghiệt ngã nhờ một phép thuật được gọi là “thuật hoàn hồn”, cho phép linh hồn nhập vào cơ thể người khác. Phim kể về câu chuyện của một sát thủ tên là Naksu có linh hồn vô tình bị mắc kẹt bên trong cơ thể yếu ớt của Mu-deok - người hầu của Jang Uk.",
     credit: "“Alchemy Of Souls” © Netflix."
   },
   {
-    trailer: "tirvbACXiH0", teaser: "D_0gjgW_iFo", title: "Alchemy Of Souls 2", totalEps: 16, year: 2023, runtime: "60 phút/tập", genre: "Kỳ ảo, Lãng mạn, Lịch sử, Hành động",
+    trailer: "tirvbACXiH0", teaser: "D_0gjgW_iFo", title: "Alchemy Of Souls 2", totalEps: 10, year: 2023, runtime: "60 phút/tập", genre: "Kỳ ảo, Lãng mạn, Lịch sử, Hành động",
     desc: "Ba năm sau thảm kịch khiến Mu-deok chạy loạn và giết hại những người vô tội, do Jin Mu lên kế hoạch, Jang Uk, người đã trở về từ cõi chết nhờ viên băng thạch quyền năng bên trong cơ thể, trở thành một kẻ săn lùng tàn nhẫn những kẻ hoàn hồn và ngày càng trở nên cô lập do quá đau lòng trước cái chết của người mình yêu—Naksu. Sau đó, anh gặp người thừa kế bí ẩn của Jinyowon, Jin Bu-yeon, người giống Naksu.",
     credit: "“Alchemy Of Souls 2” © Netflix."
   },

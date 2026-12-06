@@ -381,33 +381,33 @@
       color: var(--pink-ink);
       font-size: 12px;
       font-weight: 600;
+    }
 
-      /* Nút yêu thích trên poster */
-      .card-fav {
-        position: absolute;
-        top: 9px;
-        right: 9px;
-        z-index: 5;
-        width: 36px;
-        height: 36px;
-        display: grid;
-        place-items: center;
-        border: 1px solid rgba(255, 255, 255, .2);
-        border-radius: 50%;
-        background: rgba(15, 17, 26, .8);
-        color: white;
-        font-size: 21px;
-        cursor: pointer;
-        transition: .2s;
-      }
+    /* Nút yêu thích trên poster */
+    .card-fav {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      z-index: 5;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 50%;
+      background: rgba(15, 17, 26, .8);
+      color: white;
+      font-size: 21px;
+      cursor: pointer;
+      transition: .2s;
+    }
 
-      .card-fav.on {
-        color: var(--pink);
-      }
+    .card-fav.on {
+      color: var(--pink);
+    }
 
-      .card-fav:hover {
-        transform: scale(1.12);
-      }
+    .card-fav:hover {
+      transform: scale(1.12);
     }
 
     .play {
@@ -1530,7 +1530,6 @@
 
       </div>
     </button>`;
-    }
     }
 
     function renderRows() {

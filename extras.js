@@ -133,6 +133,317 @@ addEventListener("message", e => {
   let d = e.data; try { if (typeof d === "string") d = JSON.parse(d); } catch { return; }
   if (d && d.event === "onStateChange" && d.info === 1) logPlay();
 });
+// ---------- 6B. TIẾN ĐỘ XEM VÀ TIẾP TỤC XEM ----------
+
+const PROGRESS_KEY = "rf_progress_v1";
+
+let rfPlayer = null;
+let rfPlaying = false;
+let rfProgressTimer = null;
+
+function getProgress() {
+  try {
+    return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {};
+  } catch {
+    return {};
+  }
+}
+
+function setProgress(data) {
+  try {
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify(data));
+  } catch (e) {
+    console.warn("Không thể lưu tiến độ xem:", e);
+  }
+}
+
+function progressId() {
+  if (!RF || RF.currentKind !== "full") return null;
+
+  return [
+    RF.currentMovieKey,
+    "full",
+    RF.currentEpisode
+  ].join("|");
+}
+
+function clearProgress(id = progressId()) {
+  if (!id) return;
+
+  const p = getProgress();
+  delete p[id];
+  setProgress(p);
+}
+
+function formatProgressTime(seconds) {
+  seconds = Math.max(0, Math.floor(seconds || 0));
+
+  const h = Math.floor(seconds / 3600);
+  const m = Math.floor((seconds % 3600) / 60);
+  const s = seconds % 60;
+
+  return h
+    ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`
+    : `${m}:${String(s).padStart(2, "0")}`;
+}
+
+function saveProgressNow() {
+  if (!rfPlayer || !RF || RF.currentKind !== "full") return;
+
+  try {
+    const current = rfPlayer.getCurrentTime();
+    const duration = rfPlayer.getDuration();
+    const videoId = rfPlayer.getVideoData()?.video_id;
+    const id = progressId();
+
+    if (!id || !videoId || !duration || current < 5) return;
+
+    if (current >= duration - 15) {
+      clearProgress(id);
+      return;
+    }
+
+    const p = getProgress();
+
+    p[id] = {
+      videoId,
+      current,
+      duration,
+      updated: Date.now()
+    };
+
+    setProgress(p);
+  } catch (e) { }
+}
+
+function renderResume() {
+  const box = $x("#rf-resume");
+
+  if (!box || !rfPlayer || RF.currentKind !== "full") {
+    if (box) box.hidden = true;
+    return;
+  }
+
+  const id = progressId();
+  const p = getProgress()[id];
+  const videoId = rfPlayer.getVideoData()?.video_id;
+
+  if (!p || !p.current || p.current < 5) {
+    box.hidden = true;
+    return;
+  }
+
+  if (p.videoId && videoId && p.videoId !== videoId) {
+    clearProgress(id);
+    box.hidden = true;
+    return;
+  }
+
+  const current = formatProgressTime(p.current);
+  const duration = formatProgressTime(p.duration);
+  const percent = Math.min(100, Math.round(p.current / p.duration * 100));
+
+  box.innerHTML = `
+    <div class="rf-resume-info">
+      <b>▶ Bạn đang xem dở</b>
+      <span>Đã xem ${current} / ${duration}</span>
+    </div>
+
+    <div class="rf-progress-track">
+      <div class="rf-progress-fill" style="width:${percent}%"></div>
+    </div>
+
+    <div class="rf-resume-actions">
+      <button type="button" class="btn main" data-rf-resume="yes">
+        ▶ Tiếp tục xem
+      </button>
+
+      <button type="button" class="btn soft" data-rf-resume="no">
+        Xem từ đầu
+      </button>
+    </div>
+  `;
+
+  box.hidden = false;
+}
+
+function initProgressPlayer() {
+  const iframe = $x("#player iframe");
+
+  if (!iframe || !window.YT || !window.YT.Player) return;
+  if (iframe.dataset.rfBound === "1") return;
+
+  iframe.dataset.rfBound = "1";
+
+  try {
+    new YT.Player(iframe, {
+      events: {
+        onReady: event => {
+          rfPlayer = event.target;
+          renderResume();
+        },
+
+        onStateChange: event => {
+          rfPlayer = event.target;
+
+          if (event.data === YT.PlayerState.PLAYING) {
+            rfPlaying = true;
+            logPlay();
+            renderResume();
+          }
+
+          if (event.data === YT.PlayerState.PAUSED) {
+            rfPlaying = false;
+            saveProgressNow();
+          }
+
+          if (event.data === YT.PlayerState.ENDED) {
+            rfPlaying = false;
+            clearProgress();
+            renderResume();
+          }
+        }
+      }
+    });
+  } catch (e) {
+    console.warn("Không khởi tạo được YouTube Player:", e);
+  }
+}
+
+function beforePlayerChange() {
+  saveProgressNow();
+  rfPlayer = null;
+  rfPlaying = false;
+}
+
+document.addEventListener("click", e => {
+  const btn = e.target.closest("[data-rf-resume]");
+  if (!btn || !rfPlayer) return;
+
+  const id = progressId();
+  const p = getProgress()[id];
+
+  if (btn.dataset.rfResume === "yes" && p) {
+    rfPlayer.seekTo(p.current, true);
+    rfPlayer.playVideo();
+  } else {
+    clearProgress(id);
+    rfPlayer.seekTo(0, true);
+    rfPlayer.playVideo();
+  }
+
+  const box = $x("#rf-resume");
+  if (box) box.hidden = true;
+});
+
+addEventListener("pagehide", saveProgressNow);
+addEventListener("beforeunload", saveProgressNow);
+
+document.addEventListener("click", e => {
+  if (e.target.closest("[data-tab], [data-ep]")) {
+    saveProgressNow();
+  }
+}, true);
+
+const playerArea = $x("#player");
+
+if (playerArea) {
+  const observer = new MutationObserver(() => {
+    initProgressPlayer();
+  });
+
+  observer.observe(playerArea, {
+    childList: true,
+    subtree: true
+  });
+}
+
+function onRFYouTubeReady() {
+  initProgressPlayer();
+}
+
+const previousYTReady = window.onYouTubeIframeAPIReady;
+
+window.onYouTubeIframeAPIReady = function () {
+  if (typeof previousYTReady === "function") {
+    previousYTReady();
+  }
+
+  onRFYouTubeReady();
+};
+
+if (window.YT && window.YT.Player) {
+  initProgressPlayer();
+}
+
+if (!rfProgressTimer) {
+  rfProgressTimer = setInterval(() => {
+    if (rfPlaying) saveProgressNow();
+  }, 5000);
+}
+
+if (!$x("#rf-resume")) {
+  $x("#m-desc").insertAdjacentHTML("afterend", `
+    <div id="rf-resume" hidden></div>
+  `);
+}
+
+if (!$x("#rf-progress-style")) {
+  document.head.insertAdjacentHTML("beforeend", `
+    <style id="rf-progress-style">
+      #rf-resume {
+        margin-top: 16px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--bg);
+      }
+
+      #rf-resume[hidden] {
+        display: none;
+      }
+
+      .rf-resume-info {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 6px;
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+
+      .rf-resume-info span {
+        color: var(--muted);
+      }
+
+      .rf-progress-track {
+        height: 6px;
+        background: var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 12px;
+      }
+
+      .rf-progress-fill {
+        height: 100%;
+        background: var(--pink, #ff7aa2);
+        border-radius: 10px;
+      }
+
+      .rf-resume-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .rf-resume-actions .btn {
+        height: 38px;
+        padding: 0 16px;
+        font-size: 13px;
+      }
+    </style>
+  `);
+}
 const idxOf = key => MOVIES.findIndex(m => movieKey(m) === key);
 const dAgo = t => { const d = Math.floor((Date.now() - t) / 864e5); return d <= 0 ? "Hôm nay" : d === 1 ? "Hôm qua" : new Date(t).toLocaleDateString("vi-VN"); };
 function libTabs(active) {
@@ -318,8 +629,14 @@ $x("#modBody").addEventListener("click", async e => {
 });
 
 // ---------- Cầu nối với index.html ----------
-window.RFX = { onRender() { renderCmts(); $x("#modBtn").hidden = !(RF && RF.cloud && RF.isAdmin()); } };
+window.RFX = {
+  beforePlayerChange,
 
+  onRender() {
+    renderCmts();
+    $x("#modBtn").hidden = !(RF && RF.cloud && RF.isAdmin());
+  }
+};
 // ---------- Sự kiện chung (danh sách, lịch sử) ----------
 document.addEventListener("click", e => {
   const g = s => e.target.closest(s);

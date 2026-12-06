@@ -68,7 +68,7 @@ const MOVIES = [
     credit: "“SINGULARITY” © Blender Foundation, studio.blender.org, CC BY 4.0"
   },
   {
-    trailer: "4ECAaQkNAbc", teaser: "Ti5ymnPxSd0", title: "When Life Gives You Tangerines", year: 2025, runtime: "49–85 phút/tập", type: "bo", genre: "Lãng mạn, Đời sống, Chính kịch",
+    trailer: "4ECAaQkNAbc", teaser: "Ti5ymnPxSd0", title: "When Life Gives You Tangerines", totalEps: 16, year: 2025, runtime: "49–85 phút/tập", type: "bo", genre: "Lãng mạn, Đời sống, Chính kịch",
     desc: "Bộ phim kể về cuộc đời phiêu lưu và những thử thách của Ae-sun, một cô gái nghèo sinh ra ở Jeju năm 1951, mang ước mơ trở thành nhà thơ, và Gwan-sik, một chàng trai trẻ luôn trân trọng và yêu thương cô.",
     credit: "“When Life Gives You Tangerines” © Netflix."
   },
@@ -83,7 +83,7 @@ const MOVIES = [
     credit: "“Burnout” © Escena - Escuela de Animación y Artes creativas."
   },
   {
-    trailer: "wl7uj7n7DoY", title: "The Body", year: 2026, runtime: "0 phút/tập", type: "bo", genre: "Kinh dị, Chính kịch, Tâm lý",
+    trailer: "wl7uj7n7DoY", title: "The Body", totalEps: 8, year: 2026, runtime: "0 phút/tập", type: "bo", genre: "Kinh dị, Chính kịch, Tâm lý",
     desc: "Vào đêm Halloween năm 2004, một nhóm nữ sinh trường Công giáo tổ chức một bữa tiệc tại một tu viện bỏ hoang , uống thuốc lắc và thực hiện một nghi lễ giả thờ Satan, trong đó họ đùa cợt đề nghị hiến tế một trong những bạn cùng lớp làm vật hi sinh trinh nữ để giúp đội nhảy của họ giành được giải thưởng trong một cuộc thi. Sau khi cô gái rơi vào trạng thái hôn mê, những người khác bắt đầu trải nghiệm những gì họ tin là những ảo ảnh tiên tri về cô ấy, gây ra chứng cuồng loạn hàng loạt lan rộng khắp trường học và cộng đồng của họ.",
     credit: "“The Body” © Netflix."
   },
@@ -93,27 +93,27 @@ const MOVIES = [
     credit: "“The Great Flood” © Netflix."
   },
   {
-    trailer: "OJsERPNI3D0", teaser: "GiPePnmUR8I", title: "If Wishes Could Kill", year: 2026, runtime: "36-52 phút/tập", type: "bo", genre: "Siêu nhiên, Kinh dị, Bí ẩn",
+    trailer: "OJsERPNI3D0", teaser: "GiPePnmUR8I", title: "If Wishes Could Kill", totalEps: 8, year: 2026, runtime: "36-52 phút/tập", type: "bo", genre: "Siêu nhiên, Kinh dị, Bí ẩn",
     desc: "Tại trường trung học Seorin, một nhóm học sinh phát hiện ra Girigo, một ứng dụng di động tuyên bố có thể thực hiện điều ước của người dùng. Sau cái chết đột ngột của một bạn cùng lớp, họ phát hiện ra mối liên hệ giữa ứng dụng này và một loạt điềm báo siêu nhiên dự đoán cái chết của các học sinh khác. Yoo Se-ah, Lim Na-ri, Kim Geon-woo, Kang Ha-joon và Choi Hyeong-wook cố gắng ngăn chặn vòng luẩn quẩn của cái chết bằng cách điều tra nguồn gốc của ứng dụng.",
     credit: "“If Wishes Could Kill” © Netflix."
   },
   {
-    trailer: "Sn2ZCxOxsN0", teaser: "Pv9aII3wd5c", title: "Dead-End Job", year: 2026, runtime: "33-44 phút/tập", type: "bo", genre: "Bí ẩn, Kinh dị, Giả tưởng",
+    trailer: "Sn2ZCxOxsN0", teaser: "Pv9aII3wd5c", title: "Dead-End Job", totalEps: 8, year: 2026, runtime: "33-44 phút/tập", type: "bo", genre: "Bí ẩn, Kinh dị, Giả tưởng",
     desc: "Hyuk-jun, một người đàn ông ngoài ba mươi tuổi, tình cờ gặp một công ty môi giới việc làm bí ẩn hứa hẹn công việc bán thời gian “hoàn hảo” với mức lương cao gấp gần 50 lần bình thường. Tuyệt vọng muốn thoát khỏi khoản nợ ngày càng chồng chất, anh đăng ký công việc bí mật này. Điều bắt đầu như một cơ hội thoát khỏi khó khăn nhanh chóng biến thành cơn ác mộng, kéo anh vào một môi trường làm việc kinh hoàng, địa ngục với những điều anh chưa từng tưởng tượng.",
     credit: "“Dead-End Job” © Netflix."
   },
   {
-    trailer: "v6KNnhkLnnY", teaser: "p8w-mvmIykc", title: "Doctor X: Mafia in White", year: 2026, runtime: "60 phút/tập", type: "bo", genre: "Y tế, Đen tối, Hài kịch đen",
+    trailer: "v6KNnhkLnnY", teaser: "p8w-mvmIykc", title: "Doctor X: Mafia in White", totalEps: 12, year: 2026, runtime: "60 phút/tập", type: "bo", genre: "Y tế, Đen tối, Hài kịch đen",
     desc: "Gye Su-jeong là một bác sĩ phẫu thuật khẳng định giá trị của mình thông qua tài năng phẫu thuật trong một thế giới mà tham nhũng và quan liêu thống trị hệ thống y tế. Thường được gọi là “con chó điên của phòng mổ”, cô đảm nhận những ca bệnh tưởng chừng như không thể vượt qua và vạch trần nạn tham nhũng tại Trung tâm Y tế Seonam thuộc Đại học Guseo danh tiếng.",
     credit: "“Doctor X: Mafia in White” © Netflix."
   },
   {
-    trailer: "LdezlX84py0", teaser: "eaoy7O0SCn0", title: "Teach You a Lesson", year: 2026, runtime: "52-72 phút/tập", type: "bo", genre: "Hành động, Học đường, Hài hước",
+    trailer: "LdezlX84py0", teaser: "eaoy7O0SCn0", title: "Teach You a Lesson", totalEps: 10, year: 2026, runtime: "52-72 phút/tập", type: "bo", genre: "Hành động, Học đường, Hài hước",
     desc: "Trước tình trạng bạo lực học đường gia tăng và uy tín của giảng viên suy giảm, chính phủ Hàn Quốc thành lập Cục Bảo vệ Quyền Giáo dục (ERPB) theo Luật Bảo vệ Quyền Giáo viên, do Bộ trưởng Giáo dục Choi Gang-seok đứng đầu. Cục này được trao quyền pháp lý sử dụng mọi biện pháp, bao gồm cả vũ lực và áp lực tâm lý, để kỷ luật cả học sinh và giáo viên, cũng như cải cách hệ thống giáo dục. Thanh tra Na Hwa-jin của ERPB được cử đến nhiều cơ sở giáo dục khác nhau để phá bỏ các hệ thống phân cấp do học sinh hư hỏng thiết lập và giải quyết nạn tham nhũng trong quản lý. Cùng với điều tra viên lập dị Im Han-rim và sĩ quan đam mê công nghệ Bong Geun-dae, Hwa-jin sử dụng quyền miễn trừ được nhà nước cho phép để vô hiệu hóa các băng đảng học đường và lập lại trật tự.",
     credit: "“Teach You a Lesson” © Netflix."
   },
   {
-    trailer: "P0ElxnFyfXY", title: "100 Days of Deception", year: 2026, runtime: "70 phút/tập", type: "bo", genre: "Lịch sử, Hành động, Lãng mạn",
+    trailer: "P0ElxnFyfXY", title: "100 Days of Deception", totalEps: 16, year: 2026, runtime: "70 phút/tập", type: "bo", genre: "Lịch sử, Hành động, Lãng mạn",
     desc: "Lee Ga-kyung, kẻ móc túi và lừa đảo tài giỏi nhất Gyeongseong, mơ ước kiếm đủ tiền để trốn khỏi Chōsen và bắt đầu cuộc sống mới ở Hoa Kỳ. Trước đây, cô không thấy tương lai nào khi ở lại Chōsen và từng nghĩ đến việc tự tử, nhưng đã từ bỏ ý định sau khi xem tin tức về việc xây dựng tòa nhà Empire State . Cô đồng ý làm thông dịch viên bí mật tại Chính phủ Nhật Bản tại Hàn Quốc trong 100 ngày thay mặt cho phong trào độc lập , hy vọng tổ chức này có thể giúp cô hiện thực hóa giấc mơ chuyển đến Mỹ, trong khi Đạo luật Nhập cư năm 1924 vẫn còn hiệu lực. Tại đó, cô gặp Sato Hideo, còn được biết đến với tên Kim Tae-woong, một thông dịch viên ưu tú và là con nuôi của Tổng thanh tra Sato Shinichi. Khi cả hai vướng vào những bí mật và lòng trung thành ngầm trong chính quyền thuộc địa, cuộc sống của họ giao nhau giữa hoạt động gián điệp, nguy hiểm và cuộc đấu tranh ngày càng lớn mạnh cho độc lập của Hàn Quốc.",
     credit: "“100 Days of Deception” © Netflix."
   },
@@ -163,17 +163,17 @@ const MOVIES = [
     credit: "“Caminandes 2: Gran Dillama” © Blender Foundation, studio.blender.org, CC BY 3.0"
   },
   {
-    trailer: "jotnnMcKTBU", teaser: "A0niUtf-pXU", title: "Tantara", year: 2026, runtime: "0 phút/tập", genre: "Cổ trang, Chính kịch, Âm nhạc",
+    trailer: "jotnnMcKTBU", teaser: "A0niUtf-pXU", title: "Tantara", totalEps: 22, year: 2026, runtime: "0 phút/tập", genre: "Cổ trang, Chính kịch, Âm nhạc",
     desc: "Lấy bối cảnh ngành giải trí Hàn Quốc từ những năm 1960 đến 1980, câu chuyện kể về Min-ja, một phụ nữ theo đuổi sự nghiệp âm nhạc sau khi lớn lên trong nghèo khó. Cô được người bạn thời thơ ấu Dong-gu đồng hành, cùng bước chân vào ngành công nghiệp giải trí và vượt qua những biến động của thời đại. Sự nghiệp của họ gắn liền với Gil-yeo, một nhà soạn nhạc nổi tiếng với việc phát hiện ra nhiều nghệ sĩ thành công, và Min-hui, một người quen thời thơ ấu theo đuổi con đường riêng trong ngành. Câu chuyện cũng có sự xuất hiện của mẹ Min-hui, Yang-ja, người cố gắng trở thành ca sĩ trong khi phải đối mặt với những khó khăn về tài chính và xã hội của thời kỳ đó.",
     credit: "“Tantara” © Netflix."
   },
   {
-    trailer: "A0GqKTgSpuE", teaser: "O9me3C9y8Xo", title: "Boyfriend on Demand", year: 2026, runtime: "50-68 phút/tập", genre: "Hài hước, Lãng mạn, Khoa học viễn tưởng",
+    trailer: "A0GqKTgSpuE", teaser: "O9me3C9y8Xo", title: "Boyfriend on Demand", totalEps: 10, year: 2026, runtime: "50-68 phút/tập", genre: "Hài hước, Lãng mạn, Khoa học viễn tưởng",
     desc: "Kiệt sức vì những áp lực công việc, nhà sản xuất webtoon Seo Mi-rae tìm cách thoát khỏi sự phức tạp của các mối quan hệ đời thực thông qua một ứng dụng thực tế ảo trả phí. Dịch vụ này cho phép cô sống trong một thế giới kỹ thuật số, nơi cô có thể tương tác với nhiều đối tác ảo được lập trình để trở thành người lý tưởng của cô. Tuy nhiên, ranh giới giữa tình yêu ảo và thực tế nghề nghiệp của cô bắt đầu mờ nhạt khi cô ngày càng đắm chìm trong thế giới ảo đó.",
     credit: "“Boyfriend on Demand” © Netflix."
   },
   {
-    trailer: "AGh-CwbKMlM", title: "Perfect Crown", year: 2026, runtime: "72-73 phút/tập", genre: "Hài hước, Lãng mạn, Hài lãng mạn",
+    trailer: "AGh-CwbKMlM", title: "Perfect Crown", totalEps: 12, year: 2026, runtime: "72-73 phút/tập", genre: "Hài hước, Lãng mạn, Hài lãng mạn",
     desc: "Lấy bối cảnh một chế độ quân chủ lập hiến thế kỷ 21 , Seong Hui-ju là một người thừa kế giàu có của một tập đoàn chaebol, người tìm cách vượt qua sự kỳ thị xã hội về thân phận thường dân, chưa kết hôn của mình bằng cách đề nghị một hợp đồng hôn nhân với Đại hoàng tử I-an. Trong khi I-an phải đối mặt với áp lực chính trị từ Thái hậu Yoon Yi-rang để kết hôn và dập tắt những tin đồn về tham vọng lên ngôi của mình, cuộc hôn nhân của anh với Hui-ju vấp phải sự phản đối dữ dội từ hoàng gia, Thủ tướng Min Jeong-woo và công chúng hoài nghi. Khi cặp đôi phải vượt qua những nghi thức cung đình cứng nhắc và những lời đe dọa về thể chất nhắm vào Hui-ju, liên minh giao dịch của họ dần dần biến thành một mối tình lãng mạn thực sự, tập trung vào cuộc đấu tranh chung của họ để phá bỏ các hệ thống phân cấp xã hội và bảo vệ lẫn nhau khỏi những ràng buộc của thể chế.",
     credit: "“Perfect Crown” © Netflix."
   },
@@ -295,6 +295,106 @@ const MOVIES = [
     desc: "Hải Linh là một nữ người dẫn chương trình nổi tiếng của talk show về tình yêu Chị bờ vai, gây thiện cảm với công chúng nhờ hình ảnh dịu dàng và những lời khuyên tỉnh táo dành cho các tâm hồn lạc lối. Trong chương trình, cô là biểu tượng của sự thấu hiểu và cân bằng trong các mối quan hệ, còn ngoài đời thì cô có một cuộc hôn nhân viên mãn với Thế Phong – một doanh nhân thành đạt, luôn thể hiện tình yêu và sự ủng hộ dành cho cô. Thế nhưng, biến cố bắt đầu ập đến khi Nhật Hạ xuất hiện với tư cách khách mời trong chương trình. Câu chuyện tình yêu đầy uẩn khúc, rối ren của Hạ với Trần Trung Kim không chỉ gây chấn động trường quay mà còn vô tình chạm đến những bí mật trong chính cuộc sống của Hải Linh. Từ một người quen đứng ở vị trí tư vấn, Hải Linh dần bị kéo vào vòng xoáy của sự thật, từ đây cô buộc phải đối diện với những sự thật ngỡ ngàng có thể làm lung lay mọi niềm tin mà cô từng nắm giữ.",
     credit: "“Bunnie!!” © Trấn Thành Town / Galaxy Studio / HKFilm."
   },
+  {
+    trailer: "Dh8wBxUv3Is", teaser: "3Gmo0EXHyKg", title: "The One Piece", totalEps: 7, year: 2027, runtime: "42-45 phút/tập", genre: "Phiêu lưu, Kỳ ảo, Khoa học viễn tưởng",
+    desc: "Bộ truyện tập trung vào Monkey D. Luffy—một chàng trai trẻ có sức mạnh từ cao su sau khi vô tình ăn phải Trái Ác Quỷ Gomu-Gomu—người đã lên đường từ East Blue để tìm kho báu cuối cùng của Vua Hải Tặc Gol D. Roger đã khuất được gọi là “One Piece”, và tiếp quản danh hiệu trước đây của ông. Luffy giương buồm trở thành thuyền trưởng của Băng Hải Tặc Mũ Rơm, và được tham gia bởi Roronoa Zoro, một kiếm sĩ và cựu thợ săn tiền thưởng; Nami, một miêu tặc và hoa tiêu bị ám ảnh bởi tiền; Usopp, một tay bắn tỉa và kẻ nói dối bệnh hoạn; và Sanji, một đầu bếp đa tình nhưng hào hiệp. Họ có được một con tàu, Going Merry[Jp 16]—sau đó được thay thế bằng Thousand Sunny—và tham gia vào các cuộc đối đầu với những tên hải tặc khét tiếng. Khi Luffy và phi hành đoàn của mình bắt đầu cuộc phiêu lưu, những người khác tham gia phi hành đoàn sau này trong loạt truyện, bao gồm Tony Tony Chopper, một bác sĩ tuần lộc được nhân cách hóa; Nico Robin, một nhà khảo cổ học và cựu sát thủ Baroque Works; Franky, một thợ đóng tàu cyborg; Brook, một nhạc công dạng bộ xương và kiếm sĩ; và Jimbei, một người cá dạng cá mập voi và cựu thành viên Thất Vũ Hải trở thành người lái tàu của họ. Cùng nhau, họ chạm trán với những tên hải tặc khác, thợ săn tiền thưởng, các tổ chức tội phạm, những người cách mạng, điệp viên bí mật, nhà khoa học, những người lính của Chính Phủ Thế Giới có đạo đức mơ hồ, cùng nhiều bạn bè và kẻ thù khác, khi họ lênh đênh trên biển để theo đuổi ước mơ của mình.",
+    credit: "“The One Piece” © Netflix."
+  },
+  {
+    trailer: "glgmAwRDP8s", title: "Swapped", year: 2026, min: 102, genre: "Phiêu lưu, Kỳ ảo, Hài hước, Hoạt hình",
+    desc: "Người Pookoo là một chủng tộc sinh vật giống loài lười, sống trong một thung lũng ngập nước, nơi sinh sống của nhiều loài lai giữa động vật và thực vật. Một chú Pookoo trẻ tuổi đầy sáng tạo tên là Ollie rất tò mò về những sinh vật khác sống trong thung lũng, bất chấp những lời cảnh báo của cha mẹ và bà ngoại. Bà kể cho Ollie nghe một câu chuyện về việc các sinh vật trong thung lũng từng sống hòa thuận với nhau nhờ những sinh vật khổng lồ giống voi cây gọi là Dzo, những người đã ban cho họ những chiếc kén ma thuật giúp họ biến hình và hiểu nhau hơn. Tuy nhiên, một con Sói Cây, kẻ đã khủng bố thung lũng và căm ghét sự bình yên mà Dzo mang lại, đã đánh cắp một chiếc kén để trở thành Sói Lửa. Sau đó, hắn đã giết bốn con Dzo và gây ra một vụ sạt lở đá, tạo ra một con đập lớn chặn dòng sông, làm ngập lụt thung lũng và ngăn cản những con Dzo còn sống sót quay trở lại. Từ đó, các loài không còn tương tác với nhau nữa.",
+    credit: "“Swapped” © Netflix."
+  },
+  {
+    trailer: "vCFvoCM_RTM", teaser: "T_p1px4Nmxc", title: "Castaway Diva", totalEps: 12, year: 2023, runtime: "75-80 phút/tập", genre: "Âm nhạc, Lãng mạn, Hài hước, Đời thường",
+    desc: "Phim tập trung vào mối quan hệ hỗ trợ lẫn nhau giữa hai người phụ nữ với những ước mơ ca hát dang dở. Nhân vật Seo Mok Ha (Park Eun Bin) bị lạc và mắc kẹt trên một hòn đảo hoang suốt 15 năm sau khi cố gắng vượt biển để đi dự thính thử giọng làm ca sĩ. Sau khi được giải cứu, cô phải đối mặt với việc thích nghi với xã hội hiện đại và theo đuổi lại giấc mơ của mình.",
+    credit: "“Castaway Diva” © Netflix."
+  },
+  {
+    trailer: "G-s-Ox2NgTk", teaser: "RbtqclbT4hU", title: "Believer 2", year: 2023, min: 114, genre: "Hành Động, Hình Sự, Tâm Lý",
+    desc: "Phim tiếp nối sau cuộc chiến đẫm máu ở phần 1: thanh tra Won Ho (Cho Jin Woong) tiếp tục điều tra tổ chức ma túy lớn nhất châu Á và truy tìm ông trùm giấu mặt Lee, kẻ vẫn còn ân oán dang dở với anh. Điểm khởi đầu là việc Rak - tay cò ma túy từng hợp tác với Won Ho - đột ngột mất tích sau cuộc đụng độ tại ga Yongsan, buộc Won Ho phải tìm nguyên nhân và lần theo tổ chức của Ngài Lee.",
+    credit: "“Believer 2” © Netflix."
+  },
+  {
+    trailer: "ytFg_4EdmNQ", title: "Strong Girl Nam-soon", totalEps: 16, year: 2023, runtime: "60-64 phút/tập", genre: "Hành Động, Hài hước, Tội phạm",
+    desc: "Gang Nam-soon (Lee Yoo-mi) mất tích ở Mông Cổ khi còn nhỏ. Ở Mông Cổ, cô phát hiện ra mình sở hữu sức mạnh siêu phàm. Khi trưởng thành, cô đến Hàn Quốc để tìm kiếm cha mẹ và tìm thấy mẹ mình là Hwang Geum-joo (Kim Jung-eun), một nữ doanh nhân tỷ phú, và bà ngoại là Gil Joong-gan (Kim Hae-sook) ở quận Gangnam. Cuối cùng, Nam-soon, mẹ và bà của cô vướng vào một vụ án ma túy mà thám tử Gang Hee-sik (Ong Seong-wu) đang điều tra tại một công ty tên là Doogo do Ryu Shi-oh (Byeon Woo-seok) điều hành.",
+    credit: "“Strong Girl Nam-soon” © Netflix."
+  },
+  {
+    trailer: "pS2sfsQuBNg", teaser: "l9TWxWs80Pk", title: "A Time Called You", totalEps: 12, year: 2023, runtime: "46-76 phút/tập", genre: "Du hành thời gian, Lãng mạn, Kỳ ảo",
+    desc: "A Time Called You là câu chuyện về Jun-hee, người vẫn đang đau buồn vì mất bạn trai Yeon-jun vào năm 2023, một năm sau khi anh qua đời. Bằng cách nào đó, cô du hành ngược thời gian về năm 1998 và tỉnh dậy trong cơ thể của một người khác, Min-ju 18 tuổi. Khi cô điều hướng thực tại mới này, cô gặp Si-heon, người có vẻ ngoài giống hệt bạn trai đã khuất của cô, làm tăng thêm sự phức tạp về mặt cảm xúc trong hành trình của cô.",
+    credit: "“A Time Called You” © Netflix."
+  },
+  {
+    trailer: "WscxU8_awkI", title: "King the Land", totalEps: 16, year: 2023, runtime: "66-77 phút/tập", genre: "Hài hước, Lãng mạn, Hài lãng mạn",
+    desc: "Khách sạn vương giả kể một câu chuyện về Goo Won (Lee Jun-ho), người thừa kế của The King Group, một tập đoàn khách sạn sang trọng, người bị rơi vào một cuộc chiến thừa kế, và Cheon Sa-rang (Im Yoon-ah), một nữ nhân viên khách sạn luôn nở nụ cười trên môi cho đến khi gặp Goo Won.",
+    credit: "“King the Land” © Netflix."
+  },
+  {
+    trailer: "lDkEsU4YSNs", title: "The Uncanny Counter", totalEps: 16, year: 2023, runtime: "70 phút/tập", genre: "Kỳ ảo, Huyền bí, Giật gân",
+    desc: "Tại một thành phố hư cấu Jungjin, một nhóm người săn quỷ được gọi “Bộ đếm”, họ làm nhiệm vụ tìm kiếm và trục xuất những linh hồn ác quỷ thoát khỏi thế giới bên kia để có được sự bất tử. Những linh hồn ác quỷ tìm kiếm và chiếm hữu vật chủ của mình là những người địa phương, những tên sát nhân hoặc những người bạo lực muốn giết người, khuyến khích vật chủ giết người và hấp thụ linh hồn của nạn nhân. Những người có thể tham gia hội săn quỷ là những người đã từng hôn mê, họ đứng giữa ranh giới sự sống và cái chết, họ liên kết với linh hồn cộng sự từ Yung, chiếm hữu và mang lại cho họ cơ thể và ý thức hoàn toàn khỏe mạnh cùng với sức mạnh siêu phàm và khả năng siêu nhiên. Ba thành viên của nhóm “Bộ đếm” là Ga Mo-tak (Yoo Jun-sang), Do Ha-na (Kim Se-jeong) và Chu Mae-ok (Yeom Hye-ran). Họ cùng nhau làm việc tại quán Mì Của Chị, và cũng là nơi ẩn náu của họ.",
+    credit: "“The Uncanny Counter” © Netflix."
+  },
+  {
+    trailer: "POHjn5U8Unw", title: "Unlocked", year: 2023, min: 117, genre: "Tội phạm, Tâm lý, Kinh dị, Giật gân",
+    desc: "Phim xoay quanh Lee Na Mi (Chun Woo Hee) - nhân viên tiếp thị bình thường, gắn chặt cuộc sống với chiếc điện thoại. Sau một đêm say sưa với bạn bè, cô ngủ quên trên xe buýt và làm rơi máy. Kẻ nhặt được là Jun Yeong (Im Si Wan) - một tay sát nhân hàng loạt, không danh tính, không điện thoại riêng. Hắn cố tình làm hỏng máy, dụ Na Mi đến tiệm sửa để lấy lại, rồi âm thầm cài phần mềm gián điệp vào đó. Từ đây mọi bí mật của cô bị hắn nắm trong tay, và hắn lần lượt cắt đứt các mối quan hệ của cô từ bố, đồng nghiệp đến cô bạn thân.",
+    credit: "“Unlocked” © Netflix."
+  },
+  {
+    trailer: "MjIm27-goAs", title: "Extraordinary Attorney Woo", totalEps: 16, year: 2022, runtime: "70-75 phút/tập", genre: "Pháp lý",
+    desc: "Nữ luật sư kỳ lạ Woo Young Woo kể câu chuyện về Woo Young-woo, một luật sư mắc chứng rối loạn phổ tự kỷ, làm việc tại một công ty luật lớn. Cô ấy có chỉ số IQ cao 164, trí nhớ siêu phàm và cách suy nghĩ sáng tạo, tuy nhiên chỉ số EQ thấp và kỹ năng xã hội của cô bị mai một.",
+    credit: "“Extraordinary Attorney Woo” © Netflix."
+  },
+  {
+    trailer: "Q2KY5rsbsHA", title: "My Liberation Notes", totalEps: 16, year: 2022, runtime: "60-68 phút/tập", genre: "Chính kịch, Tâm lý, Tình cảm",
+    desc: "Phim là câu chuyện về ba chị em ruột và một người lạ bí ẩn mong muốn được “giải phóng” khỏi cuộc sống bực bội của họ. Lấy bối cảnh ở làng Sanpo, một nơi mà nhiều người rời đi hơn là chuyển đến, ba chị em Yeom, Mi Jung, Chang Hee và Ki Jung đều muốn thoát khỏi một cuộc sống bị tắc nghẽn bởi 'không có câu trả lời'. Một ngày nọ, một người đàn ông bí ẩn tên là ông Goo đột nhiên chuyển đến khu phố của họ. Anh ta là một kẻ say xỉn và có vẻ như anh có nhiều gánh nặng và bí mật.",
+    credit: "“My Liberation Notes” © Netflix."
+  },
+  {
+    trailer: "EeSN1zRTp84", title: "The Parades", totalEps: 16, year: 2024, min: 132, genre: "Chính kịch, Kỳ ảo, Tâm lý, Tình cảm",
+    desc: "Người mẹ đơn thân Minako tỉnh dậy trên bãi biển hoang tàn sau một trận động đất lớn và điên cuồng đi tìm cậu con trai thất lạc của mình.",
+    credit: "“The Parades” © Netflix."
+  },
+  {
+    trailer: "rOYh4Kk3MBI", title: "House of Ninjas", totalEps: 8, year: 2024, runtime: "51-55 phút/tập", genre: "Chính kịch, Hành động, Gia đình, Giật gân",
+    desc: "Câu chuyện xoay quanh gia tộc Tawara—những hậu duệ ninja (shinobi) cuối cùng tại Nhật Bản thời hiện đại đã “rửa tay gác kiếm” suốt 6 năm sau bi kịch mất đi người con trai cả.",
+    credit: "“House of Ninjas” © Netflix."
+  },
+  {
+    trailer: "kn_nZ3_M1s8", title: "The Apothecary Diaries", totalEps: 24, year: 2024, runtime: "22-24 phút/tập", genre: "Cổ trang, Trinh thám, Bí Ẩn, Hài lãng mạn",
+    desc: "Lấy bối cảnh ở một quốc gia hư cấu dựa trên Đế quốc Trung Hoa trong thời nhà Đường, và thường tham chiếu đến kiến thức gần hơn với triều đại nhà Minh, bộ truyện kể về Miêu Miêu, một cô gái trẻ làm việc như một dược sĩ trong một khu đèn đỏ, người đã bị bắt cóc và bán cho Cung điện Hoàng gia như một người hầu bị bắt làm nô lệ. Cô vẫn giữ được tính cách tò mò và lập dị của mình và có kế hoạch làm việc ở đó cho đến khi hai năm phục vụ của cô kết thúc. Sau khi biết rằng những đứa con mới sinh và các phi tần của hoàng đế bị bệnh nặng, cô bắt đầu điều tra nguyên nhân. Sử dụng kinh nghiệm của mình với tư cách là một dược sĩ, cô đã giải quyết thành công bí ẩn về căn bệnh của họ. Mặc dù cô định giữ ẩn danh, hành động của cô đã thu hút sự chú ý của Nhâm Thị, một hoạn quan có ảnh hưởng. Sau đó, cô đảm nhận việc giải quyết những bí ẩn cho triều đình.",
+    credit: "“The Apothecary Diaries” © Netflix."
+  },
+  {
+    trailer: "4QO5_PEHwcE", title: "Frieren: Beyond Journey's End", totalEps: 28, year: 2024, runtime: "24-26 phút/tập", genre: "Chính kịch, Phiêu luu, Kỳ ảo",
+    desc: "Nhiều thập kỷ sau khi nhóm của cô đánh bại Quỷ vương, đám tang của một người bạn cũ đã đưa phù thủy yêu tinh Frieren vào cuộc hành trình khám phá bản thân.",
+    credit: "“Frieren: Beyond Journey's End” © Netflix."
+  },
+  {
+    trailer: "NIsXgYoHlB8", teaser: "qPSydet6BaI", title: "The Glory 2", totalEps: 8, year: 2022, runtime: "51-55 phút/tập", genre: "Chính kịch, Trả thù, Giật gân",
+    desc: "Một cựu nạn nhân của bạo lực học đường tìm cách trả thù những kẻ bắt nạt mình sau khi nhận công việc giáo viên chủ nhiệm tại trường tiểu học của con của kẻ bắt nạt.",
+    credit: "“The Glory 2” © Netflix."
+  },
+  {
+    trailer: "IOONLFwpfh0", teaser: "TSHpLSU6EgY", title: "The Glory", totalEps: 8, year: 2022, runtime: "51-55 phút/tập", genre: "Chính kịch, Trả thù, Giật gân",
+    desc: "Một cựu nạn nhân của bạo lực học đường tìm cách trả thù những kẻ bắt nạt mình sau khi nhận công việc giáo viên chủ nhiệm tại trường tiểu học của con của kẻ bắt nạt.",
+    credit: "“The Glory” © Netflix."
+  },
+  {
+    trailer: "2_FxPYVHTns", teaser: "AXPzXkPvoeQ", title: "My Demon", totalEps: 16, year: 2023, runtime: "70 phút/tập", genre: "Kỳ ảo, Lãng mạn, Hài lãng mạn",
+    desc: "Bộ phim là câu chuyện về cuộc hôn nhân hợp đồng giữa nữ thừa kế của một tập đoàn Do Do-hee (Kim Yoo-jung) và Jeong Gu-won (Song Kang), một con quỷ tạm thời mất đi sức mạnh của mình. Nhờ sự mất mát nhất thời này mà họ đã có những phút giây hạnh phúc bên nhau. Trải qua nhiều sóng gió, cuối cùng thì họ có thể sống những ngày tháng hạnh phúc bên nhau.",
+    credit: "“My Demon” © Netflix."
+  },
+  {
+    trailer: "50kLmhGpt1s", teaser: "M9GJ4tq59-g", title: "Alchemy Of Souls", totalEps: 16, year: 2022, runtime: "60 phút/tập", genre: "Kỳ ảo, Lãng mạn, Lịch sử, Hành động",
+    desc: "Lấy bối cảnh một đất nước hư cấu tên là Daeho không tồn tại trong lịch sử, bộ phim nói về tình yêu và sự trưởng thành của những pháp sư trẻ khi họ vượt qua số phận nghiệt ngã nhờ một phép thuật được gọi là “thuật hoàn hồn”, cho phép linh hồn nhập vào cơ thể người khác. Phim kể về câu chuyện của một sát thủ tên là Naksu có linh hồn vô tình bị mắc kẹt bên trong cơ thể yếu ớt của Mu-deok - người hầu của Jang Uk.",
+    credit: "“Alchemy Of Souls” © Netflix."
+  },
+  {
+    trailer: "tirvbACXiH0", teaser: "D_0gjgW_iFo", title: "Alchemy Of Souls 2", totalEps: 16, year: 2023, runtime: "60 phút/tập", genre: "Kỳ ảo, Lãng mạn, Lịch sử, Hành động",
+    desc: "Ba năm sau thảm kịch khiến Mu-deok chạy loạn và giết hại những người vô tội, do Jin Mu lên kế hoạch, Jang Uk, người đã trở về từ cõi chết nhờ viên băng thạch quyền năng bên trong cơ thể, trở thành một kẻ săn lùng tàn nhẫn những kẻ hoàn hồn và ngày càng trở nên cô lập do quá đau lòng trước cái chết của người mình yêu—Naksu. Sau đó, anh gặp người thừa kế bí ẩn của Jinyowon, Jin Bu-yeon, người giống Naksu.",
+    credit: "“Alchemy Of Souls 2” © Netflix."
+  },
   // <<< HẾT DANH SÁCH PHIM (dòng dưới là dấu đóng danh sách, đừng xóa) >>>
 ];
 
@@ -319,7 +419,13 @@ const EXTRA = {
   "Cuc's Uncle 4": { country: "Việt Nam", type: "le" }, "Cuc's Uncle 5": { country: "Việt Nam", type: "le" }, "Bunnie!!": { country: "Việt Nam", type: "le", score: 5.6 },
   "Mai": { country: "Việt Nam", type: "le", score: 6.9 }, "Gia đình Cục Súc": { country: "Việt Nam", type: "bo" }, "Gia đình Cục Súc đón Tết 2026": { country: "Việt Nam", type: "le" },
   "Gia đình Cục Súc 2": { country: "Việt Nam", type: "le" }, "Gia đình Cục Súc 3": { country: "Việt Nam", type: "le" }, "Gia đình Cục Súc đón Tết": { country: "Việt Nam", type: "le" },
-  "Gia đình Cục Súc đón Tết 2": { country: "Việt Nam", type: "le" },
+  "Gia đình Cục Súc đón Tết 2": { country: "Việt Nam", type: "le" }, "The One Piece": { country: "Nhật Bản", type: "bo" }, "Swapped": { country: "Mỹ", type: "le", score: 7.2 },
+  "Castaway Diva": { country: "Hàn Quốc", type: "bo", score: 8.0 }, "Believer 2": { country: "Hàn Quốc", type: "bo", score: 5.6 }, "Strong Girl Nam-soon": { country: "Hàn Quốc", type: "bo", score: 6.6 },
+  "A Time Called You": { country: "Hàn Quốc", type: "bo", score: 8.0 }, "King the Land": { country: "Hàn Quốc", type: "bo", score: 5.9 }, "The Uncanny Counter 2": { country: "Hàn Quốc", type: "bo", score: 8.0 },
+  "Unlocked": { country: "Hàn Quốc", type: "le", score: 6.5 }, "Extraordinary Attorney Woo": { country: "Hàn Quốc", type: "bo", score: 8.5 }, "My Liberation Notes": { country: "Hàn Quốc", type: "bo", score: 8.2 },
+  "The Parades": { country: "Nhật Bản", type: "le", score: 6.7 }, "House of Ninjas": { country: "Nhật Bản", type: "bo", score: 7.1 }, "The Apothecary Diaries": { country: "Nhật Bản", type: "bo", score: 7.6 },
+  "Frieren: Beyond Journey's End": { country: "Nhật Bản", type: "bo", score: 8.5 }, "The Glory 2": { country: "Hàn Quốc", type: "bo", score: 8.2 }, "The Glory": { country: "Hàn Quốc", type: "bo", score: 8.2 },
+  "My Demon": { country: "Hàn Quốc", type: "bo", score: 7.9 }, "Alchemy Of Souls": { country: "Hàn Quốc", type: "bo", score: 8.7 }, "Alchemy Of Souls 2": { country: "Hàn Quốc", type: "bo", score: 8.7 },
 };
 
 // =====================================================================
@@ -347,4 +453,24 @@ const VI_TITLES = {
   "Cuc's Uncle 4": "Cậu Út cậu con Cúc 4",
   "Cuc's Uncle 5": "Cậu Út cậu con Cúc 5",
   "Bunnie!!": "Thỏ ơi!!",
+  "The One Piece": "Đảo Hải Tặc",
+  "Swapped": "Cuộc phiêu lưu biến hoá",
+  "Castaway Diva": "Diva của đảo hoang",
+  "Believer 2": "Độc Chiến 2",
+  "Strong Girl Nam-soon": "Cô nàng mạnh mẽ Gang Nam Soon",
+  "A Time Called You": "Thời Gian Gọi Tên Em",
+  "King the Land": "Khách sạn vương giả",
+  "The Uncanny Counter 2": "Nghệ thuật săn quỷ và nấu mì 2",
+  "Unlocked": "Mở Khóa",
+  "Extraordinary Attorney Woo": "Nữ luật sư kỳ lạ Woo Young-woo",
+  "My Liberation Notes": "Nhật ký tự do của tôi",
+  "The Parades": "Cuộc diễu hành",
+  "House of Ninjas": "Ngôi của ninja",
+  "The Apothecary Diaries": "Dược sư tự sự",
+  "Frieren: Beyond Journey's End": "Frieren: Phía sau hồi kết",
+  "The Glory 2": "Vinh quang trong thù hận 2",
+  "The Glory": "Vinh quang trong thù hận",
+  "My Demon": "Chàng quỷ của tôi",
+  "Alchemy Of Souls": "Hoàn hồn",
+  "Alchemy Of Souls 2": "Hoàn hồn 2",
 };

@@ -1831,6 +1831,7 @@
       let cmtTok = 0, cmtBusy = false;
       const ago = t => { const s = Math.max(1, Math.round((Date.now() - t) / 1000)); if (s < 60) return "vừa xong"; const m = Math.round(s / 60); if (m < 60) return m + " phút trước"; const h = Math.round(m / 60); if (h < 24) return h + " giờ trước"; const d = Math.round(h / 24); return d < 30 ? d + " ngày trước" : new Date(t).toLocaleDateString("vi-VN"); };
       function renderComments() {
+        if (window.RFX) { RFX.onRender(); return; }
         const box = $("#cmts"); if (!box || !$("#modal").open) return;
         if (!cloud) { box.innerHTML = '<h4>Bình luận</h4><p class="note">Bình luận sẽ bật khi trang được kết nối máy chủ (Firebase).</p>'; return; }
         const key = movieKey(MOVIES[cur]), tok = ++cmtTok;
@@ -1843,7 +1844,6 @@
           $("#cList").innerHTML = list.length ? list.map(c => `<div class="cmt"><div class="cav">${av(c.avatar)}</div><div><b>${esc(c.name)}</b> <span class="meta">${ago(c.at)}</span>${cu && (c.uid === cu.uid || isAdmin()) ? ` <button type="button" class="linkbtn" data-cdel="${esc(c.id)}">Xóa</button>` : ""}<p>${esc(c.text)}</p></div></div>`).join("")
             : '<p class="note">Chưa có bình luận nào. Hãy là người đầu tiên!</p>';
         }).catch(() => { if (tok === cmtTok) $("#cList").innerHTML = '<p class="note">Không tải được bình luận.</p>'; });
-        if (window.RFX) { RFX.onRender(); return; }
       }
       $("#cmts").addEventListener("submit", async e => {
         e.preventDefault(); const msg = $("#cMsg");

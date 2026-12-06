@@ -1596,7 +1596,7 @@
       $("#tabs").innerHTML = Object.entries(KINDS).map(([k, label]) =>
         `<button class="tab" role="tab" aria-selected="${k === kind}" data-tab="${k}">${label}</button>`).join("");
       if (id) {
-        $("#player").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(m.title)} – ${KINDS[kind]}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+        $("#player").innerHTML = `<iframe id="rfYTPlayer" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="${esc(m.title)} – ${KINDS[kind]}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
       } else {
         const word = KINDS[kind].toLowerCase(), q = encodeURIComponent(`${m.title} ${word}`);
         $("#player").innerHTML = kind === "full" ? `<div class="nolink"><p>Phim này chưa có bản xem trong trang.</p></div>` : `<div class="nolink"><p>Chưa có ${word} cho phim này trong trang.</p><a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">Tìm ${word} của ${esc(m.title)} trên YouTube</a></div>`;
@@ -1805,24 +1805,52 @@
       }
       window.renderRate = renderRate;
       const _om = openMovie; openMovie = function (i, k) { ep = 0; _om(i, k); renderRate(); renderComments(); if (cloud) askAgg(MOVIES[i]).then(() => { if (MOVIES[cur] === MOVIES[i]) renderRate(); }); };
-      // ---- đo thời gian xem bằng YouTube IFrame API
+      // ---- Quản lý tập phim và thời gian xem
       let tick = 0, wk = "full";
-      const flush = () => { if (tick) { const d = data(); d.time[wk] += (Date.now() - tick) / 1000; save(d); tick = 0; } };
-      const _sk = showKind;
       let ep = 0;
+      let activeKind = "full";
+
+      const flush = () => {
+        if (tick) {
+          const d = data();
+          d.time[wk] += (Date.now() - tick) / 1000;
+          save(d);
+          tick = 0;
+        }
+      };
+
+      const _sk = showKind;
+
       $("#tabs").insertAdjacentHTML("afterend", '<div id="eps" class="tabs"></div>');
+
       showKind = function (kind) {
+        // Lưu tiến độ video cũ trước khi chuyển tập hoặc chuyển tab
+        window.RFX?.beforePlayerChange?.();
+
         flush();
+        activeKind = kind;
+
         const m = MOVIES[cur], eps = m.episodes || [], real = m.yt;
-        if (eps.length) m.yt = ytId(eps[Math.min(ep, eps.length - 1)].yt, m.title);
-        _sk(kind); m.yt = real;
+
+        if (eps.length) {
+          m.yt = ytId(eps[Math.min(ep, eps.length - 1)].yt, m.title);
+        }
+
+        _sk(kind);
+        m.yt = real;
+
         $("#eps").innerHTML = eps.length && kind === "full"
-          ? eps.map((x, i) => `<button class="tab" data-ep="${i}" aria-selected="${i === ep}">${esc(x.name || "Tập " + (i + 1))}</button>`).join("")
+          ? eps.map((x, i) =>
+            `<button class="tab" data-ep="${i}" aria-selected="${i === ep}">${esc(x.name || "Tập " + (i + 1))}</button>`
+          ).join("")
           : "";
       };
+
       $("#modal").addEventListener("close", flush);
       addEventListener("pagehide", flush);
-      document.addEventListener("visibilitychange", () => { if (document.hidden) flush(); });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) flush();
+      });
 
       // ---- thông báo phim mới
       const isNew = m => m.year >= NOW || (m.added && Date.now() - new Date(m.added) < 2592e6);
@@ -1919,8 +1947,15 @@
         const d = e.target.closest("[data-cdel]");
         if (d && confirm("Xóa bình luận này?")) { try { await cloud.delComment(movieKey(MOVIES[cur]), d.dataset.cdel); renderComments(); } catch (x) { msg.textContent = x.message; } }
       });
-      window.RF = { get cloud() { return cloud; }, get cu() { return cu; }, get me() { return me; }, isAdmin, uid, data, save, av, openAcct, after, SAMPLES, ADMIN };
-      // ===== XEM GẦN ĐÂY =====
+      window.RF = {
+        get cloud() { return cloud; },
+        get cu() { return cu; },
+        get me() { return me; },
+        get currentMovieKey() { return movieKey(MOVIES[cur]); },
+        get currentEpisode() { return ep; },
+        get currentKind() { return activeKind; },
+        isAdmin, uid, data, save, av, openAcct, after, SAMPLES, ADMIN
+      };      // ===== XEM GẦN ĐÂY =====
 
       // Lưu phim vừa mở
       const _openMovieRecent = openMovie;
@@ -2006,7 +2041,7 @@
       if (window.RFCloud) useCloud(window.RFCloud); else addEventListener("rf-cloud-ready", () => useCloud(window.RFCloud), { once: true });
       addEventListener("pagehide", () => cloud && cloud.flush && cloud.flush());
       renderRows(); renderGenreMenu();
-      $(".chips")?.insertAdjacentHTMsL("afterbegin", '<button data-filter>Bộ lọc</button><button data-type="bo">Phim bộ</button>');
+      $(".chips")?.insertAdjacentHTML("afterbegin", '<button data-filter>Bộ lọc</button><button data-type="bo">Phim bộ</button>');
       head(); renderBell();
     })();
   </script>

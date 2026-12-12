@@ -85,7 +85,7 @@ const _ch = cardHTML;
 cardHTML = function (i, k) {
   // tên phim (Anh + Việt) nằm DƯỚI ảnh, bỏ dòng năm, số phút, thể loại (chi tiết chỉ hiện khi mở phim)
   const h = _ch(i, k), v = vi(MOVIES[i]);
-  return h.replace(/<div class="cap"><b>([^<]*)<\/b><span>[^<]*<\/span><\/div>\s*<\/div>\s*<\/button>/,
+  return h.replace(/<div class="cap">\s*<b>([^<]*)<\/b>\s*<span>[^<]*<\/span>\s*<\/div>\s*<\/div>\s*<\/button>/,
     (s, t) => '</div><div class="ctitle"><b>' + t + "</b>" + (v ? '<em class="vi">' + esc(v) + "</em>" : "") + "</div></button>");
 };
 const _rb = renderBillboard;
@@ -666,3 +666,240 @@ document.addEventListener("keydown", e => {
 renderBillboard(); renderRows(); renderGenreMenu();
 $x(".chips")?.insertAdjacentHTML("afterbegin", '<button data-filter>Bộ lọc</button><button data-type="bo">Phim bộ</button>');
 counts();
+
+// =====================================================================
+//  PHẦN THÊM 2: dán xuống CUỐI file extras.js
+// =====================================================================
+document.head.insertAdjacentHTML("beforeend", `<style id="rf-x2">
+.age{position:absolute;right:8px;top:8px;z-index:1;padding:1px 8px;border-radius:6px;background:rgba(15,17,26,.85);color:#fff4f7;border:1px solid #ffb7cb;font:700 12px var(--body)}
+#m-meta .age{position:static;display:inline-block;margin-right:6px}
+.pbar{height:3px;border-radius:3px;background:rgba(128,128,128,.35);margin-top:6px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--pink)}
+#resume{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding:8px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:14px}
+#similar{margin-top:16px}#similar h4{font:800 18px/1.3 var(--display);margin-bottom:6px}#similar .rail{padding:6px 0 10px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:var(--surface);color:var(--text);border:1px solid var(--line);padding:10px 16px;border-radius:999px;z-index:100;transition:.2s;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#toast.on{opacity:1;transform:translateX(-50%)}
+#addDlg{width:min(600px,100% - 24px);background:var(--surface);color:var(--text);padding:20px;border-radius:18px;max-height:calc(100dvh - 24px);overflow:auto}
+#addDlg h3{font:800 22px/1.2 var(--display);margin-bottom:6px}
+#addDlg label{display:block;font-size:13px;color:var(--muted);margin:8px 0 2px}
+#addDlg input,#addDlg select,#addDlg textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:16px}
+#addDlg .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#addDlg .btn{margin-top:14px;width:100%;justify-content:center}
+</style>`);
+
+// ---------- tiện ích ----------
+const slug = t => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const hms = s => { s = Math.round(s || 0); return Math.floor(s / 3600) + " giờ " + Math.floor(s % 3600 / 60) + " phút"; };
+const mmss = s => { s = Math.round(s); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+function toast(t) {
+  let e = $x("#toast"); if (!e) { document.body.insertAdjacentHTML("beforeend", '<div id="toast" role="status"></div>'); e = $x("#toast"); }
+  (document.querySelector("dialog[open]") || document.body).appendChild(e);     // để hiện được cả khi đang mở cửa sổ phát
+  e.textContent = t; e.classList.add("on"); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove("on"), 2600);
+}
+const ytCmd = (f, a) => { const i = $x("#player iframe"); if (i && i.contentWindow) i.contentWindow.postMessage(JSON.stringify({ event: "command", func: f, args: a || [] }), "*"); };
+const tabNow = () => { const t = $x('#tabs .tab[aria-selected="true"]'); return t ? t.dataset.tab : "full"; };
+function rebuildHome() {
+  renderBillboard(); renderRows(); renderGenreMenu();
+  $x(".chips")?.insertAdjacentHTML("afterbegin", '<button data-filter>Bộ lọc</button><button data-type="bo">Phim bộ</button><button data-rnd>🎲 Ngẫu nhiên</button>');
+  counts(); drawContinue();
+}
+
+// ---------- 1. Link riêng cho từng phim + nút Chia sẻ ----------
+const setHash = () => { try { history.replaceState(null, "", location.pathname + location.search + "#m=" + slug(MOVIES[cur].title)); } catch { } };
+$x("#modal").addEventListener("close", () => { if (location.hash.startsWith("#m=")) try { history.replaceState(null, "", location.pathname + location.search); } catch { } });
+function openFromHash() {
+  const m = location.hash.match(/^#m=([^&]+)/); if (!m || $x("#modal").open) return;
+  const i = MOVIES.findIndex(x => slug(x.title) === m[1]); if (i < 0) return;
+  openMovie(i, MOVIES[i].yt ? "full" : (MOVIES[i].trailer ? "trailer" : "teaser"));
+}
+addEventListener("hashchange", openFromHash);
+async function share() {
+  const m = MOVIES[cur], url = location.origin + location.pathname + "#m=" + slug(m.title), text = m.title + (vi(m) ? " – " + vi(m) : "");
+  if (navigator.share) { try { await navigator.share({ title: m.title, text, url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(url); toast("Đã sao chép link phim"); } catch { prompt("Sao chép link này:", url); }
+}
+
+// ---------- 2. Phim ngẫu nhiên ----------
+$x("nav [data-filter]").insertAdjacentHTML("afterend", '<button type="button" data-rnd>🎲 Ngẫu nhiên</button>');
+function randomMovie() {
+  const L = MOVIES.map((m, i) => i).filter(i => MOVIES[i].yt || MOVIES[i].trailer); if (!L.length) return;
+  const i = L[Math.floor(Math.random() * L.length)]; if ($x("#modal").open) $x("#modal").close();
+  openMovie(i, MOVIES[i].yt ? "full" : "trailer");
+}
+
+// ---------- 3. Nhãn độ tuổi (thêm age: "13+" / "16+" / "18+" vào phim hoặc bảng EXTRA) ----------
+const _ch3 = cardHTML;
+cardHTML = function (i, k) { const h = _ch3(i, k), a = MOVIES[i].age; return a ? h.replace('<div class="thumb">', '<div class="thumb"><span class="age">' + esc(a) + "</span>") : h; };
+
+// ---------- 4. Có thể bạn thích ----------
+$x("#rate").insertAdjacentHTML("afterend", '<div id="similar"></div>');
+function drawSimilar() {
+  const m = MOVIES[cur], box = $x("#similar"); if (!box) return;
+  const score = x => genresOf(x).filter(g => genresOf(m).includes(g)).length * 2 + (x.country && x.country === m.country ? 1 : 0) + (x.type === m.type ? .5 : 0);
+  const L = MOVIES.map((x, i) => [i, x]).filter(([, x]) => x !== m && (x.yt || x.trailer)).map(([i, x]) => [i, score(x)]).filter(([, s]) => s >= 2).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  box.innerHTML = L.length ? '<h4>Có thể bạn thích</h4><div class="rail">' + L.map(([i]) => cardHTML(i, MOVIES[i].yt ? "full" : "trailer").replace('data-i="' + i + '"', 'data-sim="' + i + '"')).join("") + "</div>" : "";
+}
+
+// ---------- 5. Tiếp tục xem + tự phát tập kế ----------
+$x(".info .actions").insertAdjacentHTML("afterend", '<div id="resume" hidden></div>');
+let pr = { t: 0, dur: 0, last: 0 };
+function saveProg() {
+  if (!RF || !$x("#modal").open || tabNow() !== "full" || document.querySelector("#eps .tab") || pr.t < 15) return;
+  const d = RF.data(), k = movieKey(MOVIES[cur]); d.prog = d.prog || {};
+  if (pr.dur && pr.t > pr.dur - 30) delete d.prog[k]; else d.prog[k] = { t: Math.floor(pr.t), dur: Math.floor(pr.dur || 0), at: Date.now() };
+  const keep = Object.entries(d.prog).sort((a, b) => b[1].at - a[1].at).slice(0, 60); d.prog = Object.fromEntries(keep);
+  pr.last = Date.now(); RF.save(d);
+}
+addEventListener("message", e => {
+  if (!/(^|\.)youtube(-nocookie)?\.com$/.test(String(e.origin).replace(/^https?:\/\//, ""))) return;
+  let d = e.data; try { if (typeof d === "string") d = JSON.parse(d); } catch { return; }
+  if (!d) return;
+  if (d.event === "infoDelivery" && d.info && typeof d.info.currentTime === "number") {
+    pr.t = d.info.currentTime; pr.dur = d.info.duration || pr.dur; if (Date.now() - pr.last > 10000) saveProg();
+  } else if (d.event === "onStateChange" && d.info === 2) saveProg();
+  else if (d.event === "onStateChange" && d.info === 0) {                         // hết video
+    if (tabNow() === "full") { pr.t = pr.dur || 1e9; saveProg(); }
+    const tabs = [...document.querySelectorAll("#eps .tab")], i = tabs.findIndex(t => t.getAttribute("aria-selected") === "true");
+    if (i >= 0 && i < tabs.length - 1) tabs[i + 1].click();                         // phim bộ: tự phát tập kế
+  }
+});
+$x("#modal").addEventListener("close", () => { saveProg(); pr = { t: 0, dur: 0, last: 0 }; drawContinue(); });
+function drawResume() {
+  const box = $x("#resume"); box.hidden = true; pr = { t: 0, dur: 0, last: 0 };
+  const p = ((RF && RF.data().prog) || {})[movieKey(MOVIES[cur])];
+  if (!p || tabNow() !== "full" || document.querySelector("#eps .tab") || p.t < 15) return;
+  box.hidden = false; box.innerHTML = '<span>Bạn đang xem dở ở <b>' + mmss(p.t) + '</b></span><button class="chip2" id="resumeGo">▶ Tiếp tục</button><button class="chip2" id="resumeNo">Xem từ đầu</button>';
+  box._t = p.t;
+}
+function drawContinue() {
+  document.querySelector("#cont")?.remove();
+  if (!RF) return;
+  const P = Object.entries(RF.data().prog || {}).filter(([k, v]) => idxOf(k) >= 0 && v.t >= 15).sort((a, b) => b[1].at - a[1].at).slice(0, 12); if (!P.length) return;
+  const cards = P.map(([k, v]) => {
+    const i = idxOf(k), h = cardHTML(i, MOVIES[i].yt ? "full" : "trailer"), pc = v.dur ? Math.min(100, Math.round(v.t / v.dur * 100)) : 0;
+    return pc ? h.replace(/<\/div><\/button>$/, '<div class="pbar"><i style="width:' + pc + '%"></i></div></div></button>') : h;
+  }).join("");
+  const sec = '<section class="row" id="cont"><h2>Đang xem dở</h2><button class="arrow l" data-dir="-1" aria-label="Cuộn trái">‹</button><div class="rail">' + cards + '</div><button class="arrow r" data-dir="1" aria-label="Cuộn phải">›</button></section>';
+  const first = document.querySelector("#rows .row"); first ? first.insertAdjacentHTML("beforebegin", sec) : $x("#rows").insertAdjacentHTML("beforeend", sec);
+}
+
+// ---------- 6. Thống kê cá nhân (Thư Viện → Thống kê) ----------
+const _lt = libTabs;
+libTabs = function (a) { _lt(a); $x("#r-tools").insertAdjacentHTML("beforeend", '<button class="chip2 ' + (a === "stats" ? "on" : "") + '" data-lib="stats">Thống kê</button>'); };
+function showStats() {
+  resetSearch(); showList("Thống kê của tôi", [], ""); libTabs("stats");
+  const d = RF.data(), t = d.time || {}, H = d.hist || [], keys = [...new Set([...(d.seen || []), ...H.map(x => x.k)])].filter(k => idxOf(k) >= 0);
+  const gc = {}, cc = {};
+  keys.forEach(k => { const m = MOVIES[idxOf(k)]; genresOf(m).forEach(g => gc[g] = (gc[g] || 0) + 1); if (m.country) cc[m.country] = (cc[m.country] || 0) + 1; });
+  const top = o => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => esc(k) + " (" + v + ")").join(", ") || "Chưa có";
+  const R = Object.values(d.rate || {}), yr = new Date().getFullYear();
+  $x("#r-grid").innerHTML = '<div class="stats" style="grid-column:1/-1;font-size:15px;line-height:1.9">'
+    + "<p>⏱ Tổng thời gian xem: <b>" + hms((t.full || 0) + (t.trailer || 0) + (t.teaser || 0)) + "</b> (phim " + hms(t.full) + " · trailer " + hms(t.trailer) + " · teaser " + hms(t.teaser) + ")</p>"
+    + "<p>🎬 Số phim đã xem: <b>" + keys.length + "</b> · Lượt phát năm " + yr + ": <b>" + H.filter(x => new Date(x.at).getFullYear() === yr).length + "</b></p>"
+    + "<p>🏷 Thể loại hay xem: <b>" + top(gc) + "</b></p><p>🌏 Quốc gia hay xem: <b>" + top(cc) + "</b></p>"
+    + "<p>♥ Yêu thích: <b>" + (d.fav || []).length + "</b> · Danh sách: <b>" + (d.lists || []).length + "</b></p>"
+    + "<p>★ Điểm bạn hay chấm: <b>" + (R.length ? (R.reduce((a, b) => a + b, 0) / R.length).toFixed(1) + "/10" : "Chưa chấm") + "</b> (" + R.length + " phim)</p></div>";
+  scrollTo(0, 0);
+}
+const _sl2 = showLib; showLib = function (tab = "fav") { if (tab === "stats") return showStats(); _sl2(tab); };
+
+// ---------- 7. Báo video lỗi ----------
+$x(".actions").insertAdjacentHTML("beforeend", '<button class="btn soft save" id="shareBtn" type="button">↗ Chia sẻ</button><button class="btn soft save" id="brokenBtn" type="button">⚠ Video lỗi</button>');
+async function reportBroken() {
+  if (!RF || !RF.cloud) return toast("Báo lỗi cần bật máy chủ (Firebase).");
+  if (!RF.cu) { RF.openAcct("in"); return; }
+  const kind = tabNow(), key = movieKey(MOVIES[cur]);
+  try {
+    if (!await ensureFB()) throw 0; const { S, db } = FB;
+    await S.setDoc(S.doc(db, "broken", enc(key) + "__" + kind + "__" + RF.cu.uid), { movie: key, kind, uid: RF.cu.uid, at: S.serverTimestamp() });
+    toast("Đã gửi báo lỗi cho admin. Cảm ơn bạn!");
+  } catch (e) { toast("Bạn đã báo video này rồi, hoặc chưa gửi được. Hãy thử lại sau."); }
+}
+async function drawBroken() {
+  const body = $x("#modBody"); if (!FB || !body) return; const { S, db } = FB;
+  try {
+    const snap = await S.getDocs(S.query(S.collection(db, "broken"), S.limit(300))), g = {};
+    snap.docs.forEach(d => { const v = d.data(), k = v.movie + "|" + v.kind; (g[k] = g[k] || { movie: v.movie, kind: v.kind, ids: [] }).ids.push(d.id); });
+    const L = Object.values(g).sort((a, b) => b.ids.length - a.ids.length);
+    body.insertAdjacentHTML("beforeend", '<h3 style="margin-top:18px">Video báo lỗi</h3>' + (L.length ? L.map(x => { const i = idxOf(x.movie); return '<div class="rep" data-bids="' + esc(x.ids.join(",")) + '"><b>' + esc(i >= 0 ? MOVIES[i].title : x.movie) + "</b> · " + KN[x.kind] + " · " + x.ids.length + ' người báo <button class="chip2" data-bfix>Đã xử lý</button></div>'; }).join("") : '<p class="note">Chưa có báo lỗi video.</p>'));
+  } catch { }
+}
+const _dm = drawMod; drawMod = async function () { await _dm(); await drawBroken(); };
+$x("#modBody").addEventListener("click", async e => {
+  const b = e.target.closest("[data-bfix]"); if (!b) return;
+  try { const { S, db } = FB; await Promise.all(b.closest(".rep").dataset.bids.split(",").map(id => S.deleteDoc(S.doc(db, "broken", id)))); drawMod(); } catch { toast("Có lỗi khi xóa báo cáo."); }
+});
+
+// ---------- 8. Admin thêm phim bằng form ----------
+document.body.insertAdjacentHTML("beforeend", `<dialog id="addDlg" aria-label="Thêm phim"><button class="close" id="addX" aria-label="Đóng">×</button><h3>Thêm phim</h3>
+<p class="note">Dán link YouTube hoặc mã 11 ký tự. Cần ít nhất một video (phim, trailer hoặc teaser). Chỉ thêm phim bạn có quyền dùng.</p>
+<form id="addForm">
+<label>Link phim đầy đủ</label><input name="yt"><div class="two"><div><label>Link trailer</label><input name="trailer"></div><div><label>Link teaser</label><input name="teaser"></div></div>
+<div class="two"><div><label>Tên phim (gốc) *</label><input name="title" required maxlength="150"></div><div><label>Tên tiếng Việt</label><input name="viTitle" maxlength="150"></div></div>
+<div class="two"><div><label>Năm *</label><input name="year" type="number" min="1900" max="2100" required></div><div><label>Số phút (0 nếu phim bộ)</label><input name="min" type="number" min="0" max="999" value="0"></div></div>
+<label>Thể loại (cách nhau bằng dấu phẩy)</label><input name="genre" maxlength="150" placeholder="Hoạt hình, Phiêu lưu">
+<div class="two"><div><label>Quốc gia</label><input name="country" maxlength="60"></div><div><label>Loại</label><select name="type"><option value="le">Phim lẻ</option><option value="bo">Phim bộ</option></select></div></div>
+<div class="two"><div><label>Chất lượng</label><select name="quality"><option value="">Không ghi</option><option>HD</option><option>4K</option><option>8K</option></select></div><div><label>Độ tuổi</label><select name="age"><option value="">Không ghi</option><option>13+</option><option>16+</option><option>18+</option></select></div></div>
+<label>Mô tả</label><textarea name="desc" rows="3" maxlength="1500"></textarea>
+<label>Nguồn / giấy phép (credit) *</label><input name="credit" required maxlength="300" placeholder="“Tên phim” © Tác giả, CC BY 4.0">
+<label>Link tải chính thức (https, tùy chọn)</label><input name="download" maxlength="500">
+<button class="btn main" type="submit">Lưu phim</button><div id="addMsg" class="note"></div></form><h3 style="margin-top:16px">Phim đã thêm bằng form</h3><div id="addList"></div></dialog>`);
+$x("#modBtn").insertAdjacentHTML("beforebegin", '<button class="chip2" id="addBtn" type="button" hidden>＋ Thêm phim</button>');
+$x("#addX").addEventListener("click", () => $x("#addDlg").close());
+function drawAddList() {
+  const L = MOVIES.filter(m => m.fromCatalog);
+  $x("#addList").innerHTML = L.length ? L.map(m => '<div class="rep"><b>' + esc(m.title) + "</b> (" + m.year + ') <button class="chip2" data-adel="' + esc(m.fromCatalog) + '">Xóa</button></div>').join("") : '<p class="note">Chưa có.</p>';
+}
+$x("#addBtn").addEventListener("click", () => { $x("#addDlg").showModal(); drawAddList(); });
+$x("#addForm").addEventListener("submit", async e => {
+  e.preventDefault(); const v = Object.fromEntries(new FormData(e.target)), msg = $x("#addMsg");
+  const yt = ytId(v.yt), tr = ytId(v.trailer), te = ytId(v.teaser);
+  if (!yt && !tr && !te) { msg.textContent = "Cần ít nhất một link YouTube hợp lệ (mã đúng 11 ký tự, nằm trước dấu ? hoặc &si=)."; return; }
+  const doc = {
+    title: v.title.trim(), viTitle: v.viTitle.trim(), yt, trailer: tr, teaser: te, year: +v.year, min: +v.min || 0, genre: v.genre.trim(), country: v.country.trim(), type: v.type, quality: v.quality, age: v.age,
+    desc: v.desc.trim(), credit: v.credit.trim(), download: /^https:\/\//.test(v.download.trim()) ? v.download.trim() : "", added: new Date().toISOString().slice(0, 10)
+  };
+  try {
+    if (!await ensureFB()) throw 0; const { S, db } = FB, id = slug(doc.title) + "-" + doc.year;
+    await S.setDoc(S.doc(db, "catalog", id), { ...doc, at: S.serverTimestamp() });
+    const old = MOVIES.findIndex(m => m.fromCatalog === id); if (old >= 0) MOVIES.splice(old, 1);
+    MOVIES.push({ ...doc, fromCatalog: id }); rebuildHome(); drawAddList(); e.target.reset(); msg.textContent = "Đã lưu. Phim đã hiện trên trang.";
+  } catch (x) { msg.textContent = "Không lưu được (cần đăng nhập Gmail admin đã xác minh và đã dán luật mới)."; }
+});
+$x("#addList").addEventListener("click", async e => {
+  const b = e.target.closest("[data-adel]"); if (!b || !confirm("Xóa phim này khỏi trang?")) return;
+  try { const { S, db } = FB; await S.deleteDoc(S.doc(db, "catalog", b.dataset.adel)); const i = MOVIES.findIndex(m => m.fromCatalog === b.dataset.adel); if (i >= 0) MOVIES.splice(i, 1); rebuildHome(); drawAddList(); }
+  catch { toast("Không xóa được."); }
+});
+async function loadCatalog() {                                    // nạp phim do admin thêm bằng form
+  if (!RF || !RF.cloud || !await ensureFB()) return;
+  try {
+    const { S, db } = FB, snap = await S.getDocs(S.query(S.collection(db, "catalog"), S.limit(300))); let n = 0;
+    snap.docs.forEach(d => {
+      const v = d.data(); if (!v.title || MOVIES.some(m => m.title === v.title && m.year == v.year)) return;
+      const m = { ...v, yt: ytId(v.yt), trailer: ytId(v.trailer), teaser: ytId(v.teaser), type: String(v.type || "le").trim(), fromCatalog: d.id }; delete m.at; MOVIES.push(m); n++;
+    });
+    if (n) rebuildHome();
+  } catch (e) { console.warn("Không tải được phim thêm từ máy chủ:", e.code || e); }
+}
+const waitCloud = setInterval(() => { if (RF && RF.cloud) { clearInterval(waitCloud); loadCatalog(); } }, 600); setTimeout(() => clearInterval(waitCloud), 30000);
+
+// ---------- Nối vào các chức năng có sẵn ----------
+const _om3 = openMovie;
+openMovie = function (i, k) {
+  const a = String(MOVIES[i].age || "");
+  if (/^18/.test(a)) { let ok = false; try { ok = sessionStorage.getItem("rf_18") === "1"; } catch { } if (!ok) { if (!confirm("Phim này dành cho người từ 18 tuổi trở lên. Bạn xác nhận mình đã đủ 18 tuổi?")) return; try { sessionStorage.setItem("rf_18", "1"); } catch { } } }
+  _om3(i, k); setHash(); drawSimilar(); drawResume();
+  if (a) $x("#m-meta").insertAdjacentHTML("afterbegin", '<span class="age">' + esc(a) + "</span>");
+};
+const _or = window.RFX.onRender;
+window.RFX.onRender = function () { _or(); $x("#addBtn").hidden = !(RF && RF.cloud && RF.isAdmin()); drawContinue(); };
+document.addEventListener("click", e => {
+  const g = s => e.target.closest(s);
+  if (g("[data-rnd]")) return randomMovie();
+  if (g("#shareBtn")) return share();
+  if (g("#brokenBtn")) return reportBroken();
+  if (g("#resumeGo")) { const t = $x("#resume")._t || 0; ytCmd("seekTo", [t, true]); setTimeout(() => ytCmd("seekTo", [t, true]), 1500); $x("#resume").hidden = true; return; }
+  if (g("#resumeNo")) { $x("#resume").hidden = true; return; }
+  const s = g("[data-sim]"); if (s) { const i = +s.dataset.sim, k = s.dataset.k; $x("#modal").close(); openMovie(i, k); $x("#modal").scrollTop = 0; }
+});
+rebuildHome(); openFromHash();

@@ -1,35 +1,35 @@
 
 // =====================================================================
 // cloud.js – Firebase Authentication + Cloud Firestore
+// Rapflix
 // =====================================================================
 
 const cfg = window.RF_FIREBASE || {};
 const V = "10.12.2";
 
 const VI = {
-  "auth/invalid-email": "Gmail không hợp lệ.",
-  "auth/email-already-in-use": "Gmail này đã được đăng ký.",
+  "auth/invalid-email": "Email không hợp lệ.",
+  "auth/email-already-in-use": "Email này đã được đăng ký.",
   "auth/weak-password": "Mật khẩu quá yếu, hãy dùng ít nhất 8 ký tự.",
-  "auth/invalid-credential": "Bạn nhập sai Gmail hoặc mật khẩu.",
-  "auth/wrong-password": "Bạn nhập sai Gmail hoặc mật khẩu.",
-  "auth/user-not-found": "Bạn nhập sai Gmail hoặc mật khẩu.",
+  "auth/invalid-credential": "Bạn nhập sai email hoặc mật khẩu.",
+  "auth/wrong-password": "Bạn nhập sai email hoặc mật khẩu.",
+  "auth/user-not-found": "Bạn nhập sai email hoặc mật khẩu.",
   "auth/too-many-requests": "Bạn thử quá nhiều lần, hãy đợi một lúc.",
   "auth/network-request-failed": "Không kết nối được mạng.",
   "auth/user-disabled": "Tài khoản này đã bị khóa.",
-  "auth/credential-already-in-use": "Gmail này đã được đăng ký.",
+  "auth/credential-already-in-use": "Email này đã được đăng ký.",
   "auth/admin-restricted-operation": "Bạn chưa bật đăng nhập ẩn danh trong Firebase.",
   "auth/operation-not-allowed": "Bạn chưa bật phương thức đăng nhập này trong Firebase.",
   "auth/unauthorized-domain": "Tên miền chưa được thêm vào Firebase Authorized domains.",
   "auth/invalid-api-key": "apiKey trong firebase-config.js bị sai.",
-  "auth/api-key-not-valid.-please-pass-a-valid-api-key.": "apiKey trong firebase-config.js bị sai.",
   "auth/configuration-not-found": "Bạn chưa bật Authentication trong Firebase.",
-  "auth/internal-error": "Máy chủ Firebase báo lỗi, hãy kiểm tra cấu hình.",
-  "permission-denied": "Máy chủ từ chối thao tác. Hãy kiểm tra Firestore Rules."
+  "auth/internal-error": "Máy chủ Firebase báo lỗi.",
+  "permission-denied": "Firebase từ chối thao tác. Hãy kiểm tra Firestore Rules."
 };
 
 const fail = e => {
-  const m = new Error(VI[e && e.code] || "Có lỗi, hãy thử lại.");
-  m.code = e && e.code;
+  const m = new Error(VI[e?.code] || "Có lỗi, hãy thử lại.");
+  m.code = e?.code;
   return m;
 };
 
@@ -52,17 +52,19 @@ const fail = e => {
     const uref = u => S.doc(db, "users", u.uid);
 
     let regName = "";
-    let timer = 0;
-    let pending = null;
     let authCb = null;
 
-    // Gửi thông tin người dùng cho giao diện
+    // ================================================================
+    // GỬI THÔNG TIN TÀI KHOẢN CHO GIAO DIỆN
+    // ================================================================
+
     const emit = async u => {
       if (!authCb) return;
 
-      if (!u) return authCb(null);
-
-      let info = null;
+      if (!u) {
+        authCb(null);
+        return;
+      }
 
       try {
         const snap = await S.getDoc(uref(u));
@@ -83,7 +85,7 @@ const fail = e => {
           await S.setDoc(uref(u), d);
         }
 
-        info = {
+        const info = {
           uid: u.uid,
           email: (u.email || "").toLowerCase(),
           verified: u.emailVerified,
@@ -92,6 +94,8 @@ const fail = e => {
           avatar: d.avatar || "s0",
           data: d.data || {}
         };
+
+        authCb(info);
 
       } catch (e) {
         console.warn("Không đọc được dữ liệu tài khoản:", e.code || e);
@@ -104,43 +108,25 @@ const fail = e => {
 
         try {
           await A.signOut(auth);
-        } catch {}
+        } catch { }
 
-        return authCb(null);
-      }
-
-      authCb(info);
-    };
-
-    // Lưu dữ liệu người dùng
-    const flushNow = async () => {
-      clearTimeout(timer);
-
-      const u = auth.currentUser;
-      const d = pending;
-      pending = null;
-
-      if (u && d) {
-        try {
-          await S.setDoc(
-            uref(u),
-            { data: d },
-            { merge: true }
-          );
-        } catch (e) {
-          console.warn("Không lưu được dữ liệu:", e.code || e);
-        }
+        authCb(null);
       }
     };
 
-    // API Firebase dành cho Rapflix
+    // ================================================================
+    // API FIREBASE CHO RAPFLIX
+    // ================================================================
+
     window.RFCloud = {
 
+      // Theo dõi trạng thái đăng nhập
       onAuth(cb) {
         authCb = cb;
-        A.onAuthStateChanged(auth, u => emit(u));
+        return A.onAuthStateChanged(auth, u => emit(u));
       },
 
+      // Đăng nhập khách
       async loginGuest() {
         try {
           await A.signInAnonymously(auth);
@@ -149,6 +135,16 @@ const fail = e => {
         }
       },
 
+      // Đăng xuất
+      async logout() {
+        try {
+          await A.signOut(auth);
+        } catch (e) {
+          throw fail(e);
+        }
+      },
+
+      // Đăng ký Email / Password
       async register(name, email, pw) {
         regName = name;
 
@@ -156,11 +152,10 @@ const fail = e => {
           const u0 = auth.currentUser;
 
           if (u0 && u0.isAnonymous) {
-            // Nâng cấp tài khoản khách, giữ UID và dữ liệu
-            const c = await A.linkWithCredential(
-              u0,
-              A.EmailAuthProvider.credential(email, pw)
-            );
+            // Nâng cấp tài khoản khách, giữ UID và dữ liệu cũ
+            const credential = A.EmailAuthProvider.credential(email, pw);
+
+            const c = await A.linkWithCredential(u0, credential);
 
             await S.setDoc(
               uref(c.user),
@@ -168,7 +163,7 @@ const fail = e => {
               { merge: true }
             );
 
-            A.sendEmailVerification(c.user).catch(() => {});
+            A.sendEmailVerification(c.user).catch(() => { });
             await emit(c.user);
 
           } else {
@@ -178,7 +173,7 @@ const fail = e => {
               pw
             );
 
-            A.sendEmailVerification(c.user).catch(() => {});
+            A.sendEmailVerification(c.user).catch(() => { });
           }
 
         } catch (e) {
@@ -187,36 +182,121 @@ const fail = e => {
         }
       },
 
-      // Bình luận phim
+      // Đăng nhập Email / Password
+      async login(email, pw) {
+        try {
+          await A.signInWithEmailAndPassword(auth, email, pw);
+        } catch (e) {
+          throw fail(e);
+        }
+      },
+
+      // Gửi lại email xác minh
+      async resendVerification() {
+        const u = auth.currentUser;
+        if (!u) throw new Error("Bạn chưa đăng nhập.");
+
+        try {
+          await A.sendEmailVerification(u);
+        } catch (e) {
+          throw fail(e);
+        }
+      },
+
+      // Kiểm tra xác minh email
+      async refresh() {
+        const u = auth.currentUser;
+        if (!u) return false;
+
+        try {
+          await u.reload();
+          await u.getIdToken(true);
+          return u.emailVerified;
+        } catch (e) {
+          throw fail(e);
+        }
+      },
+
+      // Lấy thông tin người dùng hiện tại
+      currentUser() {
+        return auth.currentUser;
+      },
+
+      // ==============================================================
+      // FIRESTORE – DỮ LIỆU NGƯỜI DÙNG
+      // ==============================================================
+
+      // Lưu dữ liệu người dùng
+      async saveData(data) {
+        const u = auth.currentUser;
+        if (!u) throw new Error("Bạn chưa đăng nhập.");
+
+        try {
+          await S.setDoc(
+            uref(u),
+            { data },
+            { merge: true }
+          );
+        } catch (e) {
+          throw fail(e);
+        }
+      },
+
+      // Cập nhật tên và avatar
+      async updateProfile({ name, avatar }) {
+        const u = auth.currentUser;
+        if (!u) throw new Error("Bạn chưa đăng nhập.");
+
+        const update = {};
+
+        if (name !== undefined) update.name = name;
+        if (avatar !== undefined) update.avatar = avatar;
+
+        try {
+          await S.setDoc(uref(u), update, { merge: true });
+          await emit(u);
+        } catch (e) {
+          throw fail(e);
+        }
+      },
+
+      // ==============================================================
+      // BÌNH LUẬN PHIM
+      // ==============================================================
+
       async comments(key) {
-        const q = S.query(
-          S.collection(db, "movies", encodeURIComponent(key), "comments"),
-          S.orderBy("at", "desc"),
-          S.limit(40)
-        );
+        try {
+          const q = S.query(
+            S.collection(db, "movies", encodeURIComponent(key), "comments"),
+            S.orderBy("at", "desc"),
+            S.limit(40)
+          );
 
-        return (await S.getDocs(q)).docs.map(d => {
-          const v = d.data();
+          const result = await S.getDocs(q);
 
-          return {
-            id: d.id,
-            uid: v.uid,
-            name: v.name,
-            avatar: v.avatar,
-            text: v.text,
-            at: v.at && v.at.toMillis
-              ? v.at.toMillis()
-              : Date.now()
-          };
-        });
+          return result.docs.map(d => {
+            const v = d.data();
+
+            return {
+              id: d.id,
+              uid: v.uid,
+              name: v.name,
+              avatar: v.avatar,
+              text: v.text,
+              at: v.at?.toMillis
+                ? v.at.toMillis()
+                : Date.now()
+            };
+          });
+
+        } catch (e) {
+          throw fail(e);
+        }
       },
 
       async addComment(key, { name, avatar, text }) {
         const u = auth.currentUser;
-
-        if (!u) {
-          throw new Error("Hãy đăng nhập để bình luận.");
-        }
+        if (!u) throw new Error("Hãy đăng nhập để bình luận.");
 
         try {
           await S.addDoc(
@@ -233,7 +313,7 @@ const fail = e => {
 
         } catch (e) {
           throw e.code === "permission-denied"
-            ? new Error("Không đăng được bình luận. Hãy xác minh email trước.")
+            ? new Error("Không đăng được bình luận. Hãy kiểm tra xác minh email và Firestore Rules.")
             : fail(e);
         }
       },
@@ -251,49 +331,43 @@ const fail = e => {
         }
       },
 
-      // Kiểm tra xác minh email
-      async refresh() {
-        const u = auth.currentUser;
+      // ==============================================================
+      // ĐÁNH GIÁ PHIM
+      // ==============================================================
 
-        if (!u) return false;
-
+      async aggregate(key) {
         try {
-          await u.reload();
-          await u.getIdToken(true);
+          const q = S.query(
+            S.collection(db, "ratings"),
+            S.where("movie", "==", key)
+          );
+
+          const r = (
+            await S.getAggregateFromServer(q, {
+              n: S.count(),
+              avg: S.average("score")
+            })
+          ).data();
+
+          return {
+            n: r.n || 0,
+            avg: r.avg || 0
+          };
+
         } catch (e) {
           throw fail(e);
         }
-
-        return u.emailVerified;
-      },
-
-      // Thống kê đánh giá phim
-      async aggregate(key) {
-        const q = S.query(
-          S.collection(db, "ratings"),
-          S.where("movie", "==", key)
-        );
-
-        const r = (
-          await S.getAggregateFromServer(q, {
-            n: S.count(),
-            avg: S.average("score")
-          })
-        ).data();
-
-        return {
-          n: r.n || 0,
-          avg: r.avg || 0
-        };
       }
 
     };
 
     dispatchEvent(new Event("rf-cloud-ready"));
 
+    console.log("Rapflix Firebase connected successfully.");
+
   } catch (e) {
     console.warn(
-      "Không kết nối được Firebase, dùng chế độ lưu trong trình duyệt:",
+      "Không kết nối được Firebase:",
       e
     );
   }

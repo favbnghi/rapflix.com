@@ -516,10 +516,38 @@ function myThumb() {
   return new Promise(res => { const i = new Image(); i.onload = () => { const c = document.createElement("canvas"); c.width = c.height = 40; c.getContext("2d").drawImage(i, 0, 0, 40, 40); const t = c.toDataURL("image/jpeg", .7); res(t.length <= 6000 ? t : ""); }; i.onerror = () => res(""); i.src = a; });
 }
 async function postC(key, text, parent) {
-  const { S, db } = FB, u = RF.cu, sample = /^s\d+$/.test(u.avatar), thumb = sample ? "" : await myThumb();
+  const { S, db } = FB;
+  const u = RF.cu;
+
+  if (!u || !u.uid) {
+    throw new Error("Bạn cần đăng nhập.");
+  }
+
+  if (u.banned) {
+    throw new Error("Tài khoản của bạn đã bị khóa bình luận.");
+  }
+
+  const sample = /^s\d+$/.test(u.avatar || "");
+  const thumb = sample ? "" : await myThumb();
+
   const b = S.writeBatch(db);
-  b.set(S.doc(colRef(key)), { movie: key, uid: u.uid, name: u.name, avatar: sample ? u.avatar : "up", thumb, text, parent: parent || "", reports: 0, at: S.serverTimestamp() });
-  b.set(S.doc(db, "limits", u.uid), { last: S.serverTimestamp() });   // dùng để giới hạn tốc độ đăng bình luận
+
+  b.set(S.doc(colRef(key)), {
+    movie: key,
+    uid: u.uid,
+    name: u.name,
+    avatar: sample ? u.avatar : "up",
+    thumb,
+    text,
+    parent: parent || "",
+    reports: 0,
+    at: S.serverTimestamp()
+  });
+
+  b.set(S.doc(db, "limits", u.uid), {
+    last: S.serverTimestamp()
+  });
+
   await b.commit();
 }
 const perm = (e, m) => new Error(e && e.code === "permission-denied" ? m : "Có lỗi, hãy thử lại.");
@@ -540,11 +568,16 @@ async function renderCmts() {
     const me = cu && cu.uid, adm = RF.isAdmin(), kids = {};
     all.filter(c => c.parent).forEach(c => (kids[c.parent] = kids[c.parent] || []).push(c));
     Object.values(kids).forEach(a => a.sort((x, y) => x.at - y.at));
+
     const one = (c, isReply) => {
-      const mine = me && c.uid === me, hid = c.reports >= 3 && !mine && !adm;
+      const mine = me && c.uid === me;
+      const reportCount = Number(c.reports || 0);
+      const hid = reportCount >= 3 && !mine && !adm;
       if (hid) return '<div class="cmt' + (isReply ? " reply" : "") + '"><p class="cmt-hidden">Bình luận đang chờ admin kiểm duyệt.</p></div>';
       const ok = cu && cu.verified;
-      return '<div class="cmt' + (isReply ? " reply" : "") + '" data-cid="' + esc(c.id) + '">' + cav(c) + "<div><b>" + esc(c.name) + '</b> <span class="meta">' + ago(c.at) + (c.edited ? " · đã sửa" : "") + "</span>" + (adm && c.reports ? ' <span class="flag">⚑ ' + c.reports + " báo cáo</span>" : "")
+      return '<div class="cmt' + (isReply ? " reply" : "") + '" data-cid="' + esc(c.id) + '">' + cav(c) + "<div><b>" + esc(c.name) + '</b> <span class="meta">' + ago(c.at) + (c.edited ? " · đã sửa" : "") + "</span>" + (adm && reportCount > 0
+        ? ' <span class="flag">⚑ ' + reportCount + " báo cáo</span>"
+        : "")
         + '<p class="ctext">' + esc(c.text) + '</p><div class="cacts">'
         + (ok ? '<button type="button" class="linkbtn" data-reply="' + esc(c.parent || c.id) + '" data-at="' + esc(c.name) + '">Trả lời</button>' : "")
         + (mine && ok ? '<button type="button" class="linkbtn" data-edit="' + esc(c.id) + '">Sửa</button>' : "")
@@ -560,7 +593,7 @@ function checkText(text, all) {
   if (!text) return "Hãy nhập nội dung.";
   if (LINK.test(text)) return "Bình luận không được chứa đường link.";
   if (/(.)\1{9,}/.test(text)) return "Bình luận có ký tự lặp quá nhiều.";
-  if (all && all.some(c => c.uid === RF.cu.uid && c.text === text)) return "Bạn đã đăng đúng nội dung này rồi.";
+  if (all && all.some(c => c.uid === RF.cu.uid && c.text === text)) return "Bạn đã đăng nội dung này rồi.";
   return "";
 }
 const cm = $x("#cmts2");
@@ -577,6 +610,7 @@ cm.addEventListener("submit", async e => {
   try { await postC(key, t, f.dataset.parent); lastPost = Date.now(); openForm = null; renderCmts(); }
   catch (x) { say(perm(x, "Chưa đăng được: email chưa xác minh, bạn gửi quá nhanh (20 giây/bình luận), nội dung có link, hoặc tài khoản bị hạn chế.").message); f.querySelector("button").disabled = false; }
 });
+
 cm.addEventListener("click", async e => {
   const key = movieKey(MOVIES[cur]), g = s => e.target.closest(s);
   if (g("#cLogin")) return RF.openAcct("in");
@@ -589,16 +623,64 @@ cm.addEventListener("click", async e => {
   const dl = g("[data-cdel]");
   if (dl && confirm("Xóa bình luận này?")) { try { const { S } = FB; await S.deleteDoc(S.doc(colRef(key), dl.dataset.cdel)); renderCmts(); } catch (x) { say(perm(x, "Bạn không có quyền xóa bình luận này.").message); } return; }
   const rp = g("[data-report]");
+
   if (rp) {
-    const c = (cm._all || []).find(x => x.id === rp.dataset.report); const reason = (prompt("Lý do báo cáo (ví dụ: spam, quảng cáo, xúc phạm, spoil):", "Spam") || "").trim().slice(0, 100); if (!reason) return;
+    const c = (cm._all || []).find(x => x.id === rp.dataset.report);
+
+    if (!c) return say("Bình luận không còn tồn tại.");
+
+    const reason = (
+      prompt("Lý do báo cáo (ví dụ: spam, quảng cáo, xúc phạm, spoil):", "Spam") || ""
+    ).trim().slice(0, 100);
+
+    if (!reason) return;
+
     try {
-      const { S, db } = FB, u = RF.cu, b = S.writeBatch(db);
-      b.set(S.doc(db, "reports", c.id + "__" + u.uid), { movie: key, cid: c.id, uid: u.uid, tuid: c.uid, cname: c.name, reason, text: c.text.slice(0, 200), at: S.serverTimestamp(), status: "open" });
-      b.update(S.doc(colRef(key), c.id), { reports: S.increment(1) }); await b.commit(); say("Đã gửi báo cáo cho admin. Cảm ơn bạn!"); renderCmts();
+      const { S, db } = FB;
+      const u = RF.cu;
+
+      if (!u || !u.uid) {
+        return say("Bạn cần đăng nhập để báo cáo.");
+      }
+
+      const reportRef = S.doc(db, "reports", c.id + "__" + u.uid);
+      const oldReport = await S.getDoc(reportRef);
+
+      if (oldReport.exists()) {
+        return say("Bạn đã báo cáo bình luận này rồi.");
+      }
+
+      const b = S.writeBatch(db);
+
+      b.set(reportRef, {
+        movie: key,
+        cid: c.id,
+        uid: u.uid,
+        tuid: c.uid,
+        cname: c.name,
+        reason,
+        text: String(c.text || "").slice(0, 200),
+        at: S.serverTimestamp(),
+        status: "open"
+      });
+
+      b.update(S.doc(colRef(key), c.id), {
+        reports: S.increment(1)
+      });
+
+      await b.commit();
+
+      say("Đã gửi báo cáo. Cảm ơn bạn!");
+      renderCmts();
+
+    } catch (x) {
+      say(perm(x, "Không gửi được báo cáo. Có thể bình luận đã bị xóa hoặc bạn không có quyền.").message);
     }
-    catch (x) { say(perm(x, "Bạn đã báo cáo bình luận này rồi, hoặc email chưa xác minh.").message); }
+
+    return;
   }
 });
+
 
 // ----- Bảng kiểm duyệt cho admin -----
 document.body.insertAdjacentHTML("beforeend", '<dialog id="modDlg" aria-label="Kiểm duyệt"><button class="close" id="modX" aria-label="Đóng">×</button><h3>Báo cáo chờ xử lý</h3><div id="modBody"></div></dialog>');
@@ -903,13 +985,46 @@ document.addEventListener("click", e => {
 });
 rebuildHome(); openFromHash();
 
-// ----- Nút "Dùng thử với tư cách khách" trong hộp thoại tài khoản -----
-new MutationObserver(() => {
-  const b = $x("#acctBody"); if (!b || !RF || !RF.cloud || RF.cu || b.querySelector("#guestBtn") || !b.querySelector("#fIn, #fUp")) return;
-  b.insertAdjacentHTML("beforeend", '<button type="button" class="chip2" id="guestBtn" style="margin-top:12px">Dùng thử với tư cách khách</button>');
-}).observe($x("#acctBody"), { childList: true });
+// ----- Nút "Dùng thử với tư cách khách" -----
+const acctBody = $x("#acctBody");
+
+if (acctBody) {
+  const addGuestButton = () => {
+    const b = $x("#acctBody");
+
+    if (!b || !RF || !RF.cloud || RF.cu) return;
+    if (b.querySelector("#guestBtn")) return;
+    if (!b.querySelector("#fIn, #fUp")) return;
+
+    b.insertAdjacentHTML(
+      "beforeend",
+      '<button type="button" class="chip2" id="guestBtn" style="margin-top:12px">Dùng thử với tư cách khách</button>'
+    );
+  };
+
+  new MutationObserver(addGuestButton).observe(acctBody, {
+    childList: true,
+    subtree: true
+  });
+
+  addGuestButton();
+}
+
 document.addEventListener("click", async e => {
-  if (!e.target.closest("#guestBtn")) return;
+  const btn = e.target.closest("#guestBtn");
+  if (!btn) return;
+
   const say = m => (typeof toast === "function" ? toast : alert)(m);
-  try { await RF.cloud.loginGuest(); $x("#acctDlg").close(); say("Đang dùng tài khoản khách. Hãy đăng ký để giữ dữ liệu lâu dài."); } catch (x) { say(x.message); }
+
+  btn.disabled = true;
+
+  try {
+    await RF.cloud.loginGuest();
+    const dlg = $x("#acctDlg");
+    if (dlg) dlg.close();
+    say("Đang dùng tài khoản khách. Hãy đăng ký để giữ dữ liệu lâu dài.");
+  } catch (x) {
+    say(x.message || "Không thể đăng nhập bằng tài khoản khách.");
+    btn.disabled = false;
+  }
 });

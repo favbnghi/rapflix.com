@@ -14,12 +14,12 @@ service cloud.firestore {
 
     function isVerified() {
       return isSignedIn()
-        && request.auth.token.email_verified == true;
+       && request.auth.token.email_verified == true;
     }
 
     function isMember() {
       return isSignedIn()
-        && request.auth.token.firebase.sign_in_provider != 'anonymous';
+       && request.auth.token.firebase.sign_in_provider != 'anonymous';
     }
 
     function isAdmin() {
@@ -134,30 +134,32 @@ service cloud.firestore {
         && request.resource.data.reports == 0
         && request.resource.data.at == request.time;
 
+      
       allow update:
         if isVerified() && (
-          // Chủ bình luận chỉnh sửa
-          (
-            resource.data.uid == request.auth.uid
-            && notBanned()
-            && request.resource.data.diff(resource.data)
-              .affectedKeys().hasOnly(['text', 'edited'])
-            && request.resource.data.text is string
-            && request.resource.data.text.size() >= 1
-            && request.resource.data.text.size() <= 500
-            && request.resource.data.edited == request.time
-          )
+    // Chủ bình luận chỉnh sửa
+    (
+      resource.data.uid == request.auth.uid
+      && notBanned()
+      && request.resource.data.diff(resource.data)
+        .affectedKeys().hasOnly(['text', 'edited'])
+      && request.resource.data.text is string
+      && request.resource.data.text.size() >= 1
+      && request.resource.data.text.size() <= 500
+      && request.resource.data.edited == request.time
+    )
 
-          ||
+    ||
 
-          // Admin đặt lại số báo cáo
-          (
-            isAdmin()
-            && request.resource.data.diff(resource.data)
-              .affectedKeys().hasOnly(['reports'])
-            && request.resource.data.reports == 0
-          )
-        );
+    // Admin đặt lại số báo cáo
+    (
+      isAdmin()
+      && request.resource.data.diff(resource.data)
+        .affectedKeys().hasOnly(['reports'])
+      && request.resource.data.reports == 0
+    )
+  );
+
 
       allow delete:
         if isSignedIn()

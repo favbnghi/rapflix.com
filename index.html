@@ -1335,6 +1335,278 @@
       font-size: 14px;
       min-height: 18px
     }
+
+
+    /* =====================================
+   RAPFLIX RESPONSIVE - MOBILE / TABLET
+===================================== */
+
+    /* Tránh tràn chiều ngang */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      width: 100%;
+      overflow-x: clip;
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      width: 100%;
+      min-width: 0;
+      overflow-x: clip;
+    }
+
+    img,
+    video,
+    iframe {
+      max-width: 100%;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      max-width: 100%;
+    }
+
+    .grid>*,
+    .row>*,
+    .info>* {
+      min-width: 0;
+    }
+
+    /* Dialog và cửa sổ */
+    dialog {
+      width: min(960px, calc(100% - 24px));
+      max-width: calc(100% - 24px);
+      max-height: calc(100dvh - 24px);
+      margin: auto;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    dialog form {
+      min-width: 0;
+    }
+
+    #modDlg,
+    #addDlg,
+    #acctDlg {
+      width: min(600px, calc(100% - 24px));
+      max-width: calc(100% - 24px);
+      max-height: calc(100dvh - 24px);
+      overflow-y: auto;
+    }
+
+    /* Khung video */
+    .player {
+      width: 100%;
+      max-width: 100%;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      margin-inline: auto;
+    }
+
+    .player iframe {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Kết quả tìm kiếm */
+    .grid {
+      grid-template-columns: repeat(auto-fill,
+          minmax(min(100%, 180px), 1fr));
+    }
+
+    /* Nội dung không bị ép tràn */
+    #cmts,
+    #modBody,
+    #addList,
+    #r-grid,
+    .info {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    /* Tablet */
+    @media (min-width: 601px) and (max-width: 1024px) {
+      :root {
+        --pad: 28px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(auto-fill,
+            minmax(190px, 1fr));
+        gap: 14px;
+      }
+
+      .info {
+        padding: 18px;
+      }
+
+      .tabs {
+        padding-inline: 16px;
+        overflow-x: auto;
+      }
+
+      .tabs .tab {
+        flex: none;
+      }
+
+      #results {
+        padding-inline: var(--pad);
+      }
+    }
+
+    /* Điện thoại */
+    @media (max-width: 600px) {
+      :root {
+        --pad: 16px;
+      }
+
+      header {
+        width: 100%;
+        max-width: 100%;
+        gap: 8px;
+        padding-inline: 12px;
+      }
+
+      .logo {
+        font-size: 21px;
+        flex-shrink: 0;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      #results {
+        padding: 86px var(--pad) 32px;
+      }
+
+      #results h2 {
+        font-size: 20px;
+      }
+
+      .billboard {
+        height: min(68dvh, 600px);
+        min-height: 360px;
+      }
+
+      .bb-body {
+        padding-inline: var(--pad);
+      }
+
+      .bb-body h1 {
+        font-size: clamp(25px, 7vw, 38px);
+      }
+
+      .bb-body p {
+        font-size: 14px;
+      }
+
+      .info {
+        padding: 16px;
+      }
+
+      .info h3 {
+        font-size: 22px;
+        padding-right: 36px;
+        overflow-wrap: anywhere;
+      }
+
+      .info .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .info .actions>* {
+        max-width: 100%;
+      }
+
+      .tabs {
+        padding: 10px 12px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .tabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      .tabs .tab {
+        flex: none;
+      }
+
+      #acctDlg,
+      #modDlg,
+      #addDlg {
+        padding: 18px;
+        border-radius: 14px;
+      }
+
+      #addDlg .two {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      #r-tools,
+      .filters {
+        gap: 8px;
+      }
+
+      .capsule {
+        padding-inline: 8px;
+      }
+
+      .capsule-in {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+
+      .capsule a,
+      .capsule button {
+        min-width: 54px;
+        padding-inline: 8px;
+      }
+
+      footer {
+        padding-inline: var(--pad);
+        padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .close {
+        top: 8px;
+        right: 8px;
+      }
+    }
+
+    /* Điện thoại màn hình rất nhỏ */
+    @media (max-width: 360px) {
+      :root {
+        --pad: 12px;
+      }
+
+      .grid {
+        gap: 8px;
+      }
+
+      .logo {
+        font-size: 19px;
+      }
+
+      .capsule a,
+      .capsule button {
+        min-width: 48px;
+        font-size: 9px;
+      }
+    }
   </style>
 </head>
 

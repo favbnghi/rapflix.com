@@ -15,7 +15,7 @@ const VI = {
   "auth/wrong-password": "Bạn nhập sai email hoặc mật khẩu.",
   "auth/user-not-found": "Bạn nhập sai email hoặc mật khẩu.",
   "auth/too-many-requests": "Bạn thử quá nhiều lần, hãy đợi một lúc.",
-  "auth/network-request-failed": "Không kết nối được mạng.",
+  "auth/network-request-failed": "Máy chủ không kết nối được mạng.",
   "auth/user-disabled": "Tài khoản này đã bị khóa.",
   "auth/credential-already-in-use": "Email này đã được đăng ký.",
   "auth/admin-restricted-operation": "Bạn chưa bật đăng nhập ẩn danh trong Firebase.",
@@ -24,7 +24,10 @@ const VI = {
   "auth/invalid-api-key": "apiKey trong firebase-config.js bị sai.",
   "auth/configuration-not-found": "Bạn chưa bật Authentication trong Firebase.",
   "auth/internal-error": "Máy chủ Firebase báo lỗi.",
-  "permission-denied": "Firebase từ chối thao tác. Hãy kiểm tra Firestore Rules."
+  "permission-denied": "Firebase từ chối thao tác. Bạn hãy kiểm tra Firestore Rules.",
+  "unavailable": "Không kết nối được Firestore. Bạn hãy kiểm tra mạng và trạng thái Firebase.",
+  "failed-precondition": "Firestore chưa được cấu hình đúng hoặc thiếu chỉ mục.",
+  "not-found": "Không tìm thấy tài liệu hoặc cơ sở dữ liệu."
 };
 
 const fail = e => {
@@ -98,17 +101,15 @@ const fail = e => {
         authCb(info);
 
       } catch (e) {
-        console.warn("Không đọc được dữ liệu tài khoản:", e.code || e);
+        console.warn("Lỗi đọc tài khoản chi tiết:", e);
+        console.log("Firebase error code:", e.code);
+        console.log("Firebase error message:", e.message);
 
         alert(
           "Đăng nhập được nhưng không đọc được dữ liệu tài khoản (" +
           (e.code || "lỗi lạ") +
           ").\nHãy kiểm tra Firestore Database và Firestore Rules."
         );
-
-        try {
-          await A.signOut(auth);
-        } catch { }
 
         authCb(null);
       }
@@ -238,8 +239,52 @@ const fail = e => {
             { merge: true }
           );
         } catch (e) {
+          console.error("Lỗi lưu dữ liệu:", e);
           throw fail(e);
         }
+      },
+
+      async saveProfile(profile) {
+        return this.updateProfile(profile);
+      },
+
+      async resend() {
+        return this.resendVerification();
+      },
+
+      async reset(email) {
+        try {
+          await A.sendPasswordResetEmail(auth, email);
+        } catch (e) {
+          throw fail(e);
+        }
+      },
+
+      async setVote(key, score) {
+        const u = auth.currentUser;
+        if (!u) throw new Error("Bạn chưa đăng nhập.");
+
+        const id = encodeURIComponent(key) + "_" + u.uid;
+        const ref = S.doc(db, "ratings", id);
+
+        try {
+          if (!score) {
+            await S.deleteDoc(ref);
+          } else {
+            await S.setDoc(ref, {
+              movie: key,
+              uid: u.uid,
+              score: Number(score)
+            });
+          }
+        } catch (e) {
+          throw fail(e);
+        }
+      },
+
+      async flush() {
+        // Các thao tác saveData đã được await khi gọi trực tiếp.
+        return;
       },
 
       // Cập nhật tên và avatar

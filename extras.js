@@ -529,7 +529,7 @@ async function renderCmts() {
   const box = $x("#cmts2"); if (!box || !$x("#modal").open) return;
   if (!RF || !RF.cloud) { box.innerHTML = '<h4>Bình luận</h4><p class="note">Bình luận sẽ bật khi trang được kết nối máy chủ (Firebase).</p>'; return; }
   const tok = ++tok2, key = movieKey(MOVIES[cur]), cu = RF.cu;
-  const form = !cu ? '<p class="note">Hãy <button type="button" class="linkbtn" id="cLogin">đăng nhập</button> để bình luận.</p>'
+  const form = !cu || !cu.email ? '<p class="note">Hãy <button type="button" class="linkbtn" id="cLogin">đăng nhập</button> để bình luận.</p>'
     : !cu.verified ? '<p class="note">Cần xác minh email để bình luận (bấm link trong email Firebase gửi cho bạn, nhớ xem mục Spam). <button type="button" class="chip2" id="cResend">Gửi lại email</button> <button type="button" class="chip2" id="cVerified">Tôi đã xác minh</button></p>'
       : '<form id="cForm2" data-parent=""><textarea name="t" maxlength="500" rows="2" placeholder="Viết bình luận (tối đa 500 ký tự, không chèn link)" aria-label="Bình luận" required></textarea><button class="btn main" type="submit">Gửi</button></form>';
   box.innerHTML = "<h4>Bình luận</h4>" + form + '<div id="cMsg2" class="note"></div><div id="cList2"><p class="note">Đang tải bình luận…</p></div>';
@@ -806,8 +806,7 @@ const _sl2 = showLib; showLib = function (tab = "fav") { if (tab === "stats") re
 $x(".actions").insertAdjacentHTML("beforeend", '<button class="btn soft save" id="shareBtn" type="button">↗ Chia sẻ</button><button class="btn soft save" id="brokenBtn" type="button">⚠ Video lỗi</button>');
 async function reportBroken() {
   if (!RF || !RF.cloud) return toast("Báo lỗi cần bật máy chủ (Firebase).");
-  if (!RF.cu) { RF.openAcct("in"); return; }
-  const kind = tabNow(), key = movieKey(MOVIES[cur]);
+  if (!RF.cu || !RF.cu.email) { RF.openAcct("in"); return; } const kind = tabNow(), key = movieKey(MOVIES[cur]);
   try {
     if (!await ensureFB()) throw 0; const { S, db } = FB;
     await S.setDoc(S.doc(db, "broken", enc(key) + "__" + kind + "__" + RF.cu.uid), { movie: key, kind, uid: RF.cu.uid, at: S.serverTimestamp() });
@@ -903,3 +902,14 @@ document.addEventListener("click", e => {
   const s = g("[data-sim]"); if (s) { const i = +s.dataset.sim, k = s.dataset.k; $x("#modal").close(); openMovie(i, k); $x("#modal").scrollTop = 0; }
 });
 rebuildHome(); openFromHash();
+
+// ----- Nút "Dùng thử với tư cách khách" trong hộp thoại tài khoản -----
+new MutationObserver(() => {
+  const b = $x("#acctBody"); if (!b || !RF || !RF.cloud || RF.cu || b.querySelector("#guestBtn") || !b.querySelector("#fIn, #fUp")) return;
+  b.insertAdjacentHTML("beforeend", '<button type="button" class="chip2" id="guestBtn" style="margin-top:12px">Dùng thử với tư cách khách</button>');
+}).observe($x("#acctBody"), { childList: true });
+document.addEventListener("click", async e => {
+  if (!e.target.closest("#guestBtn")) return;
+  const say = m => (typeof toast === "function" ? toast : alert)(m);
+  try { await RF.cloud.loginGuest(); $x("#acctDlg").close(); say("Đang dùng tài khoản khách. Hãy đăng ký để giữ dữ liệu lâu dài."); } catch (x) { say(x.message); }
+});

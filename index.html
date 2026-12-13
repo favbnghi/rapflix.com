@@ -1984,8 +1984,44 @@
       };
 
       // ---- ảnh đại diện
-      const SAMPLES = [["🌸", "#ffd6e0"], ["🐱", "#ffe9b8"], ["🌙", "#d9d4ff"], ["⭐", "#c9f0e4"], ["☁️", "#cfe6ff"]];
-      const av = a => a && a.startsWith("data:image/") ? `<img src="${a}" alt="">` : `<span style="background:${(SAMPLES[+String(a || "s0").slice(1)] || SAMPLES[0])[1]}">${(SAMPLES[+String(a || "s0").slice(1)] || SAMPLES[0])[0]}</span>`;
+      const SAMPLES = [
+        ["🌸", "#ffd6e0"],
+        ["🐱", "#ffe9b8"],
+        ["🌙", "#d9d4ff"],
+        ["☁️", "#cfe6ff"],
+        ["🐰", "#ffe0ed"],
+        ["🦋", "#d9e8ff"],
+        ["🍀", "#d9f5d0"],
+        ["🐻", "#ead9c8"],
+        ["🎀", "#ffd1e8"],
+        ["🌷", "#f7d9ef"],
+        ["🐼", "#e5e5e5"],
+        ["🍒", "#ffc6d0"],
+        ["🪐", "#d8d2ff"],
+        ["👼", "#fce7f3"],
+        ["🧸", "#ead9c8"],
+        ["🎧", "#dce7ff"],
+        ["💎", "#d9f0ff"],
+        ["🍥", "#ffe0eb"],
+        ["🐹", "#f5dfc8"],
+        ["🐸", "#d8f3dc"],
+        ["🌻", "#fff1b8"],
+        ["🦊", "#ffdec2"],
+        ["🐣", "#fff4c2"],
+        ["🐧", "#dceeff"],
+        ["🐻", "#ead9c8"]
+      ];
+
+      const av = a => {
+        if (a && a.startsWith("data:image/")) {
+          return `<img src="${a}" alt="">`;
+        }
+
+        const index = Math.max(0, Number(String(a || "s0").slice(1)) || 0);
+        const sample = SAMPLES[index] || SAMPLES[0];
+
+        return `<span style="background:${sample[1]}">${sample[0]}</span>`;
+      };
       const head = () => { $("#acct").innerHTML = av(profile().avatar); $("#acct").title = profile().name; };
       const fmt = s => { s = Math.round(s); return `${Math.floor(s / 3600)} giờ ${Math.floor(s % 3600 / 60)} phút ${s % 60} giây`; };
 

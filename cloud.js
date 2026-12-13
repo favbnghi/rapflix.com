@@ -1,4 +1,3 @@
-
 // =====================================================================
 // cloud.js – Firebase Authentication + Cloud Firestore
 // Rapflix
@@ -71,9 +70,12 @@ const fail = e => {
 
       try {
         const snap = await S.getDoc(uref(u));
-        let d = snap.exists() ? snap.data() : null;
 
-        if (!d) {
+        let d;
+
+        if (snap.exists()) {
+          d = snap.data() || {};
+        } else {
           d = {
             name: regName || (
               u.isAnonymous
@@ -84,8 +86,7 @@ const fail = e => {
             data: {}
           };
 
-          regName = "";
-          await S.setDoc(uref(u), d);
+          await S.setDoc(uref(u), d, { merge: true });
         }
 
         const info = {
@@ -93,27 +94,34 @@ const fail = e => {
           email: (u.email || "").toLowerCase(),
           verified: u.emailVerified,
           anon: u.isAnonymous,
-          name: d.name,
+          name: d.name || (
+            u.email
+              ? u.email.split("@")[0]
+              : "Người dùng"
+          ),
           avatar: d.avatar || "s0",
-          data: d.data || {}
+          data: d.data && typeof d.data === "object"
+            ? d.data
+            : {}
         };
 
+        regName = "";
         authCb(info);
 
       } catch (e) {
-        console.warn("Lỗi đọc tài khoản chi tiết:", e);
-        console.log("Firebase error code:", e.code);
-        console.log("Firebase error message:", e.message);
-
-        alert(
-          "Đăng nhập được nhưng không đọc được dữ liệu tài khoản (" +
-          (e.code || "lỗi lạ") +
-          ").\nHãy kiểm tra Firestore Database và Firestore Rules."
-        );
+        console.error("Lỗi đọc tài khoản:", e);
+        console.error("Firebase code:", e.code);
 
         authCb(null);
+
+        alert(
+          "Không thể tải dữ liệu tài khoản.\n" +
+          "Mã lỗi: " + (e.code || "unknown") +
+          "\nHãy kiểm tra Firestore Rules và kết nối Firebase."
+        );
       }
     };
+
 
     // ================================================================
     // API FIREBASE CHO RAPFLIX
@@ -160,9 +168,13 @@ const fail = e => {
 
             await S.setDoc(
               uref(c.user),
-              { name },
+              {
+                name: String(name).trim()
+              },
               { merge: true }
             );
+
+            regName = "";
 
             A.sendEmailVerification(c.user).catch(() => { });
             await emit(c.user);
@@ -264,46 +276,91 @@ const fail = e => {
         const u = auth.currentUser;
         if (!u) throw new Error("Bạn chưa đăng nhập.");
 
-        const id = encodeURIComponent(key) + "_" + u.uid;
+        const id = encodeURIComponent(key) + "__" + u.uid;
         const ref = S.doc(db, "ratings", id);
 
         try {
-          if (!score) {
+          if (!score || Number(score) < 1 || Number(score) > 10) {
             await S.deleteDoc(ref);
-          } else {
-            await S.setDoc(ref, {
-              movie: key,
-              uid: u.uid,
-              score: Number(score)
-            });
+            return;
           }
+
+          await S.setDoc(ref, {
+            movie: key,
+            uid: u.uid,
+            score: Number(score),
+            at: S.serverTimestamp()
+          });
+
         } catch (e) {
+          console.error("Lỗi đánh giá phim:", e);
           throw fail(e);
         }
       },
 
       async flush() {
-        // Các thao tác saveData đã được await khi gọi trực tiếp.
-        return;
-      },
-
-      // Cập nhật tên và avatar
-      async updateProfile({ name, avatar }) {
         const u = auth.currentUser;
-        if (!u) throw new Error("Bạn chưa đăng nhập.");
 
-        const update = {};
-
-        if (name !== undefined) update.name = name;
-        if (avatar !== undefined) update.avatar = avatar;
+        if (!u) return;
 
         try {
-          await S.setDoc(uref(u), update, { merge: true });
-          await emit(u);
+          await S.waitForPendingWrites(db);
         } catch (e) {
+          console.error("Lỗi đồng bộ dữ liệu:", e);
           throw fail(e);
         }
       },
+
+      // Cập nhật tên và avatar
+
+      async updateProfile(profile = {}) {
+        const u = auth.currentUser;
+
+        if (!u) {
+          throw new Error("Bạn chưa đăng nhập.");
+        }
+
+        const update = {};
+
+        if (profile.name !== undefined) {
+          const name = String(profile.name).trim();
+
+          if (name.length < 2 || name.length > 30) {
+            throw new Error("Tên hiển thị phải từ 2 đến 30 ký tự.");
+          }
+
+          update.name = name;
+        }
+
+        if (profile.avatar !== undefined) {
+          const avatar = String(profile.avatar);
+
+          if (avatar.length > 40000) {
+            throw new Error("Ảnh đại diện quá lớn.");
+          }
+
+          update.avatar = avatar;
+        }
+
+        if (Object.keys(update).length === 0) {
+          return;
+        }
+
+        try {
+          await S.setDoc(
+            uref(u),
+            update,
+            { merge: true }
+          );
+
+          await emit(u);
+
+        } catch (e) {
+          console.error("Lỗi cập nhật hồ sơ:", e);
+          throw fail(e);
+        }
+      },
+
 
       // ==============================================================
       // BÌNH LUẬN PHIM
@@ -312,9 +369,14 @@ const fail = e => {
       async comments(key) {
         try {
           const q = S.query(
-            S.collection(db, "movies", encodeURIComponent(key), "comments"),
+            S.collection(
+              db,
+              "movies",
+              encodeURIComponent(key),
+              "comments"
+            ),
             S.orderBy("at", "desc"),
-            S.limit(40)
+            S.limit(80)
           );
 
           const result = await S.getDocs(q);
@@ -324,57 +386,140 @@ const fail = e => {
 
             return {
               id: d.id,
-              uid: v.uid,
-              name: v.name,
-              avatar: v.avatar,
-              text: v.text,
+              uid: v.uid || "",
+              name: v.name || "Người dùng",
+              avatar: v.avatar || "s0",
+              thumb: v.thumb || "",
+              text: v.text || "",
+              parent: v.parent || "",
+              reports: Number(v.reports || 0),
               at: v.at?.toMillis
                 ? v.at.toMillis()
-                : Date.now()
+                : Date.now(),
+              edited: v.edited?.toMillis
+                ? v.edited.toMillis()
+                : null
             };
           });
 
         } catch (e) {
+          console.error("Lỗi tải bình luận:", e);
           throw fail(e);
         }
       },
 
-      async addComment(key, { name, avatar, text }) {
+      async addComment(key, { name, avatar, text, parent = "" }) {
         const u = auth.currentUser;
-        if (!u) throw new Error("Hãy đăng nhập để bình luận.");
+
+        if (!u) {
+          throw new Error("Hãy đăng nhập để bình luận.");
+        }
+
+        if (!u.emailVerified || u.isAnonymous) {
+          throw new Error("Bạn cần xác minh email trước khi bình luận.");
+        }
+
+        const content = String(text || "").trim();
+
+        if (!content || content.length > 500) {
+          throw new Error("Bình luận phải có từ 1 đến 500 ký tự.");
+        }
 
         try {
-          await S.addDoc(
-            S.collection(db, "movies", encodeURIComponent(key), "comments"),
-            {
-              movie: key,
-              uid: u.uid,
-              name,
-              avatar,
-              text,
-              at: S.serverTimestamp()
-            }
+          const commentsRef = S.collection(
+            db,
+            "movies",
+            encodeURIComponent(key),
+            "comments"
           );
 
+          const commentRef = S.doc(commentsRef);
+          const limitRef = S.doc(db, "limits", u.uid);
+
+          const batch = S.writeBatch(db);
+
+          batch.set(commentRef, {
+            movie: key,
+            uid: u.uid,
+            name: String(name || "Người dùng").trim().slice(0, 30),
+            avatar: String(avatar || "s0").slice(0, 4),
+            thumb: "",
+            text: content,
+            parent: String(parent || ""),
+            reports: 0,
+            at: S.serverTimestamp()
+          });
+
+          batch.set(limitRef, {
+            last: S.serverTimestamp()
+          });
+
+          await batch.commit();
+
+          return commentRef.id;
+
         } catch (e) {
-          throw e.code === "permission-denied"
-            ? new Error("Không đăng được bình luận. Hãy kiểm tra xác minh email và Firestore Rules.")
-            : fail(e);
+          console.error("Lỗi đăng bình luận:", e);
+
+          if (e.code === "permission-denied") {
+            throw new Error(
+              "Không thể đăng bình luận. Có thể bạn đang bị giới hạn 20 giây, chưa xác minh email hoặc không đủ quyền."
+            );
+          }
+
+          throw fail(e);
         }
       },
 
       async delComment(key, id) {
+        const u = auth.currentUser;
+
+        if (!u) {
+          throw new Error("Bạn chưa đăng nhập.");
+        }
+
+        if (!key || !id) {
+          throw new Error("Thiếu thông tin bình luận.");
+        }
+
         try {
-          await S.deleteDoc(
-            S.doc(db, "movies", encodeURIComponent(key), "comments", id)
+          const ref = S.doc(
+            db,
+            "movies",
+            encodeURIComponent(key),
+            "comments",
+            id
           );
 
+          const snap = await S.getDoc(ref);
+
+          if (!snap.exists()) {
+            throw new Error("Bình luận không còn tồn tại.");
+          }
+
+          const comment = snap.data();
+
+          // Chủ bình luận hoặc admin mới được xóa.
+          const isAdmin =
+            u.email?.toLowerCase() === "hbnghi0404@gmail.com";
+
+          if (comment.uid !== u.uid && !isAdmin) {
+            throw new Error("Bạn không có quyền xóa bình luận này.");
+          }
+
+          await S.deleteDoc(ref);
+
         } catch (e) {
-          throw e.code === "permission-denied"
-            ? new Error("Bạn không có quyền xóa bình luận này.")
-            : fail(e);
+          console.error("Lỗi xóa bình luận:", e);
+
+          if (e.code === "permission-denied") {
+            throw new Error("Firestore Rules không cho phép xóa bình luận.");
+          }
+
+          throw e;
         }
       },
+
 
       // ==============================================================
       // ĐÁNH GIÁ PHIM

@@ -1607,6 +1607,40 @@
         font-size: 9px;
       }
     }
+
+    /* FIX: Giao diện kiểm duyệt trên điện thoại */
+    @media (max-width: 600px) {
+      #modDlg {
+        width: calc(100% - 20px);
+        max-width: 420px;
+        margin: auto;
+        padding: 14px;
+        overflow-x: hidden;
+      }
+
+      #modDlg * {
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+      }
+
+      #modDlg button {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      #modDlg .row,
+      #modDlg .actions {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      #modDlg input,
+      #modDlg select,
+      #modDlg textarea {
+        width: 100%;
+      }
+    }
   </style>
 </head>
 

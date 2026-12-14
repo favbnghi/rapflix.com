@@ -22,6 +22,72 @@
     href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap"
     rel="stylesheet">
   <style>
+    /* ===== RAPFLIX INTRO ===== */
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity .65s ease, visibility .65s ease;
+    }
+
+    #intro.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-logo {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      color: #fff;
+      font-size: clamp(32px, 7vw, 58px);
+      font-weight: 900;
+      letter-spacing: -2px;
+      opacity: 0;
+      transform: scale(.82);
+      animation: introReveal 1.15s cubic-bezier(.2, .8, .2, 1) .15s forwards;
+    }
+
+    .intro-logo svg {
+      width: clamp(38px, 8vw, 68px);
+      height: auto;
+      fill: #e50914;
+    }
+
+    @keyframes introReveal {
+      0% {
+        opacity: 0;
+        transform: scale(.82);
+      }
+
+      65% {
+        opacity: 1;
+        transform: scale(1.06);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .intro-logo {
+        animation-duration: .2s;
+      }
+
+      #intro {
+        transition-duration: .2s;
+      }
+    }
+
     :root {
       --bg: #0f111a;
       --surface: #1c1c28;
@@ -1723,6 +1789,23 @@
 
 <body>
 
+  <div id="intro">
+    <div class="intro-logo">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <defs>
+          <path id="intro-petal" d="M12 12C8.6 9.6 8.2 4.8 10.4 2.4L12 4.1l1.6-1.7C15.8 4.8 15.4 9.6 12 12z" />
+        </defs>
+        <use href="#intro-petal" />
+        <use href="#intro-petal" transform="rotate(72 12 12)" />
+        <use href="#intro-petal" transform="rotate(144 12 12)" />
+        <use href="#intro-petal" transform="rotate(216 12 12)" />
+        <use href="#intro-petal" transform="rotate(288 12 12)" />
+        <circle cx="12" cy="12" r="1.7" />
+      </svg>
+      <span>Rapflix</span>
+    </div>
+  </div>
+
   <header id="top">
     <a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true">
         <defs>
@@ -2500,6 +2583,29 @@
   <script>
     if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol))
       addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => { }));
+  </script>
+
+  <script>
+    (() => {
+      const intro = document.getElementById("intro");
+      if (!intro) return;
+
+      const hideIntro = () => {
+        setTimeout(() => {
+          intro.classList.add("hide");
+
+          setTimeout(() => {
+            intro.remove();
+          }, 700);
+        }, 1900);
+      };
+
+      if (document.readyState === "complete") {
+        hideIntro();
+      } else {
+        window.addEventListener("load", hideIntro, { once: true });
+      }
+    })();
   </script>
 </body>
 

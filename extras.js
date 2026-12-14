@@ -4,7 +4,7 @@
 //       15 ảnh mẫu · lịch sử xem · danh sách phim riêng · tải về · bình luận
 //       (sửa, trả lời, báo cáo, chống spam, bảng kiểm duyệt cho admin)
 // =====================================================================
-const V = "10.12.2";                      // phải trùng phiên bản trong cloud.js
+const RF_FIREBASE_VERSION = "10.12.2";                      // phải trùng phiên bản trong cloud.js
 const RF = window.RF;                     // cầu nối do index.html tạo ra
 if (!RF) console.warn("extras.js: thiếu dòng window.RF trong index.html, hãy dán lại theo hướng dẫn.");
 const $x = s => document.querySelector(s);
@@ -496,7 +496,7 @@ let FB = null, FBfail = false, tok2 = 0, lastPost = 0, openForm = null;
 async function ensureFB() {
   if (FB || FBfail) return FB;
   try {
-    const [{ getApp }, S] = await Promise.all([import("https://www.gstatic.com/firebasejs/" + V + "/firebase-app.js"), import("https://www.gstatic.com/firebasejs/" + V + "/firebase-firestore.js")]);
+    const [{ getApp }, S] = await Promise.all([import("https://www.gstatic.com/firebasejs/" + RF_FIREBASE_VERSION + "/firebase-app.js"), import("https://www.gstatic.com/firebasejs/" + RF_FIREBASE_VERSION + "/firebase-firestore.js")]);
     FB = { S, db: S.getFirestore(getApp()) };
   } catch (e) { FBfail = true; console.warn("Không nạp được Firebase cho bình luận:", e); }
   return FB;
@@ -944,10 +944,10 @@ $x("#addForm").addEventListener("submit", async e => {
     await S.setDoc(S.doc(db, "catalog", id), { ...doc, at: S.serverTimestamp() });
     const old = MOVIES.findIndex(m => m.fromCatalog === id); if (old >= 0) MOVIES.splice(old, 1);
     MOVIES.push({ ...doc, fromCatalog: id }); rebuildHome(); drawAddList(); e.target.reset(); msg.textContent = "Đã lưu. Phim đã hiện trên trang.";
-  } catch (x) { msg.textContent = "Không lưu được (cần đăng nhập Gmail admin đã xác minh và đã dán luật mới)."; }
+  } catch (x) { msg.textContent = "Không lưu được (bạn cần đăng nhập Gmail admin đã xác minh và đã dán luật mới)."; }
 });
 $x("#addList").addEventListener("click", async e => {
-  const b = e.target.closest("[data-adel]"); if (!b || !confirm("Xóa phim này khỏi trang?")) return;
+  const b = e.target.closest("[data-adel]"); if (!b || !confirm("Bạn muốn xóa phim này ra khỏi trang?")) return;
   try { const { S, db } = FB; await S.deleteDoc(S.doc(db, "catalog", b.dataset.adel)); const i = MOVIES.findIndex(m => m.fromCatalog === b.dataset.adel); if (i >= 0) MOVIES.splice(i, 1); rebuildHome(); drawAddList(); }
   catch { toast("Không xóa được."); }
 });
@@ -1022,9 +1022,9 @@ document.addEventListener("click", async e => {
     await RF.cloud.loginGuest();
     const dlg = $x("#acctDlg");
     if (dlg) dlg.close();
-    say("Đang dùng tài khoản khách. Hãy đăng ký để giữ dữ liệu lâu dài.");
+    say("Bạn đang dùng tài khoản khách. Hãy đăng ký để giữ dữ liệu lâu dài.");
   } catch (x) {
-    say(x.message || "Không thể đăng nhập bằng tài khoản khách.");
+    say(x.message || "Bạn không thể đăng nhập bằng tài khoản khách.");
     btn.disabled = false;
   }
 });

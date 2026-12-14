@@ -442,7 +442,7 @@ const fail = e => {
             movie: key,
             uid: u.uid,
             name: String(name || "Người dùng").trim().slice(0, 30),
-            avatar: String(avatar || "s0").slice(0, 4),
+            avatar: String(avatar || "s0").slice(0, 40000),
             thumb: "",
             text: content,
             parent: String(parent || ""),

@@ -1,104 +1,66 @@
 rules_version = '2';
 
 service cloud.firestore {
-  match /databases/{database}/documents {
+match /databases/{database}/documents {
 
-    // ==============================
-    // XÁC THỰC VÀ PHÂN QUYỀN
-    // ==============================
+// ==============================
+// XÁC THỰC VÀ PHÂN QUYỀN
+// ==============================
 
-    function isSignedIn() {
-      return request.auth != null;
-    }
+function isSignedIn() {
+return request.auth != null;
+}
 
-    function isVerified() {
-      return isSignedIn()
-       && request.auth.token.email_verified == true;
-    }
+function isVerified() {
+return isSignedIn()
+&& request.auth.token.email_verified == true;
+}
 
-    function isMember() {
-      return isSignedIn()
-       && request.auth.token.firebase.sign_in_provider != 'anonymous';
-    }
+function isMember() {
+return isSignedIn()
+&& request.auth.token.firebase.sign_in_provider != 'anonymous';
+}
 
-    function isAdmin() {
-      return isVerified()
-        && request.auth.token.email == 'hbnghi0404@gmail.com';
-    }
+function isAdmin() {
+return isVerified()
+&& request.auth.token.email == 'hbnghi0404@gmail.com';
+}
 
-    function notBanned() {
-      return isSignedIn()
-        && !exists(
-          /databases/$(database)/documents/banned/$(request.auth.uid)
-        );
-    }
+function notBanned() {
+return isSignedIn()
+&& !exists(
+/databases/$(database)/documents/banned/$(request.auth.uid)
+);
+}
 
-    // ==============================
-    // HỒ SƠ NGƯỜI DÙNG
-    // ==============================
+// ==============================
+// HỒ SƠ NGƯỜI DÙNG
+// ==============================
 
-    match /users/{uid} {
-      allow read, delete:
-        if isSignedIn() && request.auth.uid == uid;
+match /users/{uid} {
+allow read, delete:
+if isSignedIn() && request.auth.uid == uid;
 
-      allow create, update:
-        if isSignedIn()
-        && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly([
-          'name', 'avatar', 'data'
-        ])
-        && request.resource.data.name is string
-        && request.resource.data.name.size() <= 30
-        && request.resource.data.avatar is string
-        && request.resource.data.avatar.size() <= 40000
-        && request.resource.data.data is map;
-    }
-
-    // ==============================
-    // ĐÁNH GIÁ PHIM
-    // ==============================
-
-    match /ratings/{id} {
-      allow read: if true;
-
-      allow create, update:
-        if isMember()
-        && request.resource.data.keys().hasOnly([
-          'movie', 'uid', 'score', 'at'
-        ])
-        && request.resource.data.uid == request.auth.uid
-        && id.matches('.*__' + request.auth.uid)
-        && request.resource.data.movie is string
-        && request.resource.data.movie.size() < 200
-        && request.resource.data.score is int
-        && request.resource.data.score >= 1
-        && request.resource.data.score <= 10;
-
-      allow delete:
-        if isSignedIn()
-        && resource.data.uid == request.auth.uid;
-    }
-
-    // ==============================
-    // CHỐNG SPAM BÌNH LUẬN
-    // ==============================
-
-    match /limits/{uid} {
-      allow read:
-        if isSignedIn() && request.auth.uid == uid;
-
-      allow create:
-        if isVerified()
-        && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['last'])
-        && request.resource.data.last == request.time;
-
-      allow update:
-        if isVerified()
-        && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['last'])
-        && request.resource.data.last == request.time
-        && request.time > resource.data.last + duration.value(18, 's');
+allow create, update:
+if isSignedIn()
+&& request.auth.uid == uid
+&& request.resource.data.keys().hasOnly([
+'name', 'avatar', 'data'
+])
+&& request.resource.data.name is string
+&& request.resource.data.name.size() <= 30 && request.resource.data.avatar is string &&
+  request.resource.data.avatar.size() <=40000 && request.resource.data.data is map; } //==============================//
+  ĐÁNH GIÁ PHIM //==============================match /ratings/{id} { allow read: if true; allow create, update: if
+  isMember() && request.resource.data.keys().hasOnly([ 'movie' , 'uid' , 'score' , 'at' ]) &&
+  request.resource.data.uid==request.auth.uid && id.matches('.*__' + request.auth.uid) && request.resource.data.movie is
+  string && request.resource.data.movie.size() < 200 && request.resource.data.score is int &&
+  request.resource.data.score>= 1
+  && request.resource.data.score <= 10; allow delete: if isSignedIn() && resource.data.uid==request.auth.uid; }
+    //==============================// CHỐNG SPAM BÌNH LUẬN //==============================match /limits/{uid} { allow
+    read: if isSignedIn() && request.auth.uid==uid; allow create: if isVerified() && request.auth.uid==uid &&
+    request.resource.data.keys().hasOnly(['last']) && request.resource.data.last==request.time; allow update: if
+    isVerified() && request.auth.uid==uid && request.resource.data.keys().hasOnly(['last']) &&
+    request.resource.data.last==request.time && request.time> resource.data.last + duration.value(18, 's');
     }
 
     // ==============================
@@ -106,161 +68,73 @@ service cloud.firestore {
     // ==============================
 
     match /movies/{movieId}/comments/{commentId} {
-      allow read: if true;
+    allow read: if true;
 
-      allow create:
-        if isVerified()
-        && notBanned()
-        && request.resource.data.keys().hasOnly([
-          'movie', 'uid', 'name', 'avatar',
-          'thumb', 'text', 'parent', 'reports', 'at'
-        ])
-        && request.resource.data.uid == request.auth.uid
-        && request.resource.data.movie is string
-        && request.resource.data.movie.size() < 200
-        && request.resource.data.name is string
-        && request.resource.data.name.size() >= 2
-        && request.resource.data.name.size() <= 30
-        && request.resource.data.avatar is string
-        && request.resource.data.avatar.size() <= 40000
-        && request.resource.data.thumb is string
-        && request.resource.data.thumb.size() <= 6000
-        && request.resource.data.text is string
-        && request.resource.data.text.size() >= 1
-        && request.resource.data.text.size() <= 500
-        && request.resource.data.parent is string
-        && request.resource.data.parent.size() <= 100
-        && request.resource.data.reports == 0
-        && request.resource.data.at == request.time;
-
-      
-      allow update:
-        if isVerified() && (
-    // Chủ bình luận chỉnh sửa
-    (
-      resource.data.uid == request.auth.uid
-      && notBanned()
-      && request.resource.data.diff(resource.data)
-        .affectedKeys().hasOnly(['text', 'edited'])
-      && request.resource.data.text is string
-      && request.resource.data.text.size() >= 1
-      && request.resource.data.text.size() <= 500
-      && request.resource.data.edited == request.time
-    )
-
+    allow create:
+    if isVerified()
     ||
 
-    // Admin đặt lại số báo cáo
     (
-      isAdmin()
-      && request.resource.data.diff(resource.data)
-        .affectedKeys().hasOnly(['reports'])
-      && request.resource.data.reports == 0
+    isVerified()
+    && notBanned()
+    && request.resource.data.diff(resource.data)
+    .affectedKeys().hasOnly(['reports'])
+    && resource.data.reports is int
+    && request.resource.data.reports == resource.data.reports + 1
+    && existsAfter(
+    /databases/$(database)/documents/reports/$(commentId + '__' + request.auth.uid)
     )
-  );
-
-
-      allow delete:
-        if isSignedIn()
-        && (
-          resource.data.uid == request.auth.uid
-          || isAdmin()
-        );
-    }
-
-    // ==============================
-    // BÁO CÁO BÌNH LUẬN
-    // ==============================
-
-    match /reports/{reportId} {
-      allow create:
-        if isVerified()
-        && request.resource.data.keys().hasOnly([
-          'movie', 'cid', 'uid', 'tuid',
-          'cname', 'reason', 'text', 'at', 'status'
-        ])
-        && reportId == request.resource.data.cid
-          + '__' + request.auth.uid
-        && request.resource.data.uid == request.auth.uid
-        && request.resource.data.status == 'open';
-
-      allow read, update, delete:
-        if isAdmin();
-    }
-
-    // ==============================
-    // TÀI KHOẢN BỊ CẤM
-    // ==============================
-
-    match /banned/{uid} {
-      allow read:
-        if isSignedIn()
-        && (
-          request.auth.uid == uid
-          || isAdmin()
-        );
-
-      allow write:
-        if isAdmin();
-    }
-
-    // ==============================
-    // BÁO VIDEO LỖI
-    // ==============================
-
-    match /broken/{id} {
-      allow create:
-        if isMember()
-        && request.resource.data.keys().hasOnly([
-          'movie', 'kind', 'uid', 'at'
-        ])
-        && id == request.resource.data.movie
-          + '__' + request.resource.data.kind
-          + '__' + request.auth.uid
-        && request.resource.data.uid == request.auth.uid
-        && request.resource.data.kind in [
-          'full', 'trailer', 'teaser'
-        ]
-        && request.resource.data.movie is string
-        && request.resource.data.movie.size() < 200
-        && request.resource.data.at == request.time;
-
-      allow read, delete:
-        if isAdmin();
-    }
-
-    // ==============================
-    // PHIM ADMIN THÊM
-    // ==============================
-
-    match /catalog/{id} {
-      allow read: if true;
-
-      allow create, update:
-        if isAdmin()
-        && request.resource.data.keys().hasOnly([
-          'title', 'viTitle', 'yt', 'trailer',
-          'teaser', 'year', 'min', 'genre',
-          'country', 'type', 'quality', 'age',
-          'desc', 'credit', 'download', 'added', 'at'
-        ])
-        && request.resource.data.title is string
-        && request.resource.data.title.size() >= 1
-        && request.resource.data.title.size() <= 150
-        && request.resource.data.year is int
-        && request.resource.data.year >= 1900
-        && request.resource.data.year <= 2100
-        && request.resource.data.min is int
-        && request.resource.data.credit is string
-        && request.resource.data.credit.size() >= 1
-        && request.resource.data.credit.size() <= 300
-        && request.resource.data.desc is string
-        && request.resource.data.desc.size() <= 1500
-        && request.resource.data.type in ['le', 'bo']
-        && request.resource.data.at == request.time;
-
-      allow delete:
-        if isAdmin();
-    }
-  }
-}
+    && getAfter(
+    /databases/$(database)/documents/reports/$(commentId + '__' + request.auth.uid)
+    ).data.cid == commentId
+    && getAfter(
+    /databases/$(database)/documents/reports/$(commentId + '__' + request.auth.uid)
+    ).data.uid == request.auth.uid
+    )
+    && notBanned()
+    && request.resource.data.keys().hasOnly([
+    'movie', 'uid', 'name', 'avatar',
+    'thumb', 'text', 'parent', 'reports', 'at'
+    ])
+    && request.resource.data.uid == request.auth.uid
+    && request.resource.data.movie is string
+    && request.resource.data.movie.size() < 200 && request.resource.data.name is string &&
+      request.resource.data.name.size()>= 2
+      && request.resource.data.name.size() <= 30 && request.resource.data.avatar is string &&
+        request.resource.data.avatar.size() <=40000 && request.resource.data.thumb is string &&
+        request.resource.data.thumb.size() <=6000 && request.resource.data.text is string &&
+        request.resource.data.text.size()>= 1
+        && request.resource.data.text.size() <= 500 && request.resource.data.parent is string &&
+          request.resource.data.parent.size() <=100 && request.resource.data.reports==0 &&
+          request.resource.data.at==request.time; allow update: if isVerified() && ( // Chủ bình luận chỉnh sửa (
+          resource.data.uid==request.auth.uid && notBanned() && request.resource.data.diff(resource.data)
+          .affectedKeys().hasOnly(['text', 'edited' ]) && request.resource.data.text is string &&
+          request.resource.data.text.size()>= 1
+          && request.resource.data.text.size() <= 500 && request.resource.data.edited==request.time ) || // Admin đặt
+            lại số báo cáo ( isAdmin() && request.resource.data.diff(resource.data) .affectedKeys().hasOnly(['reports'])
+            && request.resource.data.reports==0 ) ); allow delete: if isSignedIn() && (
+            resource.data.uid==request.auth.uid || isAdmin() ); } //==============================// BÁO CÁO BÌNH LUẬN
+            //==============================match /reports/{reportId} { allow create: if isVerified() &&
+            request.resource.data.keys().hasOnly([ 'movie' , 'cid' , 'uid' , 'tuid' , 'cname' , 'reason' , 'text' , 'at'
+            , 'status' ]) && reportId==request.resource.data.cid + '__' + request.auth.uid &&
+            request.resource.data.uid==request.auth.uid && request.resource.data.status=='open' ; allow read, update,
+            delete: if isAdmin(); } //==============================// TÀI KHOẢN BỊ CẤM
+            //==============================match /banned/{uid} { allow read: if isSignedIn() && ( request.auth.uid==uid
+            || isAdmin() ); allow write: if isAdmin(); } //==============================// BÁO VIDEO LỖI
+            //==============================match /broken/{id} { allow create: if isMember() &&
+            request.resource.data.keys().hasOnly([ 'movie' , 'kind' , 'uid' , 'at' ]) && id==request.resource.data.movie
+            + '__' + request.resource.data.kind + '__' + request.auth.uid && request.resource.data.uid==request.auth.uid
+            && request.resource.data.kind in [ 'full' , 'trailer' , 'teaser' ] && request.resource.data.movie is string
+            && request.resource.data.movie.size() < 200 && request.resource.data.at==request.time; allow read, delete:
+            if isAdmin(); } //==============================// PHIM ADMIN THÊM //==============================match
+            /catalog/{id} { allow read: if true; allow create, update: if isAdmin() &&
+            request.resource.data.keys().hasOnly([ 'title' , 'viTitle' , 'yt' , 'trailer' , 'teaser' , 'year' , 'min'
+            , 'genre' , 'country' , 'type' , 'quality' , 'age' , 'desc' , 'credit' , 'download' , 'added' , 'at' ]) &&
+            request.resource.data.title is string && request.resource.data.title.size()>= 1
+            && request.resource.data.title.size() <= 150 && request.resource.data.year is int &&
+              request.resource.data.year>= 1900
+              && request.resource.data.year <= 2100 && request.resource.data.min is int && request.resource.data.credit
+                is string && request.resource.data.credit.size()>= 1
+                && request.resource.data.credit.size() <= 300 && request.resource.data.desc is string &&
+                  request.resource.data.desc.size() <=1500 && request.resource.data.type in ['le', 'bo' ] &&
+                  request.resource.data.at==request.time; allow delete: if isAdmin(); } } }

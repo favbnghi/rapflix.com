@@ -306,17 +306,17 @@ const MOVIES = [
     credit: "“Swapped” © Netflix."
   },
   {
-    trailer: "vCFvoCM_RTM", teaser: "T_p1px4Nmxc", title: "Castaway Diva", totalEps: 12, year: 2023, runtime: "75-80 phút/tập", genre: "Âm nhạc, Lãng mạn, Hài hước, Đời thường",
+    trailer: "vCFvoCM_RTM", teaser: "T_p1px4Nmxc", title: "Castaway Diva", totalEps: 12, year: 2023, runtime: "75-80 phút/tập", genre: "Âm nhạc, Lãng mạn, Hài hước, Đời sống",
     desc: "Phim tập trung vào mối quan hệ hỗ trợ lẫn nhau giữa hai người phụ nữ với những ước mơ ca hát dang dở. Nhân vật Seo Mok Ha (Park Eun Bin) bị lạc và mắc kẹt trên một hòn đảo hoang suốt 15 năm sau khi cố gắng vượt biển để đi dự thính thử giọng làm ca sĩ. Sau khi được giải cứu, cô phải đối mặt với việc thích nghi với xã hội hiện đại và theo đuổi lại giấc mơ của mình.",
     credit: "“Castaway Diva” © Netflix."
   },
   {
-    trailer: "G-s-Ox2NgTk", teaser: "RbtqclbT4hU", title: "Believer 2", year: 2023, min: 114, genre: "Hành Động, Hình Sự, Tâm Lý",
+    trailer: "G-s-Ox2NgTk", teaser: "RbtqclbT4hU", title: "Believer 2", year: 2023, min: 114, genre: "Hành động, Hình sự, Tâm lý",
     desc: "Phim tiếp nối sau cuộc chiến đẫm máu ở phần 1: thanh tra Won Ho (Cho Jin Woong) tiếp tục điều tra tổ chức ma túy lớn nhất châu Á và truy tìm ông trùm giấu mặt Lee, kẻ vẫn còn ân oán dang dở với anh. Điểm khởi đầu là việc Rak - tay cò ma túy từng hợp tác với Won Ho - đột ngột mất tích sau cuộc đụng độ tại ga Yongsan, buộc Won Ho phải tìm nguyên nhân và lần theo tổ chức của Ngài Lee.",
     credit: "“Believer 2” © Netflix."
   },
   {
-    trailer: "ytFg_4EdmNQ", title: "Strong Girl Nam-soon", totalEps: 16, year: 2023, runtime: "60-64 phút/tập", genre: "Hành Động, Hài hước, Tội phạm",
+    trailer: "ytFg_4EdmNQ", title: "Strong Girl Nam-soon", totalEps: 16, year: 2023, runtime: "60-64 phút/tập", genre: "Hành động, Hài hước, Tội phạm",
     desc: "Gang Nam-soon (Lee Yoo-mi) mất tích ở Mông Cổ khi còn nhỏ. Ở Mông Cổ, cô phát hiện ra mình sở hữu sức mạnh siêu phàm. Khi trưởng thành, cô đến Hàn Quốc để tìm kiếm cha mẹ và tìm thấy mẹ mình là Hwang Geum-joo (Kim Jung-eun), một nữ doanh nhân tỷ phú, và bà ngoại là Gil Joong-gan (Kim Hae-sook) ở quận Gangnam. Cuối cùng, Nam-soon, mẹ và bà của cô vướng vào một vụ án ma túy mà thám tử Gang Hee-sik (Ong Seong-wu) đang điều tra tại một công ty tên là Doogo do Ryu Shi-oh (Byeon Woo-seok) điều hành.",
     credit: "“Strong Girl Nam-soon” © Netflix."
   },
@@ -331,9 +331,14 @@ const MOVIES = [
     credit: "“King the Land” © Netflix."
   },
   {
-    trailer: "lDkEsU4YSNs", title: "The Uncanny Counter", totalEps: 16, year: 2023, runtime: "70 phút/tập", genre: "Kỳ ảo, Huyền bí, Giật gân",
+    trailer: "lDkEsU4YSNs", title: "The Uncanny Counter", totalEps: 16, year: 2020, runtime: "70 phút/tập", genre: "Kỳ ảo, Huyền bí, Giật gân",
     desc: "Tại một thành phố hư cấu Jungjin, một nhóm người săn quỷ được gọi “Bộ đếm”, họ làm nhiệm vụ tìm kiếm và trục xuất những linh hồn ác quỷ thoát khỏi thế giới bên kia để có được sự bất tử. Những linh hồn ác quỷ tìm kiếm và chiếm hữu vật chủ của mình là những người địa phương, những tên sát nhân hoặc những người bạo lực muốn giết người, khuyến khích vật chủ giết người và hấp thụ linh hồn của nạn nhân. Những người có thể tham gia hội săn quỷ là những người đã từng hôn mê, họ đứng giữa ranh giới sự sống và cái chết, họ liên kết với linh hồn cộng sự từ Yung, chiếm hữu và mang lại cho họ cơ thể và ý thức hoàn toàn khỏe mạnh cùng với sức mạnh siêu phàm và khả năng siêu nhiên. Ba thành viên của nhóm “Bộ đếm” là Ga Mo-tak (Yoo Jun-sang), Do Ha-na (Kim Se-jeong) và Chu Mae-ok (Yeom Hye-ran). Họ cùng nhau làm việc tại quán Mì Của Chị, và cũng là nơi ẩn náu của họ.",
-    credit: "“The Uncanny Counter” © Netflix."
+    credit: "“The Uncanny Counter” © OCN."
+  },
+  {
+    trailer: "LOXTIrTcwVk", title: "The Uncanny Counter 2", totalEps: 12, year: 2023, runtime: "70 phút/tập", genre: "Kỳ ảo, Huyền bí, Giật gân",
+    desc: "Tại một thành phố hư cấu Jungjin, một nhóm người săn quỷ được gọi “Bộ đếm”, họ làm nhiệm vụ tìm kiếm và trục xuất những linh hồn ác quỷ thoát khỏi thế giới bên kia để có được sự bất tử. Những linh hồn ác quỷ tìm kiếm và chiếm hữu vật chủ của mình là những người địa phương, những tên sát nhân hoặc những người bạo lực muốn giết người, khuyến khích vật chủ giết người và hấp thụ linh hồn của nạn nhân. Những người có thể tham gia hội săn quỷ là những người đã từng hôn mê, họ đứng giữa ranh giới sự sống và cái chết, họ liên kết với linh hồn cộng sự từ Yung, chiếm hữu và mang lại cho họ cơ thể và ý thức hoàn toàn khỏe mạnh cùng với sức mạnh siêu phàm và khả năng siêu nhiên. Ba thành viên của nhóm “Bộ đếm” là Ga Mo-tak (Yoo Jun-sang), Do Ha-na (Kim Se-jeong) và Chu Mae-ok (Yeom Hye-ran). Họ cùng nhau làm việc tại quán Mì Của Chị, và cũng là nơi ẩn náu của họ.",
+    credit: "“The Uncanny Counter 2” © tvN."
   },
   {
     trailer: "POHjn5U8Unw", title: "Unlocked", year: 2023, min: 117, genre: "Tội phạm, Tâm lý, Kinh dị, Giật gân",
@@ -346,12 +351,12 @@ const MOVIES = [
     credit: "“Extraordinary Attorney Woo” © Netflix."
   },
   {
-    trailer: "Q2KY5rsbsHA", title: "My Liberation Notes", totalEps: 16, year: 2022, runtime: "60-68 phút/tập", genre: "Chính kịch, Tâm lý, Tình cảm",
+    trailer: "Q2KY5rsbsHA", title: "My Liberation Notes", totalEps: 16, year: 2022, runtime: "60-68 phút/tập", genre: "Chính kịch, Tâm lý, Lãng mạn",
     desc: "Phim là câu chuyện về ba chị em ruột và một người lạ bí ẩn mong muốn được “giải phóng” khỏi cuộc sống bực bội của họ. Lấy bối cảnh ở làng Sanpo, một nơi mà nhiều người rời đi hơn là chuyển đến, ba chị em Yeom, Mi Jung, Chang Hee và Ki Jung đều muốn thoát khỏi một cuộc sống bị tắc nghẽn bởi 'không có câu trả lời'. Một ngày nọ, một người đàn ông bí ẩn tên là ông Goo đột nhiên chuyển đến khu phố của họ. Anh ta là một kẻ say xỉn và có vẻ như anh có nhiều gánh nặng và bí mật.",
     credit: "“My Liberation Notes” © Netflix."
   },
   {
-    trailer: "EeSN1zRTp84", title: "The Parades", totalEps: 16, year: 2024, min: 132, genre: "Chính kịch, Kỳ ảo, Tâm lý, Tình cảm",
+    trailer: "EeSN1zRTp84", title: "The Parades", totalEps: 16, year: 2024, min: 132, genre: "Chính kịch, Kỳ ảo, Tâm lý, Lãng mạn",
     desc: "Người mẹ đơn thân Minako tỉnh dậy trên bãi biển hoang tàn sau một trận động đất lớn và điên cuồng đi tìm cậu con trai thất lạc của mình.",
     credit: "“The Parades” © Netflix."
   },
@@ -361,12 +366,12 @@ const MOVIES = [
     credit: "“House of Ninjas” © Netflix."
   },
   {
-    trailer: "kn_nZ3_M1s8", title: "The Apothecary Diaries", totalEps: 24, year: 2024, runtime: "22-24 phút/tập", genre: "Cổ trang, Trinh thám, Bí Ẩn, Hài lãng mạn",
+    trailer: "kn_nZ3_M1s8", title: "The Apothecary Diaries", totalEps: 24, year: 2024, runtime: "22-24 phút/tập", genre: "Cổ trang, Trinh thám, Bí ẩn, Hài lãng mạn",
     desc: "Lấy bối cảnh ở một quốc gia hư cấu dựa trên Đế quốc Trung Hoa trong thời nhà Đường, và thường tham chiếu đến kiến thức gần hơn với triều đại nhà Minh, bộ truyện kể về Miêu Miêu, một cô gái trẻ làm việc như một dược sĩ trong một khu đèn đỏ, người đã bị bắt cóc và bán cho Cung điện Hoàng gia như một người hầu bị bắt làm nô lệ. Cô vẫn giữ được tính cách tò mò và lập dị của mình và có kế hoạch làm việc ở đó cho đến khi hai năm phục vụ của cô kết thúc. Sau khi biết rằng những đứa con mới sinh và các phi tần của hoàng đế bị bệnh nặng, cô bắt đầu điều tra nguyên nhân. Sử dụng kinh nghiệm của mình với tư cách là một dược sĩ, cô đã giải quyết thành công bí ẩn về căn bệnh của họ. Mặc dù cô định giữ ẩn danh, hành động của cô đã thu hút sự chú ý của Nhâm Thị, một hoạn quan có ảnh hưởng. Sau đó, cô đảm nhận việc giải quyết những bí ẩn cho triều đình.",
     credit: "“The Apothecary Diaries” © Netflix."
   },
   {
-    trailer: "4QO5_PEHwcE", title: "Frieren: Beyond Journey's End", totalEps: 28, year: 2024, runtime: "24-26 phút/tập", genre: "Chính kịch, Phiêu luu, Kỳ ảo",
+    trailer: "4QO5_PEHwcE", title: "Frieren: Beyond Journey's End", totalEps: 28, year: 2024, runtime: "24-26 phút/tập", genre: "Chính kịch, Phiêu lưu, Kỳ ảo",
     desc: "Nhiều thập kỷ sau khi nhóm của cô đánh bại Quỷ vương, đám tang của một người bạn cũ đã đưa phù thủy yêu tinh Frieren vào cuộc hành trình khám phá bản thân.",
     credit: "“Frieren: Beyond Journey's End” © Netflix."
   },
@@ -476,7 +481,7 @@ const MOVIES = [
     ],
     totalEps: 13, runtime: "50 phút/tập", genre: "Học đường, Siêu nhiên",
     desc: "Ở trường trung học Ritdha có một hệ thống phân cấp lớp học dựa trên điểm số của các học sinh, lớp càng cao thì càng được hưởng nhiều đặc quyền. Pang, nhân vật chính, là một học sinh lớp 10 thuộc lớp VIII, lớp thấp nhất trong hệ thống cấp bậc và gần như không có cơ hội được thăng cấp. Mọi chuyện bắt đầu khi Pang tham dự kỳ thi xếp lớp của trường, đây là một cơ hội cho các học sinh lớp thấp được thăng lớp lên lớp cao hơn. Và Pang được thăng lên lớp Gifted - lớp đặc biệt nhất, đứng đầu toàn trường, mỗi khóa chỉ có một số ít các học sinh được gia nhập. Sau khi học tại lớp một thời gian, Pang cảm thấy có điều gì đó kỳ lạ về lớp Gifted. Cậu và các học sinh lớp Gifted đã khám phá ra những năng lực tiềm ẩn bên trong họ, đây chính là một trong số những bí mật của lớp Gifted. Pang và các học sinh Gifted khác phải trải qua một quá trình để phát triển năng lực bản thân, khám phá bí mật đằng sau lớp Gifted và dỡ bỏ hệ thống phân cấp lớp học đang gây ra nhiều sự bất công giữa các học sinh trong trường qua nhiều thế hệ.",
-    credit: "“The Gifted” © GMMTV / GMM 25 / One 31 / LINE TV."
+    credit: "“The Gifted” © GMMTV / GMM 25."
   },
   {
     trailer: "wB-F9hvQKRU", teaser: "q-BnsfyemnY", title: "The Gifted: Graduation", year: 2020,
@@ -592,7 +597,40 @@ const MOVIES = [
     ],
     totalEps: 12, runtime: "50 phút/tập", genre: "Chính kịch, Hành động, Lãng mạn",
     desc: "Akeanan là một ngôi trường không chỉ nổi tiếng về thành tích giáo dục và thể thao mà còn về những bí mật của nó. Bí ẩn xung quanh sự biến mất của Fah (Ploy Sornarin), một học sinh của trường, đã khiến em trai của cô là Traffic (Korapat Kirdpan) đến học tại Akeanan. Tại Lớp 10/6, anh đã gặp Andrew (Wachirawit Ruangwiwat), Highlight (Pawat Chittsawangdee), Title (Sattabut Laedeke), Jim Bae (Kanaphan Puitrakul) và Bantad (Thanatsaran Samthonglai). Họ đều là thành viên của một nhóm bí mật được gọi là “Blacklist” với mục tiêu là điều tra những sự việc bí ẩn xảy ra trong trường học này. Traffic đã được giáo viên của trường mời tham gia nhóm nói trên. Ngoài việc tìm hiểu những gì đã xảy ra với Fah, “Blacklist” cũng sẽ khám phá một số bí mật đen tối của Akeanan.",
-    credit: "“The Gifted: Graduation” © GMMTV / GMM 25 / Lasercat Studio / LINE TV."
+    credit: "“Blacklist” © GMMTV / GMM 25."
+  },
+  {
+    trailer: "VJTDTI_Tol8", title: "Payback", year: 2026, runtime: "43 phút/tập", genre: "Chính kịch, Lãng mạn, Báo thủ",
+    desc: "Chuyển thể từ webtoon nổi tiếng cùng tên của Hàn Quốc, kể về Sun – chàng trai giao hàng mang quá khứ đau thương quyết định dấn thân vào showbiz để trả thù người yêu cũ đã phản bội mình. Tại công ty giải trí, anh gặp gỡ và nảy sinh mối quan hệ phức tạp với vị giám đốc quyền lực Jay.",
+    credit: "“Payback” © iQIYI."
+  },
+  {
+    trailer: "jAn35FB8Ecs", title: "Coroner's Diary", year: 2025,
+    episodes: [
+      { name: "Tập 1 [VIETSUB]", yt: "KFNYnKrdn8A" },
+      { name: "Tập 1 [THUYẾT MINH]", yt: "CEZYQQEBjb4" },
+      { name: "Tập 2 [VIETSUB]", yt: "Er2qJ3RS_C0" },
+      { name: "Tập 2 [THUYẾT MINH]", yt: "STdLh_fFVt8" },
+      { name: "Tập 3 [VIETSUB]", yt: "bP-uDUzvmZs" },
+      { name: "Tập 3 [THUYẾT MINH]", yt: "X6C4ItLRgQM" },
+      { name: "Tập 4 [VIETSUB]", yt: "UYg1n_frqVM" },
+      { name: "Tập 4 [THUYẾT MINH]", yt: "YIdLxj3-Png" }
+    ],
+    totalEps: 38, runtime: "42 phút/tập", genre: "Chính kịch, Cổ trang, Lãng mạn, Trinh thám",
+    desc: "Thẩm Hoản - con gái Đại Lý Tự khanh Thẩm Nghị - sống sót sau vụ án diệt môn của gia đình, phải ẩn thân dưới thân phận Tần Hoản, cửu tiểu thư nhà họ Tần ở Kinh Châu, và trở thành nữ ngỗ tác (pháp y cổ đại) vừa phá án vừa tìm sự thật về cái chết oan của cha.",
+    credit: "“Coroner's Diary” © iQIYI."
+  },
+  {
+    trailer: "BHOI8Jf6hNk", title: "The Wanted Detective", year: 2025,
+    episodes: [
+      { name: "Tập 1 [VIETSUB]", yt: "fbkw160SJq8" },
+      { name: "Tập 1 [THUYẾT MINH]", yt: "ZROMry6xhGM" },
+      { name: "Tập 2 [VIETSUB]", yt: "-vvg9bwdEnA" },
+      { name: "Tập 2 [THUYẾT MINH]", yt: "_kbD8mGmYUY" }
+    ],
+    totalEps: 36, runtime: "44 phút/tập", genre: "Trinh thám, Cổ trang, Bí ẩn, Võ hiệp",
+    desc: "Tiêu Tề Minh — thần thám lừng danh của Đại Tề — bị gài bẫy mang tội sát hại sư phụ và phản quốc đúng ngày cưới, buộc phải bỏ trốn. Ba năm sau, anh trở lại kinh thành dưới thân phận mới Tiêu Bắc Minh, cùng sư muội Chung Tuyết Mạn và nhóm đồng đội lần theo manh mối phá giải hàng loạt kỳ án, từng bước vạch trần tổ chức Dạ Sát và âm mưu đứng sau.",
+    credit: "“The Wanted Detective” © iQIYI."
   },
   // <<< HẾT DANH SÁCH PHIM (dòng dưới là dấu đóng danh sách, đừng xóa) >>>
 ];
@@ -627,7 +665,8 @@ const EXTRA = {
   "My Demon": { country: "Hàn Quốc", type: "bo", score: 7.9 }, "Alchemy Of Souls": { country: "Hàn Quốc", type: "bo", score: 8.7 }, "Alchemy Of Souls 2": { country: "Hàn Quốc", type: "bo", score: 8.7 },
   "20th Century Girl": { country: "Hàn Quốc", type: "le", score: 7.4 }, "Scarlet Heart Ullavee": { country: "Thái Lan", type: "bo", score: 6.0 }, "Oxytoxin": { country: "Thái Lan", type: "bo", score: 9.0 },
   "The Gifted": { country: "Thái Lan", type: "bo", score: 8.2 }, "The Gifted: Graduation": { country: "Thái Lan", type: "bo", score: 8.1 }, "Blacklist": { country: "Thái Lan", type: "bo", score: 7.2 },
-
+  "The Uncanny Counter": { country: "Hàn Quốc", type: "bo", score: 8.0 }, "Payback": { country: "Thái Lan", type: "bo", score: 8.7 }, "Coroner's Diary": { country: "Trung Quốc", type: "bo", score: 8.0 },
+  "The Wanted Detective": { country: "Trung Quốc", type: "bo", score: 7.5 },
 };
 
 // =====================================================================
@@ -667,7 +706,7 @@ const VI_TITLES = {
   "Extraordinary Attorney Woo": "Nữ luật sư kỳ lạ Woo Young-woo",
   "My Liberation Notes": "Nhật ký tự do của tôi",
   "The Parades": "Cuộc diễu hành",
-  "House of Ninjas": "Ngôi của ninja",
+  "House of Ninjas": "Ngôi nhà của ninja",
   "The Apothecary Diaries": "Dược sư tự sự",
   "Frieren: Beyond Journey's End": "Frieren: Phía sau hồi kết",
   "The Glory 2": "Vinh quang trong thù hận 2",
@@ -678,6 +717,9 @@ const VI_TITLES = {
   "20th Century Girl": "Cô gái thế kỷ 20",
   "Scarlet Heart Ullavee": "Phép màu vượt thời gian",
   "The Gifted": "Năng Lực Trời Ban",
-  "The Gifted: Graduation": "Năng Lực Trời Ban 2",
+  "The Gifted: Graduation": "Năng Lực Trời Ban: Tốt Nghiệp",
   "Blacklist": "Danh sách đen",
+  "Payback": "Báo Thù",
+  "Coroner's Diary": "Triều Tuyết Lục",
+  "The Wanted Detective": "Định Phong Ba",
 };

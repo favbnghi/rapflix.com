@@ -178,7 +178,29 @@
 
     .search.open input {
       width: min(220px, 40vw);
-      padding-right: 12px
+      padding-right: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .right {
+        min-width: 0;
+      }
+
+      .search {
+        min-width: 0;
+      }
+
+      .search.open {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .search.open input {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+      }
     }
 
     .avatar {
@@ -1642,86 +1664,59 @@
       }
     }
 
-    /* FIX HEADER VIVO */
+    /* FIX HEADER VIVO - MOBILE */
     @media (max-width: 600px) {
       header .right {
-        display: flex;
+        display: flex !important;
         align-items: center;
-        gap: 6px;
-        min-width: 0;
-        flex: 1;
         justify-content: flex-end;
+        flex: 1 1 auto;
+        min-width: 0;
+        gap: 6px;
+        overflow: visible !important;
       }
 
       header .search {
+        flex: 1 1 0;
         min-width: 0;
-        flex: 1;
+        max-width: none;
       }
 
       header .search input {
-        min-width: 0;
         width: 100%;
+        min-width: 0;
       }
 
       header .bellwrap {
-        flex: 0 0 auto;
+        display: flex !important;
+        flex: 0 0 38px;
+        min-width: 38px;
       }
 
       header #acct {
-        flex: 0 0 40px;
-        width: 40px;
-        height: 40px;
-        min-width: 40px;
-        display: flex;
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        flex: 0 0 40px !important;
+        width: 40px !important;
+        min-width: 40px !important;
+        height: 40px !important;
+        position: relative;
+        z-index: 20;
         align-items: center;
         justify-content: center;
       }
+    }
 
+    .card-fav svg {
+      display: block;
+      width: 20px;
+      height: 20px;
+      transition: transform .2s ease;
+    }
 
-      /* ===== FIX PROFILE BUTTON - VIVO MOBILE ===== */
-      @media (max-width: 600px) {
-        header .right {
-          display: flex !important;
-          align-items: center;
-          justify-content: flex-end;
-          flex: 1 1 auto;
-          min-width: 0;
-          gap: 6px;
-          overflow: visible !important;
-        }
-
-        header .search {
-          flex: 1 1 0;
-          min-width: 0;
-          max-width: none;
-        }
-
-        header .search input {
-          width: 100%;
-          min-width: 0;
-        }
-
-        header .bellwrap {
-          display: flex !important;
-          flex: 0 0 38px;
-          min-width: 38px;
-        }
-
-        header #acct {
-          display: flex !important;
-          visibility: visible !important;
-          opacity: 1 !important;
-          flex: 0 0 40px !important;
-          width: 40px !important;
-          min-width: 40px !important;
-          height: 40px !important;
-          position: relative;
-          z-index: 20;
-          align-items: center;
-          justify-content: center;
-        }
-      }
-
+    .card-fav:active svg {
+      transform: scale(.88);
     }
   </style>
 </head>
@@ -1879,6 +1874,29 @@
     </div>`;
     }
 
+    function heartSVG(on) {
+      return `
+    <svg viewBox="0 0 24 24"
+      aria-hidden="true"
+      width="20"
+      height="20">
+      <path
+        d="M12 21
+        C10.5 19.9 3 15.2 3 9.5
+        C3 6.5 5.1 4.5 7.8 4.5
+        C9.7 4.5 11.1 5.6 12 7
+        C12.9 5.6 14.3 4.5 16.2 4.5
+        C18.9 4.5 21 6.5 21 9.5
+        C21 15.2 13.5 19.9 12 21Z"
+        fill="${on ? "currentColor" : "none"}"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>`;
+    }
+
     function cardHTML(i, k) {
       const m = MOVIES[i];
 
@@ -1905,7 +1923,7 @@
           tabindex="0"
           aria-label="Yêu thích"
           aria-pressed="${isFav}"
-        >${isFav ? "♥" : "♡"}</span>
+        >${heartSVG(isFav)}</span>
 
         ${k === "full" ? "" : `<span class="tag">${KINDS[k]}</span>`}
 
@@ -1970,11 +1988,20 @@
       const on = getLib().includes(movieKey(MOVIES[cur]));
       $("#save").textContent = on ? "♥ Đã lưu trong Thư Viện" : "♡ Lưu vào Thư Viện";
     }
+
     function renderGenreMenu() {
       const btns = [...new Set(MOVIES.flatMap(genresOf))]
-        .map(g => `<button data-genre="${esc(g)}">${esc(g)}</button>`).join("");
+        .map(g => `<button data-genre="${esc(g)}">${esc(g)}</button>`)
+        .join("");
+
       $("#genre-menu").innerHTML = btns;
-      $("#rows").insertAdjacentHTML("afterbegin", `<div class="chips">${btns}</div>`);
+
+      document.querySelector("#rows .chips")?.remove();
+
+      $("#rows").insertAdjacentHTML(
+        "afterbegin",
+        `<div class="chips">${btns}</div>`
+      );
     }
 
     function showKind(kind) {
@@ -2447,7 +2474,7 @@
         document.querySelectorAll(
           `[data-card-fav="${i}"]`
         ).forEach(b => {
-          b.textContent = on ? "♡" : "♥";
+          b.innerHTML = heartSVG(!on);
           b.classList.toggle("on", !on);
           b.setAttribute("aria-pressed", String(!on));
         });

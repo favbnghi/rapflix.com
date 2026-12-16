@@ -455,7 +455,7 @@ function libTabs(active) {
     ["lists", "Danh sách"]
   ];
 
-  if (RF.isAdmin()) {
+  if (RF && RF.cloud && RF.isAdmin()) {
     chips.push(["mod", "🛡 Kiểm duyệt"]);
   }
 
@@ -472,9 +472,21 @@ showLib = function (tab = "fav") {
   if (tab === "lists") return showLists();
 
   if (tab === "mod") {
-    if (!RF.isAdmin()) return;
-    const dlg = document.getElementById("modDlg");
-    if (dlg && !dlg.open) dlg.showModal();
+    if (!RF || !RF.cloud || !RF.isAdmin()) return;
+
+    resetSearch();
+    showList("Kiểm duyệt", [], "");
+    libTabs("mod");
+
+    const dlg = $x("#modDlg");
+
+    if (dlg && !dlg.open) {
+      $x("#modBtn").click();
+    } else if (dlg) {
+      drawMod();
+    }
+
+    scrollTo(0, 0);
     return;
   }
 

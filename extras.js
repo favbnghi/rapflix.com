@@ -480,11 +480,8 @@ showLib = function (tab = "fav") {
 
     const dlg = $x("#modDlg");
 
-    if (dlg && !dlg.open) {
-      $x("#modBtn").click();
-    } else if (dlg) {
-      drawMod();
-    }
+    if (dlg && !dlg.open) dlg.showModal();
+    if (dlg) drawMod();
 
     scrollTo(0, 0);
     return;
@@ -708,7 +705,6 @@ cm.addEventListener("click", async e => {
 
 // ----- Bảng kiểm duyệt cho admin -----
 document.body.insertAdjacentHTML("beforeend", '<dialog id="modDlg" aria-label="Kiểm duyệt"><button class="close" id="modX" aria-label="Đóng">×</button><h3>Báo cáo chờ xử lý</h3><div id="modBody"></div></dialog>');
-$x("#bell").closest(".bellwrap").insertAdjacentHTML("beforebegin", '<button class="chip2" id="modBtn" type="button" hidden>Kiểm duyệt</button>');
 $x("#modX").addEventListener("click", () => $x("#modDlg").close());
 async function drawMod() {
   const body = $x("#modBody"); body.innerHTML = '<p class="note">Đang tải…</p>';
@@ -723,7 +719,6 @@ async function drawMod() {
     body._R = R;
   } catch (e) { body.innerHTML = '<p class="note">Không tải được báo cáo (cần đăng nhập bằng Gmail admin đã xác minh).</p>'; }
 }
-$x("#modBtn").addEventListener("click", () => { $x("#modDlg").showModal(); drawMod(); });
 $x("#modBody").addEventListener("click", async e => {
   const b = e.target.closest("[data-m]"); if (!b) return; const rid = b.closest(".rep").dataset.rid, r = $x("#modBody")._R.find(x => x.id === rid), { S, db } = FB;
   try {
@@ -740,7 +735,6 @@ window.RFX = {
 
   onRender() {
     renderCmts();
-    $x("#modBtn").hidden = !(RF && RF.cloud && RF.isAdmin());
   }
 };
 // ---------- Sự kiện chung (danh sách, lịch sử) ----------
@@ -1299,6 +1293,20 @@ $x("#r-tools").addEventListener("click", e => {
 
   showLib(b.dataset.lib);
 }, true);
+
+// Bắt sự kiện các tab Thư viện còn lại
+$x("#r-tools").addEventListener("click", e => {
+  const b = e.target.closest("[data-lib]");
+  if (!b) return;
+
+  const tab = b.dataset.lib;
+
+  // submit và review đã được xử lý ở capture listener phía trên
+  if (tab === "submit" || tab === "review") return;
+
+  e.preventDefault();
+  showLib(tab);
+});
 
 // Mở form gửi đề xuất
 $x("#r-grid").addEventListener("click", e => {

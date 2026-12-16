@@ -1866,162 +1866,171 @@
 
   <div id="intro">
     <div class="intro-logo">
-      <div id="intro">
-        <div class="intro-logo">
-          <svg viewBox="0
-          <span>Rapflix</span>
-        </div>
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <path id="introPetal" d="M50 50 C39 39 35 25 43 13 C46 8 50 5 50 5 C50 5 54 8 57 13 C65 25 61 39 50 50Z" />
+        </defs>
+        <g fill="#ffb7cb">
+          <use href="#introPetal" />
+          <use href="#introPetal" transform="rotate(72 50 50)" />
+          <use href="#introPetal" transform="rotate(144 50 50)" />
+          <use href="#introPetal" transform="rotate(216 50 50)" />
+          <use href="#introPetal" transform="rotate(288 50 50)" />
+        </g>
+        <circle cx="50" cy="50" r="5" fill="#fff4f7" />
+      </svg>
+      <span>Rapflix</span>
+    </div>
+  </div>
+  <header id="top">
+    <a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true">
+        <defs>
+          <path id="petal" d="M12 12C8.6 9.6 8.2 4.8 10.4 2.4L12 4.1l1.6-1.7C15.8 4.8 15.4 9.6 12 12z" />
+        </defs>
+        <use href="#petal" />
+        <use href="#petal" transform="rotate(72 12 12)" />
+        <use href="#petal" transform="rotate(144 12 12)" />
+        <use href="#petal" transform="rotate(216 12 12)" />
+        <use href="#petal" transform="rotate(288 12 12)" />
+
+        <circle cx="12" cy="12" r="1.7" />
+      </svg>Rapflix</a>
+    <nav aria-label="Menu chính">
+      <a href="#top" data-go="home">Trang chủ</a>
+      <button data-type="le">Phim Lẻ</button>
+      <button data-type="bo">Phim Bộ</button>
+      <button data-filter>Lọc phim</button>
+      <div class="dd"><button aria-haspopup="true">Thể Loại ▾</button>
+        <div class="dd-menu" id="genre-menu"></div>
       </div>
-      <header id=" top">
-            <a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true">
-                <defs>
-                  <path id="petal" d="M12 12C8.6 9.6 8.2 4.8 10.4 2.4L12 4.1l1.6-1.7C15.8 4.8 15.4 9.6 12 12z" />
-                </defs>
-                <use href="#petal" />
-                <use href="#petal" transform="rotate(72 12 12)" />
-                <use href="#petal" transform="rotate(144 12 12)" />
-                <use href="#petal" transform="rotate(216 12 12)" />
-                <use href="#petal" transform="rotate(288 12 12)" />
+      <a href="#clips" data-go="home">Trailer và teaser</a>
+      <button data-go="lib">Thư Viện</button>
+    </nav>
 
-                <circle cx="12" cy="12" r="1.7" />
-              </svg>Rapflix</a>
-            <nav aria-label="Menu chính">
-              <a href="#top" data-go="home">Trang chủ</a>
-              <button data-type="le">Phim Lẻ</button>
-              <button data-type="bo">Phim Bộ</button>
-              <button data-filter>Lọc phim</button>
-              <div class="dd"><button aria-haspopup="true">Thể Loại ▾</button>
-                <div class="dd-menu" id="genre-menu"></div>
-              </div>
-              <a href="#clips" data-go="home">Trailer và teaser</a>
-              <button data-go="lib">Thư Viện</button>
-            </nav>
+    <div class="right">
+      <div class="search" id="search">
+        <button id="sbtn" aria-label="Tìm phim"><svg viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-4-4" />
+          </svg></button>
+        <input id="q" type="search" placeholder="Tên phim, nội dung" autocomplete="off" aria-label="Tìm phim">
+      </div>
 
-            <div class="right">
-              <div class="search" id="search">
-                <button id="sbtn" aria-label="Tìm phim"><svg viewBox="0 0 24 24">
-                    <circle cx="11" cy="11" r="7" />
-                    <path d="M20 20l-4-4" />
-                  </svg></button>
-                <input id="q" type="search" placeholder="Tên phim, nội dung" autocomplete="off" aria-label="Tìm phim">
-              </div>
+      <div class="bellwrap"><button class="ibtn" id="bell" aria-label="Thông báo"><svg viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+            <path d="M10.3 21a1.9 1.9 0 0 0 3.4 0" />
+          </svg><span id="bdot" hidden></span></button>
+        <div id="bellP" hidden></div>
+      </div>
+      <button class="avatar" id="acct" aria-label="Tài khoản"></button>
+    </div>
 
-              <div class="bellwrap"><button class="ibtn" id="bell" aria-label="Thông báo"><svg viewBox="0 0 24 24"
-                    aria-hidden="true">
-                    <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
-                    <path d="M10.3 21a1.9 1.9 0 0 0 3.4 0" />
-                  </svg><span id="bdot" hidden></span></button>
-                <div id="bellP" hidden></div>
-              </div>
-              <button class="avatar" id="acct" aria-label="Tài khoản"></button>
-            </div>
+  </header>
+  <main>
+    <div id="home">
+      <section class="billboard" id="billboard" aria-label="Phim nổi bật"></section>
+      <div class="rows" id="rows"></div>
+    </div>
+    <section id="results" hidden aria-live="polite">
+      <h2 id="r-title"></h2>
+      <div id="r-tools"></div>
+      <div class="grid" id="r-grid"></div>
+    </section>
+  </main>
 
-            </header>
-            <main>
-              <div id="home">
-                <section class="billboard" id="billboard" aria-label="Phim nổi bật"></section>
-                <div class="rows" id="rows"></div>
-              </div>
-              <section id="results" hidden aria-live="polite">
-                <h2 id="r-title"></h2>
-                <div id="r-tools"></div>
-                <div class="grid" id="r-grid"></div>
-              </section>
-            </main>
+  <div class="capsule" aria-label="Menu nhanh">
+    <div class="capsule-in">
+      <a href="#top" data-go="home"><svg viewBox="0 0 24 24">
+          <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+          <path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        </svg>Trang chủ</a>
+      <a href="#phim" data-go="home"><svg viewBox="0 0 24 24">
+          <rect width="7" height="9" x="3" y="3" rx="1.5" />
+          <rect width="7" height="5" x="14" y="3" rx="1.5" />
+          <rect width="7" height="9" x="14" y="12" rx="1.5" />
+          <rect width="7" height="5" x="3" y="16" rx="1.5" />
+        </svg>Khám Phá</a>
+      <button data-go="lib"><svg viewBox="0 0 24 24">
+          <path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z" />
+        </svg>Thư Viện</button>
+      <button id="cap-search"><svg viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-4-4" />
+        </svg>Tìm kiếm</button>
+    </div>
+  </div>
 
-            <div class="capsule" aria-label="Menu nhanh">
-              <div class="capsule-in">
-                <a href="#top" data-go="home"><svg viewBox="0 0 24 24">
-                    <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
-                    <path
-                      d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                  </svg>Trang chủ</a>
-                <a href="#phim" data-go="home"><svg viewBox="0 0 24 24">
-                    <rect width="7" height="9" x="3" y="3" rx="1.5" />
-                    <rect width="7" height="5" x="14" y="3" rx="1.5" />
-                    <rect width="7" height="9" x="14" y="12" rx="1.5" />
-                    <rect width="7" height="5" x="3" y="16" rx="1.5" />
-                  </svg>Khám Phá</a>
-                <button data-go="lib"><svg viewBox="0 0 24 24">
-                    <path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z" />
-                  </svg>Thư Viện</button>
-                <button id="cap-search"><svg viewBox="0 0 24 24">
-                    <circle cx="11" cy="11" r="7" />
-                    <path d="M20 20l-4-4" />
-                  </svg>Tìm kiếm</button>
-              </div>
-            </div>
+  <footer>
+    <p>Các phim trên trang được phát hành theo giấy phép ghi trong phần thông tin của từng phim (phần lớn là
+      Creative
+      Commons Attribution). Bản quyền thuộc về tác giả hoặc nhà phát hành.</p>
+    <p>Giấy phép: <a href="https://creativecommons.org/licenses/by/2.5/" target="_blank" rel="noopener">CC BY
+        2.5</a>,
+      <a href="https://creativecommons.org/licenses/by/3.0/deed.vi" target="_blank" rel="noopener">CC BY
+        3.0</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi" target="_blank" rel="noopener">CC BY
+        4.0</a>.
+      Video
+      được phát từ kênh YouTube chính thức của tác giả, trang này không lưu trữ video.
+    </p>
+    <p>Trang này không liên kết hay được bảo trợ bởi các tác giả nêu trên.</p>
+    <p><a href="privacy.html" style="color:var(--pink);text-decoration:underline">Chính sách quyền riêng
+        tư</a></p>
+  </footer>
 
-            <footer>
-              <p>Các phim trên trang được phát hành theo giấy phép ghi trong phần thông tin của từng phim (phần lớn là
-                Creative
-                Commons Attribution). Bản quyền thuộc về tác giả hoặc nhà phát hành.</p>
-              <p>Giấy phép: <a href="https://creativecommons.org/licenses/by/2.5/" target="_blank" rel="noopener">CC BY
-                  2.5</a>,
-                <a href="https://creativecommons.org/licenses/by/3.0/deed.vi" target="_blank" rel="noopener">CC BY
-                  3.0</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.vi" target="_blank"
-                  rel="noopener">CC BY 4.0</a>.
-                Video
-                được phát từ kênh YouTube chính thức của tác giả, trang này không lưu trữ video.
-              </p>
-              <p>Trang này không liên kết hay được bảo trợ bởi các tác giả nêu trên.</p>
-              <p><a href="privacy.html" style="color:var(--pink);text-decoration:underline">Chính sách quyền riêng
-                  tư</a></p>
-            </footer>
+  <dialog id="modal" aria-label="Trình phát phim">
+    <button class="close" id="close" aria-label="Đóng">×</button>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Chọn nội dung"></div>
+    <div class="player" id="player"></div>
+    <div class="info">
+      <h3 id="m-title"></h3>
+      <div class="meta" id="m-meta"></div>
+      <p id="m-desc"></p>
+      <div id="rate"></div>
+      <div id="cmts"></div>
+      <button class="btn soft save" id="save"></button>
+    </div>
+  </dialog>
 
-            <dialog id="modal" aria-label="Trình phát phim">
-              <button class="close" id="close" aria-label="Đóng">×</button>
-              <div class="tabs" id="tabs" role="tablist" aria-label="Chọn nội dung"></div>
-              <div class="player" id="player"></div>
-              <div class="info">
-                <h3 id="m-title"></h3>
-                <div class="meta" id="m-meta"></div>
-                <p id="m-desc"></p>
-                <div id="rate"></div>
-                <div id="cmts"></div>
-                <button class="btn soft save" id="save"></button>
-              </div>
-            </dialog>
+  <script src="movies.js"
+    onerror="document.body.innerHTML='<p style=&quot;padding:40px;font:16px sans-serif;color:#fff&quot;>Không tải được movies.js. Hãy tải file này lên cùng thư mục với index.html.</p>'"></script>
+  <script src="firebase-config.js"></script>
+  <script>
+    // Danh sách phim nằm trong file movies.js (cùng thư mục với index.html).
 
-            <script src="movies.js"
-              onerror="document.body.innerHTML='<p style=&quot;padding:40px;font:16px sans-serif;color:#fff&quot;>Không tải được movies.js. Hãy tải file này lên cùng thư mục với index.html.</p>'"></script>
-            <script src="firebase-config.js"></script>
-            <script>
-              // Danh sách phim nằm trong file movies.js (cùng thư mục với index.html).
+    // Lấy mã video 11 ký tự từ link hoặc từ mã. Mã sai độ dài thì bỏ trống để trang không bị lỗi.
+    function ytId(v, where) {
+      if (!v) return "";
+      const m = String(v).match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);
+      const id = m ? m[1] : String(v).trim();
+      if (/^[\w-]{11}$/.test(id)) return id;
+      console.warn(`Mã video sai ở "${where}": "${v}" (phải đúng 11 ký tự, nằm ngay sau youtu.be/ hoặc v=)`);
+      return "";
+    }
+    MOVIES.forEach(m => { m.yt = ytId(m.yt, m.title); m.trailer = ytId(m.trailer, m.title + " (trailer)"); m.teaser = ytId(m.teaser, m.title + " (teaser)"); });
+    const movieKey = m => `${m.title}|${m.year}`;
+    const genresOf = m => String(m.genre || "").split(",").map(x => x.trim()).filter(Boolean);
 
-              // Lấy mã video 11 ký tự từ link hoặc từ mã. Mã sai độ dài thì bỏ trống để trang không bị lỗi.
-              function ytId(v, where) {
-                if (!v) return "";
-                const m = String(v).match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);
-                const id = m ? m[1] : String(v).trim();
-                if (/^[\w-]{11}$/.test(id)) return id;
-                console.warn(`Mã video sai ở "${where}": "${v}" (phải đúng 11 ký tự, nằm ngay sau youtu.be/ hoặc v=)`);
-                return "";
-              }
-              MOVIES.forEach(m => { m.yt = ytId(m.yt, m.title); m.trailer = ytId(m.trailer, m.title + " (trailer)"); m.teaser = ytId(m.teaser, m.title + " (teaser)"); });
-              const movieKey = m => `${m.title}|${m.year}`;
-              const genresOf = m => String(m.genre || "").split(",").map(x => x.trim()).filter(Boolean);
+    const $ = s => document.querySelector(s);
+    const hq = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+    const fold = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+    const meta = m => `${m.year}${(m.totalEps || (m.episodes && m.episodes.length)) ? ` · ${m.totalEps || m.episodes.length} tập` : (m.runtime ? ` · ${m.runtime}` : m.min ? ` · ${m.min} phút` : "")} · ${m.genre}`; const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l14-8z"/></svg>';
+    const KINDS = { full: "Phim đầy đủ", trailer: "Trailer", teaser: "Teaser" };
+    let cur = 0, lastFocus = null;
 
-              const $ = s => document.querySelector(s);
-              const hq = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-              const fold = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
-              const meta = m => `${m.year}${(m.totalEps || (m.episodes && m.episodes.length)) ? ` · ${m.totalEps || m.episodes.length} tập` : (m.runtime ? ` · ${m.runtime}` : m.min ? ` · ${m.min} phút` : "")} · ${m.genre}`; const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-              const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l14-8z"/></svg>';
-              const KINDS = { full: "Phim đầy đủ", trailer: "Trailer", teaser: "Teaser" };
-              let cur = 0, lastFocus = null;
-
-              function renderBillboard() {
-                let h = MOVIES.findIndex(m => m.hero);                    // phim có hero: true
-                if (h < 0) h = MOVIES.findIndex(m => m.yt || m.trailer);  // không có thì lấy phim đầu tiên có video
-                if (h < 0) h = 0;
-                const m = MOVIES[h];
-                if (!m) return;
-                const vid = m.yt || m.trailer || m.teaser;
-                const src = m.banner || (vid ? `https://i.ytimg.com/vi/${vid}/maxresdefault.jpg` : "");
-                const tr = m.trailer ? "trailer" : (m.teaser ? "teaser" : "");
-                const btnPlay = m.yt ? `<button class="btn main" data-i="${h}" data-k="full">${PLAY} Phát</button>` : "";
-                const btnTr = tr ? `<button class="btn ${m.yt ? "soft" : "main"}" data-i="${h}" data-k="${tr}">${m.yt ? "" : PLAY} Xem ${tr}</button>` : "";
-                $("#billboard").innerHTML = `
+    function renderBillboard() {
+      let h = MOVIES.findIndex(m => m.hero);                    // phim có hero: true
+      if (h < 0) h = MOVIES.findIndex(m => m.yt || m.trailer);  // không có thì lấy phim đầu tiên có video
+      if (h < 0) h = 0;
+      const m = MOVIES[h];
+      if (!m) return;
+      const vid = m.yt || m.trailer || m.teaser;
+      const src = m.banner || (vid ? `https://i.ytimg.com/vi/${vid}/maxresdefault.jpg` : "");
+      const tr = m.trailer ? "trailer" : (m.teaser ? "teaser" : "");
+      const btnPlay = m.yt ? `<button class="btn main" data-i="${h}" data-k="full">${PLAY} Phát</button>` : "";
+      const btnTr = tr ? `<button class="btn ${m.yt ? "soft" : "main"}" data-i="${h}" data-k="${tr}">${m.yt ? "" : PLAY} Xem ${tr}</button>` : "";
+      $("#billboard").innerHTML = `
     ${src ? `<img src="${esc(src)}" alt="" loading="eager" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src='${esc(hq(vid))}'}">` : ""}
     <div class="bb-body">
       <h1>${esc(m.title)}</h1>
@@ -2029,10 +2038,10 @@
       <p>${esc(m.desc)}</p>
       <div class="btns">${btnPlay}${btnTr}</div>
     </div>`;
-              }
+    }
 
-              function heartSVG(on) {
-                return `
+    function heartSVG(on) {
+      return `
     <svg viewBox="0 0 24 24"
       aria-hidden="true"
       width="20"
@@ -2052,22 +2061,22 @@
         stroke-linejoin="round"
       />
     </svg>`;
-              }
+    }
 
-              function cardHTML(i, k) {
-                const m = MOVIES[i];
+    function cardHTML(i, k) {
+      const m = MOVIES[i];
 
-                if (k === "full" && !m.yt)
-                  k = m.trailer ? "trailer" : (m.teaser ? "teaser" : "full");
+      if (k === "full" && !m.yt)
+        k = m.trailer ? "trailer" : (m.teaser ? "teaser" : "full");
 
-                const id = k === "full" ? m.yt : (m[k] || m.yt);
+      const id = k === "full" ? m.yt : (m[k] || m.yt);
 
-                const isFav = !!(
-                  window.RF &&
-                  window.RF.data().fav.includes(movieKey(m))
-                );
+      const isFav = !!(
+        window.RF &&
+        window.RF.data().fav.includes(movieKey(m))
+      );
 
-                return `
+      return `
     <button class="card" data-i="${i}" data-k="${k}">
       <div class="thumb">
 
@@ -2093,211 +2102,211 @@
 
       </div>
     </button>`;
-              }
+    }
 
-              function renderRows() {
-                const all = MOVIES.map((_, i) => [i, "full"]);
-                const genres = [...new Set(MOVIES.flatMap(genresOf))];
-                const rows = [
-                  { id: "phim", title: "Mới thêm trên Rapflix", items: all },
-                  ...genres.map(g => ({ title: g, items: all.filter(([i]) => genresOf(MOVIES[i]).includes(g)) })),
-                  { id: "clips", title: "Trailer và teaser", items: MOVIES.flatMap((m, i) => ["trailer", "teaser"].filter(k => m[k]).map(k => [i, k])) }
-                ];
-                $("#rows").innerHTML = rows.map(r => `
+    function renderRows() {
+      const all = MOVIES.map((_, i) => [i, "full"]);
+      const genres = [...new Set(MOVIES.flatMap(genresOf))];
+      const rows = [
+        { id: "phim", title: "Mới thêm trên Rapflix", items: all },
+        ...genres.map(g => ({ title: g, items: all.filter(([i]) => genresOf(MOVIES[i]).includes(g)) })),
+        { id: "clips", title: "Trailer và teaser", items: MOVIES.flatMap((m, i) => ["trailer", "teaser"].filter(k => m[k]).map(k => [i, k])) }
+      ];
+      $("#rows").innerHTML = rows.map(r => `
     <section class="row" ${r.id ? `id="${r.id}"` : ""}>
       <h2>${esc(r.title)}</h2>
       <button class="arrow l" data-dir="-1" aria-label="Cuộn trái">‹</button>
       <div class="rail">${r.items.map(([i, k]) => cardHTML(i, k)).join("")}</div>
       <button class="arrow r" data-dir="1" aria-label="Cuộn phải">›</button>
     </section>`).join("");
-              }
+    }
 
-              function showHome() { $("#home").hidden = false; $("#results").hidden = true; }
-              function showList(title, idxs, emptyMsg) {
-                $("#home").hidden = true; $("#results").hidden = false;
-                $("#r-title").textContent = title;
-                $("#r-grid").innerHTML = idxs.length ? idxs.map(i => cardHTML(i, "full")).join("") : `<p class="empty">${emptyMsg}</p>`;
-              }
-              function renderResults(term) {
-                const t = fold(term.trim());
-                if (!t) return showHome();
-                const hits = MOVIES.map((m, i) => [m, i]).filter(([m]) => fold(m.title + " " + m.desc + " " + m.genre).includes(t)).map(([, i]) => i);
-                showList(`Kết quả cho “${term.trim()}”`, hits, "Không tìm thấy phim nào cả...");
-              }
-              function resetSearch() { q.value = ""; search.classList.remove("open"); }
+    function showHome() { $("#home").hidden = false; $("#results").hidden = true; }
+    function showList(title, idxs, emptyMsg) {
+      $("#home").hidden = true; $("#results").hidden = false;
+      $("#r-title").textContent = title;
+      $("#r-grid").innerHTML = idxs.length ? idxs.map(i => cardHTML(i, "full")).join("") : `<p class="empty">${emptyMsg}</p>`;
+    }
+    function renderResults(term) {
+      const t = fold(term.trim());
+      if (!t) return showHome();
+      const hits = MOVIES.map((m, i) => [m, i]).filter(([m]) => fold(m.title + " " + m.desc + " " + m.genre).includes(t)).map(([, i]) => i);
+      showList(`Kết quả cho “${term.trim()}”`, hits, "Không tìm thấy phim nào cả...");
+    }
+    function resetSearch() { q.value = ""; search.classList.remove("open"); }
 
-              // Thư Viện: lưu trong trình duyệt của bạn (localStorage), không gửi đi đâu
-              const LIB_KEY = "phimmo_thuvien";
-              const getLib = () => { try { return JSON.parse(localStorage.getItem(LIB_KEY)) || []; } catch { return []; } };
-              const setLib = a => { try { localStorage.setItem(LIB_KEY, JSON.stringify(a)); } catch { } };
-              function showLib() {
-                resetSearch();
-                const keys = getLib();
-                showList(
-                  "Thư Viện",
-                  MOVIES.map((m, i) => i).filter(i => keys.includes(movieKey(MOVIES[i]))),
-                  "Chưa có phim nào. Mở một phim rồi bấm Lưu vào Thư Viện."
-                );
-                scrollTo(0, 0);
-              }
+    // Thư Viện: lưu trong trình duyệt của bạn (localStorage), không gửi đi đâu
+    const LIB_KEY = "phimmo_thuvien";
+    const getLib = () => { try { return JSON.parse(localStorage.getItem(LIB_KEY)) || []; } catch { return []; } };
+    const setLib = a => { try { localStorage.setItem(LIB_KEY, JSON.stringify(a)); } catch { } };
+    function showLib() {
+      resetSearch();
+      const keys = getLib();
+      showList(
+        "Thư Viện",
+        MOVIES.map((m, i) => i).filter(i => keys.includes(movieKey(MOVIES[i]))),
+        "Chưa có phim nào. Mở một phim rồi bấm Lưu vào Thư Viện."
+      );
+      scrollTo(0, 0);
+    }
 
-              function renderSave() {
-                const on = getLib().includes(movieKey(MOVIES[cur]));
-                $("#save").textContent = on ? "♥ Đã lưu trong Thư Viện" : "♡ Lưu vào Thư Viện";
-              }
+    function renderSave() {
+      const on = getLib().includes(movieKey(MOVIES[cur]));
+      $("#save").textContent = on ? "♥ Đã lưu trong Thư Viện" : "♡ Lưu vào Thư Viện";
+    }
 
-              function renderGenreMenu() {
-                const btns = [...new Set(MOVIES.flatMap(genresOf))]
-                  .map(g => `<button data-genre="${esc(g)}">${esc(g)}</button>`)
-                  .join("");
+    function renderGenreMenu() {
+      const btns = [...new Set(MOVIES.flatMap(genresOf))]
+        .map(g => `<button data-genre="${esc(g)}">${esc(g)}</button>`)
+        .join("");
 
-                $("#genre-menu").innerHTML = btns;
+      $("#genre-menu").innerHTML = btns;
 
-                document.querySelector("#rows .chips")?.remove();
+      document.querySelector("#rows .chips")?.remove();
 
-                $("#rows").insertAdjacentHTML(
-                  "afterbegin",
-                  `<div class="chips">${btns}</div>`
-                );
-              }
+      $("#rows").insertAdjacentHTML(
+        "afterbegin",
+        `<div class="chips">${btns}</div>`
+      );
+    }
 
-              function showKind(kind) {
-                const m = MOVIES[cur], id = kind === "full" ? m.yt : m[kind];
-                $("#tabs").innerHTML = Object.entries(KINDS).map(([k, label]) =>
-                  `<button class="tab" role="tab" aria-selected="${k === kind}" data-tab="${k}">${label}</button>`).join("");
-                if (id) {
-                  $("#player").innerHTML = `<iframe id="rfYTPlayer" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="${esc(m.title)} – ${KINDS[kind]}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-                } else {
-                  const word = KINDS[kind].toLowerCase(), q = encodeURIComponent(`${m.title} ${word}`);
-                  $("#player").innerHTML = kind === "full" ? `<div class="nolink"><p>Phim này chưa có bản xem trong trang.</p></div>` : `<div class="nolink"><p>Chưa có ${word} cho phim này trong trang.</p><a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">Tìm ${word} của ${esc(m.title)} trên YouTube</a></div>`;
-                }
-              }
+    function showKind(kind) {
+      const m = MOVIES[cur], id = kind === "full" ? m.yt : m[kind];
+      $("#tabs").innerHTML = Object.entries(KINDS).map(([k, label]) =>
+        `<button class="tab" role="tab" aria-selected="${k === kind}" data-tab="${k}">${label}</button>`).join("");
+      if (id) {
+        $("#player").innerHTML = `<iframe id="rfYTPlayer" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="${esc(m.title)} – ${KINDS[kind]}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      } else {
+        const word = KINDS[kind].toLowerCase(), q = encodeURIComponent(`${m.title} ${word}`);
+        $("#player").innerHTML = kind === "full" ? `<div class="nolink"><p>Phim này chưa có bản xem trong trang.</p></div>` : `<div class="nolink"><p>Chưa có ${word} cho phim này trong trang.</p><a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">Tìm ${word} của ${esc(m.title)} trên YouTube</a></div>`;
+      }
+    }
 
-              function openMovie(i, kind) {
-                const m = MOVIES[i]; cur = i; lastFocus = document.activeElement;
-                showKind(kind);
-                $("#m-title").textContent = m.title;
-                $("#m-meta").textContent = meta(m) + " · " + m.credit;
-                $("#m-desc").textContent = m.desc;
-                renderSave();
-                $("#modal").showModal();
-                $("#close").focus();
-              }
+    function openMovie(i, kind) {
+      const m = MOVIES[i]; cur = i; lastFocus = document.activeElement;
+      showKind(kind);
+      $("#m-title").textContent = m.title;
+      $("#m-meta").textContent = meta(m) + " · " + m.credit;
+      $("#m-desc").textContent = m.desc;
+      renderSave();
+      $("#modal").showModal();
+      $("#close").focus();
+    }
 
-              const modal = $("#modal");
-              modal.addEventListener("close", () => { $("#player").innerHTML = ""; if (lastFocus) lastFocus.focus(); });
-              modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
-              $("#close").addEventListener("click", () => modal.close());
+    const modal = $("#modal");
+    modal.addEventListener("close", () => { $("#player").innerHTML = ""; if (lastFocus) lastFocus.focus(); });
+    modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
+    $("#close").addEventListener("click", () => modal.close());
 
-              document.addEventListener("click", e => {
-                const go = e.target.closest("[data-go]");
-                if (go) { if (go.dataset.go === "lib") showLib(); else { resetSearch(); showHome(); } return; }
-                const gn = e.target.closest("[data-genre]");
-                if (gn) {
-                  resetSearch(); document.activeElement.blur();
-                  showList(`Thể loại: ${gn.dataset.genre}`, MOVIES.map((m, i) => i).filter(i => genresOf(MOVIES[i]).includes(gn.dataset.genre)), ""); scrollTo(0, 0); return;
-                }
-                if (e.target.closest("#save")) {
-                  const k = movieKey(MOVIES[cur]);
-                  const a = getLib();
-                  setLib(a.includes(k) ? a.filter(x => x !== k) : [...a, k]);
-                  return renderSave();
-                }
-                const tab = e.target.closest("[data-tab]"); if (tab) return showKind(tab.dataset.tab);
-                const ar = e.target.closest(".arrow");
-                if (ar) { const rail = ar.parentElement.querySelector(".rail"); return rail.scrollBy({ left: +ar.dataset.dir * rail.clientWidth * .85, behavior: "smooth" }); }
-                const c = e.target.closest("[data-i]"); if (c) openMovie(+c.dataset.i, c.dataset.k);
-              });
+    document.addEventListener("click", e => {
+      const go = e.target.closest("[data-go]");
+      if (go) { if (go.dataset.go === "lib") showLib(); else { resetSearch(); showHome(); } return; }
+      const gn = e.target.closest("[data-genre]");
+      if (gn) {
+        resetSearch(); document.activeElement.blur();
+        showList(`Thể loại: ${gn.dataset.genre}`, MOVIES.map((m, i) => i).filter(i => genresOf(MOVIES[i]).includes(gn.dataset.genre)), ""); scrollTo(0, 0); return;
+      }
+      if (e.target.closest("#save")) {
+        const k = movieKey(MOVIES[cur]);
+        const a = getLib();
+        setLib(a.includes(k) ? a.filter(x => x !== k) : [...a, k]);
+        return renderSave();
+      }
+      const tab = e.target.closest("[data-tab]"); if (tab) return showKind(tab.dataset.tab);
+      const ar = e.target.closest(".arrow");
+      if (ar) { const rail = ar.parentElement.querySelector(".rail"); return rail.scrollBy({ left: +ar.dataset.dir * rail.clientWidth * .85, behavior: "smooth" }); }
+      const c = e.target.closest("[data-i]"); if (c) openMovie(+c.dataset.i, c.dataset.k);
+    });
 
-              const search = $("#search"), q = $("#q");
-              $("#sbtn").addEventListener("click", () => { search.classList.add("open"); q.focus(); });
-              $("#cap-search").addEventListener("click", () => { scrollTo(0, 0); search.classList.add("open"); q.focus(); });
-              q.addEventListener("input", () => renderResults(q.value));
-              q.addEventListener("blur", () => { if (!q.value) search.classList.remove("open"); });
-              addEventListener("scroll", () => $("#top").classList.toggle("solid", scrollY > 30), { passive: true });
+    const search = $("#search"), q = $("#q");
+    $("#sbtn").addEventListener("click", () => { search.classList.add("open"); q.focus(); });
+    $("#cap-search").addEventListener("click", () => { scrollTo(0, 0); search.classList.add("open"); q.focus(); });
+    q.addEventListener("input", () => renderResults(q.value));
+    q.addEventListener("blur", () => { if (!q.value) search.classList.remove("open"); });
+    addEventListener("scroll", () => $("#top").classList.toggle("solid", scrollY > 30), { passive: true });
 
-              renderBillboard(); renderRows(); renderGenreMenu();
-            </script>
+    renderBillboard(); renderRows(); renderGenreMenu();
+  </script>
 
-            <script>
-              // ===== Tính năng mở rộng: tài khoản, thư viện, đánh giá, thời gian xem, bộ lọc, thông báo =====
-              // Chế độ lưu: nếu đã điền firebase-config.js thì tài khoản và dữ liệu lưu trên máy chủ Firebase;
-              // nếu chưa thì lưu trong trình duyệt (localStorage) như trước.
-              (() => {
-                const NOW = new Date().getFullYear(), ADMIN = "hbnghi0404@gmail.com";
-                // (Thông tin quốc gia, chất lượng, loại phim nằm trong movies.js)
-                MOVIES.forEach(m => { const x = EXTRA[m.title] || {}; for (const k in x) if (m[k] == null) m[k] = x[k]; m.type = String(m.type || "le").trim(); });
+  <script>
+    // ===== Tính năng mở rộng: tài khoản, thư viện, đánh giá, thời gian xem, bộ lọc, thông báo =====
+    // Chế độ lưu: nếu đã điền firebase-config.js thì tài khoản và dữ liệu lưu trên máy chủ Firebase;
+    // nếu chưa thì lưu trong trình duyệt (localStorage) như trước.
+    (() => {
+      const NOW = new Date().getFullYear(), ADMIN = "hbnghi0404@gmail.com";
+      // (Thông tin quốc gia, chất lượng, loại phim nằm trong movies.js)
+      MOVIES.forEach(m => { const x = EXTRA[m.title] || {}; for (const k in x) if (m[k] == null) m[k] = x[k]; m.type = String(m.type || "le").trim(); });
 
-                // ---- lưu trữ
-                const LS = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch { } } };
-                let users = LS.get("rf_users", {}), me = LS.get("rf_me", null);
-                if (me && !users[me]) me = null;
-                let cloud = null, cu = null;                       // cloud: kết nối máy chủ; cu: người đang đăng nhập trên máy chủ
-                const uid = () => cu ? cu.uid : (me || "guest");
-                const blank = () => ({ fav: [], seen: [], rate: {}, time: { full: 0, trailer: 0, teaser: 0 } });
-                const data = (u = uid()) => (cu && u === cu.uid) ? cu.data : Object.assign(blank(), LS.get("rf_d_" + u, {}));
-                const save = (d, u = uid()) => { if (cu && u === cu.uid) { cu.data = d; cloud.saveData(d); } else LS.set("rf_d_" + u, d); };
-                const profile = () => cu ? { name: cu.name, avatar: cu.avatar } : me ? users[me] : { name: "Guest", avatar: "s0" };
-                const isAdmin = () => me === ADMIN && (!cu || cu.verified);   // nhãn Admin chỉ hiện khi Gmail đã được xác minh
-                const setAvatar = a => { if (cu) { cu.avatar = a; cloud.saveProfile({ avatar: a }); } else { users[me].avatar = a; LS.set("rf_users", users); } };
+      // ---- lưu trữ
+      const LS = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch { } } };
+      let users = LS.get("rf_users", {}), me = LS.get("rf_me", null);
+      if (me && !users[me]) me = null;
+      let cloud = null, cu = null;                       // cloud: kết nối máy chủ; cu: người đang đăng nhập trên máy chủ
+      const uid = () => cu ? cu.uid : (me || "guest");
+      const blank = () => ({ fav: [], seen: [], rate: {}, time: { full: 0, trailer: 0, teaser: 0 } });
+      const data = (u = uid()) => (cu && u === cu.uid) ? cu.data : Object.assign(blank(), LS.get("rf_d_" + u, {}));
+      const save = (d, u = uid()) => { if (cu && u === cu.uid) { cu.data = d; cloud.saveData(d); } else LS.set("rf_d_" + u, d); };
+      const profile = () => cu ? { name: cu.name, avatar: cu.avatar } : me ? users[me] : { name: "Guest", avatar: "s0" };
+      const isAdmin = () => me === ADMIN && (!cu || cu.verified);   // nhãn Admin chỉ hiện khi Gmail đã được xác minh
+      const setAvatar = a => { if (cu) { cu.avatar = a; cloud.saveProfile({ avatar: a }); } else { users[me].avatar = a; LS.set("rf_users", users); } };
 
-                // ---- mật khẩu: băm PBKDF2 + muối ngẫu nhiên (không lưu mật khẩu gốc)
-                const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b)));
-                const rnd = () => b64(crypto.getRandomValues(new Uint8Array(16)));
-                const dig = async (pw, salt) => {
-                  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
-                  return b64(await crypto.subtle.deriveBits({ name: "PBKDF2", salt: Uint8Array.from(atob(salt), c => c.charCodeAt(0)), iterations: 1e5, hash: "SHA-256" }, k, 256));
-                };
+      // ---- mật khẩu: băm PBKDF2 + muối ngẫu nhiên (không lưu mật khẩu gốc)
+      const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b)));
+      const rnd = () => b64(crypto.getRandomValues(new Uint8Array(16)));
+      const dig = async (pw, salt) => {
+        const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+        return b64(await crypto.subtle.deriveBits({ name: "PBKDF2", salt: Uint8Array.from(atob(salt), c => c.charCodeAt(0)), iterations: 1e5, hash: "SHA-256" }, k, 256));
+      };
 
-                // ---- ảnh đại diện
-                const SAMPLES = [
-                  ["🌸", "#ffd6e0"],
-                  ["🐱", "#ffe9b8"],
-                  ["🌙", "#d9d4ff"],
-                  ["☁️", "#cfe6ff"],
-                  ["🐰", "#ffe0ed"],
-                  ["🦋", "#d9e8ff"],
-                  ["🍀", "#d9f5d0"],
-                  ["🐻", "#ead9c8"],
-                  ["🎀", "#ffd1e8"],
-                  ["🌷", "#f7d9ef"],
-                  ["🐼", "#e5e5e5"],
-                  ["🍒", "#ffc6d0"],
-                  ["🪐", "#d8d2ff"],
-                  ["👼", "#fce7f3"],
-                  ["🧸", "#ead9c8"],
-                  ["🎧", "#dce7ff"],
-                  ["💎", "#d9f0ff"],
-                  ["🍥", "#ffe0eb"],
-                  ["🐹", "#f5dfc8"],
-                  ["🐸", "#d8f3dc"],
-                  ["🌻", "#fff1b8"],
-                  ["🦊", "#ffdec2"],
-                  ["🐣", "#fff4c2"],
-                  ["🐧", "#dceeff"],
-                  ["🐻", "#ead9c8"]
-                ];
+      // ---- ảnh đại diện
+      const SAMPLES = [
+        ["🌸", "#ffd6e0"],
+        ["🐱", "#ffe9b8"],
+        ["🌙", "#d9d4ff"],
+        ["☁️", "#cfe6ff"],
+        ["🐰", "#ffe0ed"],
+        ["🦋", "#d9e8ff"],
+        ["🍀", "#d9f5d0"],
+        ["🐻", "#ead9c8"],
+        ["🎀", "#ffd1e8"],
+        ["🌷", "#f7d9ef"],
+        ["🐼", "#e5e5e5"],
+        ["🍒", "#ffc6d0"],
+        ["🪐", "#d8d2ff"],
+        ["👼", "#fce7f3"],
+        ["🧸", "#ead9c8"],
+        ["🎧", "#dce7ff"],
+        ["💎", "#d9f0ff"],
+        ["🍥", "#ffe0eb"],
+        ["🐹", "#f5dfc8"],
+        ["🐸", "#d8f3dc"],
+        ["🌻", "#fff1b8"],
+        ["🦊", "#ffdec2"],
+        ["🐣", "#fff4c2"],
+        ["🐧", "#dceeff"],
+        ["🐻", "#ead9c8"]
+      ];
 
-                const av = a => {
-                  if (a && a.startsWith("data:image/")) {
-                    return `<img src="${a}" alt="">`;
-                  }
+      const av = a => {
+        if (a && a.startsWith("data:image/")) {
+          return `<img src="${a}" alt="">`;
+        }
 
-                  const index = Math.max(0, Number(String(a || "s0").slice(1)) || 0);
-                  const sample = SAMPLES[index] || SAMPLES[0];
+        const index = Math.max(0, Number(String(a || "s0").slice(1)) || 0);
+        const sample = SAMPLES[index] || SAMPLES[0];
 
-                  return `<span style="background:${sample[1]}">${sample[0]}</span>`;
-                };
-                const head = () => { $("#acct").innerHTML = av(profile().avatar); $("#acct").title = profile().name; };
-                const fmt = s => { s = Math.round(s); return `${Math.floor(s / 3600)} giờ ${Math.floor(s % 3600 / 60)} phút ${s % 60} giây`; };
+        return `<span style="background:${sample[1]}">${sample[0]}</span>`;
+      };
+      const head = () => { $("#acct").innerHTML = av(profile().avatar); $("#acct").title = profile().name; };
+      const fmt = s => { s = Math.round(s); return `${Math.floor(s / 3600)} giờ ${Math.floor(s % 3600 / 60)} phút ${s % 60} giây`; };
 
-                // ---- hộp thoại tài khoản
-                document.body.insertAdjacentHTML("beforeend", '<dialog id="acctDlg" aria-label="Tài khoản"><button class="close" id="acctX" aria-label="Đóng">×</button><div id="acctBody"></div></dialog>');
-                const dlg = $("#acctDlg");
-                const stats = () => { const t = data().time; return `<div class="stats"><b>Thời gian xem</b><p>Tổng: ${fmt(t.full + t.trailer + t.teaser)}</p><p>Phim: ${fmt(t.full)}</p><p>Trailer: ${fmt(t.trailer)}</p><p>Teaser: ${fmt(t.teaser)}</p></div>`; };
-                function drawAcct(tab = "in", msg = "", keep = "") {
-                  const p = profile();
-                  $("#acctBody").innerHTML = me ? `
+      // ---- hộp thoại tài khoản
+      document.body.insertAdjacentHTML("beforeend", '<dialog id="acctDlg" aria-label="Tài khoản"><button class="close" id="acctX" aria-label="Đóng">×</button><div id="acctBody"></div></dialog>');
+      const dlg = $("#acctDlg");
+      const stats = () => { const t = data().time; return `<div class="stats"><b>Thời gian xem</b><p>Tổng: ${fmt(t.full + t.trailer + t.teaser)}</p><p>Phim: ${fmt(t.full)}</p><p>Trailer: ${fmt(t.trailer)}</p><p>Teaser: ${fmt(t.teaser)}</p></div>`; };
+      function drawAcct(tab = "in", msg = "", keep = "") {
+        const p = profile();
+        $("#acctBody").innerHTML = me ? `
       <div class="bigav">${av(p.avatar)}</div>
       <h3>${esc(p.name)}${isAdmin() ? '<span class="role">Admin</span>' : ""}</h3>
       <p>${esc(me)}</p>
@@ -2313,289 +2322,289 @@
       <p>Đăng nhập để lưu Yêu thích, Đã xem, điểm đánh giá và thời gian xem.</p>
       <div class="tabsx"><button class="chip2 ${tab === "in" ? "on" : ""}" data-tab2="in">Đăng nhập</button><button class="chip2 ${tab === "up" ? "on" : ""}" data-tab2="up">Đăng ký</button></div>
       ${tab === "in" ? `<form id="fIn"><input type="email" name="e" placeholder="Gmail" value="${esc(keep)}" autocomplete="email" required><input type="password" name="p" placeholder="Mật khẩu" autocomplete="current-password" required><button class="btn main" type="submit">Đăng nhập</button>${cloud ? '<button type="button" class="chip2" id="forgot" style="margin-top:10px">Quên mật khẩu</button>' : ""}</form>`
-                    : `<form id="fUp"><input type="text" name="n" placeholder="Tên người dùng" maxlength="30" autocomplete="username" required><input type="email" name="e" placeholder="Gmail" value="${esc(keep)}" autocomplete="email" required><input type="password" name="p" placeholder="Mật khẩu (ít nhất 8 ký tự)" autocomplete="new-password" required><input type="password" name="p2" placeholder="Nhập lại mật khẩu" autocomplete="new-password" required><button class="btn main" type="submit">Tạo tài khoản</button></form>`}
+          : `<form id="fUp"><input type="text" name="n" placeholder="Tên người dùng" maxlength="30" autocomplete="username" required><input type="email" name="e" placeholder="Gmail" value="${esc(keep)}" autocomplete="email" required><input type="password" name="p" placeholder="Mật khẩu (ít nhất 8 ký tự)" autocomplete="new-password" required><input type="password" name="p2" placeholder="Nhập lại mật khẩu" autocomplete="new-password" required><button class="btn main" type="submit">Tạo tài khoản</button></form>`}
       <p class="note" style="margin-top:10px">Hãy đặt mật khẩu riêng cho trang này, đừng dùng mật khẩu Gmail của bạn.</p>
       ${stats()}<div id="amsg">${msg}</div>`;
-                }
-                const openAcct = (tab) => { drawAcct(tab); if (!dlg.open) dlg.showModal(); };
-                const after = () => { head(); drawAcct(); renderRate?.(); renderBell(); renderSave(); renderComments(); };
-                $("#acct").addEventListener("click", () => openAcct());
-                $("#acctX").addEventListener("click", () => dlg.close());
-                dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+      }
+      const openAcct = (tab) => { drawAcct(tab); if (!dlg.open) dlg.showModal(); };
+      const after = () => { head(); drawAcct(); renderRate?.(); renderBell(); renderSave(); renderComments(); };
+      $("#acct").addEventListener("click", () => openAcct());
+      $("#acctX").addEventListener("click", () => dlg.close());
+      dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 
-                dlg.addEventListener("submit", async e => {
-                  e.preventDefault(); const f = e.target, v = Object.fromEntries(new FormData(f)); let err = "";
-                  const tab = f.id === "fUp" ? "up" : "in";
-                  try {
-                    if (f.id === "fName") {
-                      const n = v.n.trim(); if (n.length < 2) return drawAcct("", "Tên cần ít nhất 2 ký tự.");
-                      if (cu) { cu.name = n; await cloud.saveProfile({ name: n }); } else { users[me].name = n; LS.set("rf_users", users); }
-                      return after();
-                    }
-                    const email = (v.e || "").trim().toLowerCase();
-                    if (f.id === "fUp") {
-                      if (v.n.trim().length < 2) err = "Tên người dùng cần ít nhất 2 ký tự.";
-                      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) err = "Gmail không hợp lệ.";
-                      else if (v.p.length < 8) err = "Mật khẩu cần ít nhất 8 ký tự.";
-                      else if (v.p !== v.p2) err = "Mật khẩu nhập lại không khớp.";
-                      else if (cloud) await cloud.register(v.n.trim(), email, v.p);
-                      else if (users[email]) err = "Gmail này đã được đăng ký.";
-                      else { const salt = rnd(); users[email] = { name: v.n.trim(), salt, hash: await dig(v.p, salt), avatar: "s0" }; LS.set("rf_users", users); }
-                    } else if (f.id === "fIn") {
-                      if (cloud) await cloud.login(email, v.p);
-                      else { const u = users[email]; if (!u || await dig(v.p, u.salt) !== u.hash) err = "Sai Gmail hoặc mật khẩu."; }
-                    }
-                    if (err) return drawAcct(tab, err, email);
-                    if (!cloud) { me = email; LS.set("rf_me", me); after(); }   // chế độ máy chủ: after() chạy khi máy chủ báo đã đăng nhập
-                  } catch (x) { drawAcct(tab, cloud ? (x.message || "Có lỗi, hãy thử lại.") : "Trình duyệt này không hỗ trợ đăng nhập an toàn. Hãy mở trang bằng https.", (v.e || "").trim().toLowerCase()); }
-                });
-                dlg.addEventListener("click", e => {
-                  const t = e.target.closest("[data-tab2]"); if (t) return drawAcct(t.dataset.tab2);
-                  const a = e.target.closest("[data-av]"); if (a && me) { setAvatar(a.dataset.av); return after(); }
-                  if (e.target.closest("#logout")) { if (cu) { cloud.logout(); return; } me = null; LS.set("rf_me", null); return after(); }
-                  if (e.target.closest("#resend")) { cloud.resend().then(() => drawAcct("", "Đã gửi email xác minh, hãy kiểm tra hộp thư (cả mục Spam)."), x => drawAcct("", x.message)); return; }
-                  if (e.target.closest("#forgot")) {
-                    const em = (dlg.querySelector("input[name=e]").value || "").trim(); if (!em) return drawAcct("in", "Nhập Gmail của bạn vào ô trên rồi bấm lại.");
-                    cloud.reset(em).then(() => drawAcct("in", "Đã gửi email đặt lại mật khẩu (nếu Gmail này có tài khoản)."), x => drawAcct("in", x.message)); return;
-                  }
-                  if (e.target.closest("[data-go]")) dlg.close();
-                });
-                dlg.addEventListener("change", e => {
-                  if (e.target.id !== "upl" || !e.target.files[0] || !me) return;
-                  const r = new FileReader();
-                  r.onload = () => {
-                    const i = new Image(); i.onload = () => {
-                      const c = document.createElement("canvas"); c.width = c.height = 160; const s = Math.min(i.width, i.height);
-                      c.getContext("2d").drawImage(i, (i.width - s) / 2, (i.height - s) / 2, s, s, 0, 0, 160, 160);
-                      setAvatar(c.toDataURL("image/jpeg", .85)); after();
-                    }; i.src = r.result;
-                  };
-                  r.readAsDataURL(e.target.files[0]);
-                });
+      dlg.addEventListener("submit", async e => {
+        e.preventDefault(); const f = e.target, v = Object.fromEntries(new FormData(f)); let err = "";
+        const tab = f.id === "fUp" ? "up" : "in";
+        try {
+          if (f.id === "fName") {
+            const n = v.n.trim(); if (n.length < 2) return drawAcct("", "Tên cần ít nhất 2 ký tự.");
+            if (cu) { cu.name = n; await cloud.saveProfile({ name: n }); } else { users[me].name = n; LS.set("rf_users", users); }
+            return after();
+          }
+          const email = (v.e || "").trim().toLowerCase();
+          if (f.id === "fUp") {
+            if (v.n.trim().length < 2) err = "Tên người dùng cần ít nhất 2 ký tự.";
+            else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) err = "Gmail không hợp lệ.";
+            else if (v.p.length < 8) err = "Mật khẩu cần ít nhất 8 ký tự.";
+            else if (v.p !== v.p2) err = "Mật khẩu nhập lại không khớp.";
+            else if (cloud) await cloud.register(v.n.trim(), email, v.p);
+            else if (users[email]) err = "Gmail này đã được đăng ký.";
+            else { const salt = rnd(); users[email] = { name: v.n.trim(), salt, hash: await dig(v.p, salt), avatar: "s0" }; LS.set("rf_users", users); }
+          } else if (f.id === "fIn") {
+            if (cloud) await cloud.login(email, v.p);
+            else { const u = users[email]; if (!u || await dig(v.p, u.salt) !== u.hash) err = "Sai Gmail hoặc mật khẩu."; }
+          }
+          if (err) return drawAcct(tab, err, email);
+          if (!cloud) { me = email; LS.set("rf_me", me); after(); }   // chế độ máy chủ: after() chạy khi máy chủ báo đã đăng nhập
+        } catch (x) { drawAcct(tab, cloud ? (x.message || "Có lỗi, hãy thử lại.") : "Trình duyệt này không hỗ trợ đăng nhập an toàn. Hãy mở trang bằng https.", (v.e || "").trim().toLowerCase()); }
+      });
+      dlg.addEventListener("click", e => {
+        const t = e.target.closest("[data-tab2]"); if (t) return drawAcct(t.dataset.tab2);
+        const a = e.target.closest("[data-av]"); if (a && me) { setAvatar(a.dataset.av); return after(); }
+        if (e.target.closest("#logout")) { if (cu) { cloud.logout(); return; } me = null; LS.set("rf_me", null); return after(); }
+        if (e.target.closest("#resend")) { cloud.resend().then(() => drawAcct("", "Đã gửi email xác minh, hãy kiểm tra hộp thư (cả mục Spam)."), x => drawAcct("", x.message)); return; }
+        if (e.target.closest("#forgot")) {
+          const em = (dlg.querySelector("input[name=e]").value || "").trim(); if (!em) return drawAcct("in", "Nhập Gmail của bạn vào ô trên rồi bấm lại.");
+          cloud.reset(em).then(() => drawAcct("in", "Đã gửi email đặt lại mật khẩu (nếu Gmail này có tài khoản)."), x => drawAcct("in", x.message)); return;
+        }
+        if (e.target.closest("[data-go]")) dlg.close();
+      });
+      dlg.addEventListener("change", e => {
+        if (e.target.id !== "upl" || !e.target.files[0] || !me) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const i = new Image(); i.onload = () => {
+            const c = document.createElement("canvas"); c.width = c.height = 160; const s = Math.min(i.width, i.height);
+            c.getContext("2d").drawImage(i, (i.width - s) / 2, (i.height - s) / 2, s, s, 0, 0, 160, 160);
+            setAvatar(c.toDataURL("image/jpeg", .85)); after();
+          }; i.src = r.result;
+        };
+        r.readAsDataURL(e.target.files[0]);
+      });
 
-                // ---- yêu thích / đã xem / Thư Viện
-                renderSave = function () { const on = data().fav.includes(movieKey(MOVIES[cur])); $("#save").textContent = on ? "♥ Đã lưu trong Yêu thích" : "♡ Lưu vào Yêu thích"; };
-                document.addEventListener("click", e => {
-                  if (!e.target.closest("#save")) return;
-                  e.stopImmediatePropagation();
-                  const d = data(), k = movieKey(MOVIES[cur]);
-                  d.fav = d.fav.includes(k) ? d.fav.filter(x => x !== k) : [...d.fav, k]; save(d); renderSave();
-                }, true);
-                const idxIn = keys => MOVIES.map((m, i) => i).filter(i => keys.includes(movieKey(MOVIES[i])));
-                const _sl = showList; showList = function (...a) { $("#r-tools").innerHTML = ""; _sl(...a); };
-                showLib = function (tab = "fav") {
-                  resetSearch(); const d = data();
-                  showList(tab === "seen" ? "Đã xem" : "Yêu thích", idxIn(tab === "seen" ? d.seen : d.fav), tab === "seen" ? "Bạn chưa xem phim nào." : "Chưa có phim yêu thích. Mở một phim rồi bấm Lưu vào Yêu thích.");
-                  $("#r-tools").innerHTML = `<button class="chip2 ${tab === "fav" ? "on" : ""}" data-lib="fav">♥ Yêu thích</button><button class="chip2 ${tab === "seen" ? "on" : ""}" data-lib="seen">Đã xem</button>`;
-                  scrollTo(0, 0);
-                };
+      // ---- yêu thích / đã xem / Thư Viện
+      renderSave = function () { const on = data().fav.includes(movieKey(MOVIES[cur])); $("#save").textContent = on ? "♥ Đã lưu trong Yêu thích" : "♡ Lưu vào Yêu thích"; };
+      document.addEventListener("click", e => {
+        if (!e.target.closest("#save")) return;
+        e.stopImmediatePropagation();
+        const d = data(), k = movieKey(MOVIES[cur]);
+        d.fav = d.fav.includes(k) ? d.fav.filter(x => x !== k) : [...d.fav, k]; save(d); renderSave();
+      }, true);
+      const idxIn = keys => MOVIES.map((m, i) => i).filter(i => keys.includes(movieKey(MOVIES[i])));
+      const _sl = showList; showList = function (...a) { $("#r-tools").innerHTML = ""; _sl(...a); };
+      showLib = function (tab = "fav") {
+        resetSearch(); const d = data();
+        showList(tab === "seen" ? "Đã xem" : "Yêu thích", idxIn(tab === "seen" ? d.seen : d.fav), tab === "seen" ? "Bạn chưa xem phim nào." : "Chưa có phim yêu thích. Mở một phim rồi bấm Lưu vào Yêu thích.");
+        $("#r-tools").innerHTML = `<button class="chip2 ${tab === "fav" ? "on" : ""}" data-lib="fav">♥ Yêu thích</button><button class="chip2 ${tab === "seen" ? "on" : ""}" data-lib="seen">Đã xem</button>`;
+        scrollTo(0, 0);
+      };
 
-                // ---- đánh giá (thang 10): chuyên môn + người xem
-                const aggCache = {};
-                const askAgg = m => { const k = movieKey(m); return cloud ? cloud.aggregate(k).then(r => { aggCache[k] = r; }).catch(() => { }) : Promise.resolve(); };
-                const agg = m => {
-                  const k = movieKey(m);
-                  if (cloud) { const c = aggCache[k] || { n: 0, avg: 0 }; return { n: c.n, avg: c.avg, seen: 0, fav: 0 }; }
-                  let n = 0, sum = 0, seen = 0, fav = 0;
-                  for (const key of Object.keys(localStorage)) if (key.startsWith("rf_d_")) { const d = data(key.slice(5)); if (d.rate[k]) { n++; sum += d.rate[k]; } if (d.seen.includes(k)) seen++; if (d.fav.includes(k)) fav++; }
-                  return { n, avg: n ? sum / n : 0, seen, fav };
-                };
-                function renderRate() {
-                  const m = MOVIES[cur], a = agg(m), mine = data().rate[movieKey(m)] || 0;
-                  // điểm chuyên môn: dùng m.critic, hoặc "score" (và "scoreSource" nếu có) ghi trong movies.js
-                  const c = m.critic || (m.score != null ? { score: m.score, source: m.scoreSource || "" } : null);
-                  const src = c && c.source ? (/^https?:\/\//.test(c.url || "") ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.source)}</a>` : esc(c.source)) : "";
-                  $("#rate").innerHTML = `<div class="rate-row"><span>Chuyên môn: <b>${c && c.score != null ? c.score + "/10" : "Chưa có"}</b> ${src}</span><span>Người xem: <b>${a.n ? a.avg.toFixed(1) + "/10 (" + a.n + " lượt)" : "Chưa có"}</b></span></div>
+      // ---- đánh giá (thang 10): chuyên môn + người xem
+      const aggCache = {};
+      const askAgg = m => { const k = movieKey(m); return cloud ? cloud.aggregate(k).then(r => { aggCache[k] = r; }).catch(() => { }) : Promise.resolve(); };
+      const agg = m => {
+        const k = movieKey(m);
+        if (cloud) { const c = aggCache[k] || { n: 0, avg: 0 }; return { n: c.n, avg: c.avg, seen: 0, fav: 0 }; }
+        let n = 0, sum = 0, seen = 0, fav = 0;
+        for (const key of Object.keys(localStorage)) if (key.startsWith("rf_d_")) { const d = data(key.slice(5)); if (d.rate[k]) { n++; sum += d.rate[k]; } if (d.seen.includes(k)) seen++; if (d.fav.includes(k)) fav++; }
+        return { n, avg: n ? sum / n : 0, seen, fav };
+      };
+      function renderRate() {
+        const m = MOVIES[cur], a = agg(m), mine = data().rate[movieKey(m)] || 0;
+        // điểm chuyên môn: dùng m.critic, hoặc "score" (và "scoreSource" nếu có) ghi trong movies.js
+        const c = m.critic || (m.score != null ? { score: m.score, source: m.scoreSource || "" } : null);
+        const src = c && c.source ? (/^https?:\/\//.test(c.url || "") ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.source)}</a>` : esc(c.source)) : "";
+        $("#rate").innerHTML = `<div class="rate-row"><span>Chuyên môn: <b>${c && c.score != null ? c.score + "/10" : "Chưa có"}</b> ${src}</span><span>Người xem: <b>${a.n ? a.avg.toFixed(1) + "/10 (" + a.n + " lượt)" : "Chưa có"}</b></span></div>
       <div class="stars" role="group" aria-label="Chấm điểm từ 1 đến 10">${[...Array(10)].map((_, i) => `<button data-star="${i + 1}" class="${i < mine ? "on" : ""}" aria-label="${i + 1} điểm">★</button>`).join("")}</div>
       <div class="rate-row"><span>${mine ? "Bạn chấm: " + mine + "/10" : "Bấm sao để chấm điểm"}${me ? "" : " (Guest: lưu trong trình duyệt này)"}</span></div>`;
-                }
-                window.renderRate = renderRate;
-                const _om = openMovie; openMovie = function (i, k) { ep = 0; _om(i, k); renderRate(); renderComments(); if (cloud) askAgg(MOVIES[i]).then(() => { if (MOVIES[cur] === MOVIES[i]) renderRate(); }); };
-                // ---- Quản lý tập phim và thời gian xem
-                let tick = 0, wk = "full";
-                let ep = 0;
-                let activeKind = "full";
+      }
+      window.renderRate = renderRate;
+      const _om = openMovie; openMovie = function (i, k) { ep = 0; _om(i, k); renderRate(); renderComments(); if (cloud) askAgg(MOVIES[i]).then(() => { if (MOVIES[cur] === MOVIES[i]) renderRate(); }); };
+      // ---- Quản lý tập phim và thời gian xem
+      let tick = 0, wk = "full";
+      let ep = 0;
+      let activeKind = "full";
 
-                const flush = () => {
-                  if (tick) {
-                    const d = data();
-                    d.time[wk] += (Date.now() - tick) / 1000;
-                    save(d);
-                    tick = 0;
-                  }
-                };
+      const flush = () => {
+        if (tick) {
+          const d = data();
+          d.time[wk] += (Date.now() - tick) / 1000;
+          save(d);
+          tick = 0;
+        }
+      };
 
-                const _sk = showKind;
+      const _sk = showKind;
 
-                $("#tabs").insertAdjacentHTML("afterend", '<div id="eps" class="tabs"></div>');
+      $("#tabs").insertAdjacentHTML("afterend", '<div id="eps" class="tabs"></div>');
 
-                showKind = function (kind) {
-                  // Lưu tiến độ video cũ trước khi chuyển tập hoặc chuyển tab
-                  window.RFX?.beforePlayerChange?.();
+      showKind = function (kind) {
+        // Lưu tiến độ video cũ trước khi chuyển tập hoặc chuyển tab
+        window.RFX?.beforePlayerChange?.();
 
-                  flush();
-                  activeKind = kind;
+        flush();
+        activeKind = kind;
 
-                  const m = MOVIES[cur], eps = m.episodes || [], real = m.yt;
+        const m = MOVIES[cur], eps = m.episodes || [], real = m.yt;
 
-                  if (eps.length) {
-                    m.yt = ytId(eps[Math.min(ep, eps.length - 1)].yt, m.title);
-                  }
+        if (eps.length) {
+          m.yt = ytId(eps[Math.min(ep, eps.length - 1)].yt, m.title);
+        }
 
-                  _sk(kind);
-                  m.yt = real;
+        _sk(kind);
+        m.yt = real;
 
-                  $("#eps").innerHTML = eps.length && kind === "full"
-                    ? eps.map((x, i) =>
-                      `<button class="tab" data-ep="${i}" aria-selected="${i === ep}">${esc(x.name || "Tập " + (i + 1))}</button>`
-                    ).join("")
-                    : "";
-                };
+        $("#eps").innerHTML = eps.length && kind === "full"
+          ? eps.map((x, i) =>
+            `<button class="tab" data-ep="${i}" aria-selected="${i === ep}">${esc(x.name || "Tập " + (i + 1))}</button>`
+          ).join("")
+          : "";
+      };
 
-                $("#modal").addEventListener("close", flush);
-                addEventListener("pagehide", flush);
-                document.addEventListener("visibilitychange", () => {
-                  if (document.hidden) flush();
-                });
+      $("#modal").addEventListener("close", flush);
+      addEventListener("pagehide", flush);
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) flush();
+      });
 
-                // ---- thông báo phim mới
-                const isNew = m => m.year >= NOW || (m.added && Date.now() - new Date(m.added) < 2592e6);
-                function renderBell() {
-                  const seen = LS.get("rf_n_" + uid(), []), list = MOVIES.map((m, i) => i).filter(i => isNew(MOVIES[i]));
-                  const unread = list.filter(i => !seen.includes(movieKey(MOVIES[i]))).length;
-                  $("#bdot").hidden = !unread; $("#bdot").textContent = unread;
-                  $("#bellP").innerHTML = `<h4>Phim mới ra</h4>` + (list.length ? list.map(i => {
-                    const m = MOVIES[i], id = m.yt || m.trailer;
-                    return `<button data-i="${i}" data-k="${m.yt ? "full" : "trailer"}">${id ? `<img src="${hq(id)}" alt="" onerror="this.remove()">` : ""}<span><b>${esc(m.title)}</b><br><span class="meta">${m.year}</span> ${seen.includes(movieKey(m)) ? "" : '<span class="new">Mới</span>'}</span></button>`;
-                  }).join("") : '<p class="note">Chưa có phim mới.</p>');
-                }
-                $("#bell").addEventListener("click", () => {
-                  const p = $("#bellP"); p.hidden = !p.hidden;
-                  if (!p.hidden) { LS.set("rf_n_" + uid(), MOVIES.filter(isNew).map(movieKey)); $("#bdot").hidden = true; }
-                });
-                document.addEventListener("click", e => { if (!e.target.closest(".bellwrap")) $("#bellP").hidden = true; else if (e.target.closest("#bellP [data-i]")) $("#bellP").hidden = true; });
+      // ---- thông báo phim mới
+      const isNew = m => m.year >= NOW || (m.added && Date.now() - new Date(m.added) < 2592e6);
+      function renderBell() {
+        const seen = LS.get("rf_n_" + uid(), []), list = MOVIES.map((m, i) => i).filter(i => isNew(MOVIES[i]));
+        const unread = list.filter(i => !seen.includes(movieKey(MOVIES[i]))).length;
+        $("#bdot").hidden = !unread; $("#bdot").textContent = unread;
+        $("#bellP").innerHTML = `<h4>Phim mới ra</h4>` + (list.length ? list.map(i => {
+          const m = MOVIES[i], id = m.yt || m.trailer;
+          return `<button data-i="${i}" data-k="${m.yt ? "full" : "trailer"}">${id ? `<img src="${hq(id)}" alt="" onerror="this.remove()">` : ""}<span><b>${esc(m.title)}</b><br><span class="meta">${m.year}</span> ${seen.includes(movieKey(m)) ? "" : '<span class="new">Mới</span>'}</span></button>`;
+        }).join("") : '<p class="note">Chưa có phim mới.</p>');
+      }
+      $("#bell").addEventListener("click", () => {
+        const p = $("#bellP"); p.hidden = !p.hidden;
+        if (!p.hidden) { LS.set("rf_n_" + uid(), MOVIES.filter(isNew).map(movieKey)); $("#bdot").hidden = true; }
+      });
+      document.addEventListener("click", e => { if (!e.target.closest(".bellwrap")) $("#bellP").hidden = true; else if (e.target.closest("#bellP [data-i]")) $("#bellP").hidden = true; });
 
-                // ---- bộ lọc, Phim lẻ / Phim bộ
-                let F = {}, warmed = false;
-                const opt = (v, l, c) => `<option value="${esc(String(v))}"${String(v) === String(c) ? " selected" : ""}>${esc(String(l))}</option>`;
-                const uniq = f => [...new Set(MOVIES.flatMap(f))].filter(Boolean);
-                function drawFilter() {
-                  $("#r-tools").innerHTML = `<div class="filters">
+      // ---- bộ lọc, Phim lẻ / Phim bộ
+      let F = {}, warmed = false;
+      const opt = (v, l, c) => `<option value="${esc(String(v))}"${String(v) === String(c) ? " selected" : ""}>${esc(String(l))}</option>`;
+      const uniq = f => [...new Set(MOVIES.flatMap(f))].filter(Boolean);
+      function drawFilter() {
+        $("#r-tools").innerHTML = `<div class="filters">
       <select data-f="type" aria-label="Loại phim">${opt("", "Tất cả loại", F.type)}${opt("le", "Phim lẻ", F.type)}${opt("bo", "Phim bộ", F.type)}</select>
       <select data-f="genre" aria-label="Thể loại">${opt("", "Thể loại", F.genre)}${uniq(genresOf).sort((a, b) => a.localeCompare(b, "vi", { sensitivity: "base" })).map(g => opt(g, g, F.genre)).join("")}</select>
       <select data-f="country" aria-label="Quốc gia">${opt("", "Quốc gia", F.country)}${uniq(m => [m.country]).sort((a, b) => a.localeCompare(b, "vi", { sensitivity: "base" })).map(g => opt(g, g, F.country)).join("")}</select>
       <select data-f="quality" aria-label="Chất lượng">${opt("", "Chất lượng", F.quality)}${["HD", "4K", "8K"].map(g => opt(g, g, F.quality)).join("")}</select>
       <select data-f="year" aria-label="Năm phát hành">${opt("", "Năm phát hành", F.year)}${uniq(m => [m.year]).sort((a, b) => b - a).map(y => opt(y, y, F.year)).join("")}</select>
       <select data-f="sort" aria-label="Sắp xếp">${opt("new", "Mới ra lò", F.sort)}${opt("pop", "Phổ biến", F.sort)}</select></div>`;
-                  if (cloud && F.sort === "pop" && !warmed) { warmed = true; Promise.all(MOVIES.map(askAgg)).then(drawFilter); }
-                  const pop = i => { const a = agg(MOVIES[i]); return (MOVIES[i].pop || 0) + a.seen + a.n + a.fav; };
-                  const L = MOVIES.map((m, i) => i).filter(i => {
-                    const m = MOVIES[i];
-                    return (!F.type || m.type === F.type) && (!F.genre || genresOf(m).includes(F.genre)) && (!F.country || m.country === F.country) && (!F.quality || m.quality === F.quality) && (!F.year || String(m.year) === F.year);
-                  });
-                  L.sort((a, b) => (F.sort === "pop" ? pop(b) - pop(a) : 0) || MOVIES[b].year - MOVIES[a].year);
-                  $("#r-grid").innerHTML = L.length ? L.map(i => cardHTML(i, "full")).join("") : `<p class="empty">${F.type === "bo" ? "Chưa có phim bộ nào. Thêm type: \"bo\" vào khối phim để hiện ở đây." : "Không có phim khớp bộ lọc."}</p>`;
-                }
-                function openFilter(type) {
-                  F = { type: type || "", genre: "", country: "", quality: "", year: "", sort: "new" };
-                  resetSearch(); showList(type === "bo" ? "Phim Bộ" : type === "le" ? "Phim Lẻ" : "Lọc phim", [], ""); drawFilter(); scrollTo(0, 0);
-                }
-                document.addEventListener("click", e => {
-                  const pe = e.target.closest("[data-ep]"); if (pe) { ep = +pe.dataset.ep; return showKind("full"); }
-                  const t = e.target.closest("[data-type]"); if (t) return openFilter(t.dataset.type);
-                  if (e.target.closest("[data-filter]")) return openFilter("");
-                  const l = e.target.closest("[data-lib]"); if (l) return showLib(l.dataset.lib);
-                  const s = e.target.closest("[data-star]");
-                  if (s) {
-                    const d = data(), k = movieKey(MOVIES[cur]), n = +s.dataset.star; if (d.rate[k] === n) delete d.rate[k]; else d.rate[k] = n; save(d); renderRate();
-                    if (cloud && cu) cloud.setVote(k, d.rate[k] || 0).then(() => askAgg(MOVIES[cur])).then(renderRate).catch(() => { });
-                  }
-                });
-                document.addEventListener("change", e => { const f = e.target.dataset && e.target.dataset.f; if (f) { F[f] = e.target.value; drawFilter(); } });
+        if (cloud && F.sort === "pop" && !warmed) { warmed = true; Promise.all(MOVIES.map(askAgg)).then(drawFilter); }
+        const pop = i => { const a = agg(MOVIES[i]); return (MOVIES[i].pop || 0) + a.seen + a.n + a.fav; };
+        const L = MOVIES.map((m, i) => i).filter(i => {
+          const m = MOVIES[i];
+          return (!F.type || m.type === F.type) && (!F.genre || genresOf(m).includes(F.genre)) && (!F.country || m.country === F.country) && (!F.quality || m.quality === F.quality) && (!F.year || String(m.year) === F.year);
+        });
+        L.sort((a, b) => (F.sort === "pop" ? pop(b) - pop(a) : 0) || MOVIES[b].year - MOVIES[a].year);
+        $("#r-grid").innerHTML = L.length ? L.map(i => cardHTML(i, "full")).join("") : `<p class="empty">${F.type === "bo" ? "Chưa có phim bộ nào. Thêm type: \"bo\" vào khối phim để hiện ở đây." : "Không có phim khớp bộ lọc."}</p>`;
+      }
+      function openFilter(type) {
+        F = { type: type || "", genre: "", country: "", quality: "", year: "", sort: "new" };
+        resetSearch(); showList(type === "bo" ? "Phim Bộ" : type === "le" ? "Phim Lẻ" : "Lọc phim", [], ""); drawFilter(); scrollTo(0, 0);
+      }
+      document.addEventListener("click", e => {
+        const pe = e.target.closest("[data-ep]"); if (pe) { ep = +pe.dataset.ep; return showKind("full"); }
+        const t = e.target.closest("[data-type]"); if (t) return openFilter(t.dataset.type);
+        if (e.target.closest("[data-filter]")) return openFilter("");
+        const l = e.target.closest("[data-lib]"); if (l) return showLib(l.dataset.lib);
+        const s = e.target.closest("[data-star]");
+        if (s) {
+          const d = data(), k = movieKey(MOVIES[cur]), n = +s.dataset.star; if (d.rate[k] === n) delete d.rate[k]; else d.rate[k] = n; save(d); renderRate();
+          if (cloud && cu) cloud.setVote(k, d.rate[k] || 0).then(() => askAgg(MOVIES[cur])).then(renderRate).catch(() => { });
+        }
+      });
+      document.addEventListener("change", e => { const f = e.target.dataset && e.target.dataset.f; if (f) { F[f] = e.target.value; drawFilter(); } });
 
-                // ---- hàng "Phim mới ra" trên trang chủ
-                const _rr = renderRows;
-                renderRows = function () {
-                  _rr(); const n = MOVIES.map((m, i) => i).filter(i => isNew(MOVIES[i])); if (!n.length) return;
-                  $("#rows").insertAdjacentHTML("afterbegin", `<section class="row" id="moi"><h2>Phim mới ra ${NOW}</h2><button class="arrow l" data-dir="-1" aria-label="Cuộn trái">‹</button><div class="rail">${n.map(i => cardHTML(i, MOVIES[i].yt ? "full" : "trailer")).join("")}</div><button class="arrow r" data-dir="1" aria-label="Cuộn phải">›</button></section>`);
-                };
-                // ---- bình luận (cần máy chủ)
-                let cmtTok = 0, cmtBusy = false;
-                const ago = t => { const s = Math.max(1, Math.round((Date.now() - t) / 1000)); if (s < 60) return "vừa xong"; const m = Math.round(s / 60); if (m < 60) return m + " phút trước"; const h = Math.round(m / 60); if (h < 24) return h + " giờ trước"; const d = Math.round(h / 24); return d < 30 ? d + " ngày trước" : new Date(t).toLocaleDateString("vi-VN"); };
-                function renderComments() {
-                  if (window.RFX) { RFX.onRender(); return; }
-                  const box = $("#cmts"); if (!box || !$("#modal").open) return;
-                  if (!cloud) { box.innerHTML = '<h4>Bình luận</h4><p class="note">Bình luận sẽ bật khi trang được kết nối máy chủ (Firebase).</p>'; return; }
-                  const key = movieKey(MOVIES[cur]), tok = ++cmtTok;
-                  const form = !cu ? '<p class="note">Hãy <button type="button" class="linkbtn" id="cLogin">đăng nhập</button> để bình luận.</p>'
-                    : !cu.verified ? '<p class="note">Cần xác minh email để bình luận (bấm link trong email Firebase gửi cho bạn, nhớ xem mục Spam). <button type="button" class="chip2" id="cResend">Gửi lại email</button> <button type="button" class="chip2" id="cVerified">Tôi đã xác minh</button></p>'
-                      : '<form id="cForm"><textarea name="t" maxlength="500" rows="2" placeholder="Viết bình luận (tối đa 500 ký tự)" aria-label="Bình luận" required></textarea><button class="btn main" type="submit">Gửi</button></form>';
-                  box.innerHTML = `<h4>Bình luận</h4>${form}<div id="cMsg"></div><div id="cList"><p class="note">Đang tải bình luận…</p></div>`;
-                  cloud.comments(key).then(list => {
-                    if (tok !== cmtTok) return;
-                    $("#cList").innerHTML = list.length ? list.map(c => `<div class="cmt"><div class="cav">${av(c.avatar)}</div><div><b>${esc(c.name)}</b> <span class="meta">${ago(c.at)}</span>${cu && (c.uid === cu.uid || isAdmin()) ? ` <button type="button" class="linkbtn" data-cdel="${esc(c.id)}">Xóa</button>` : ""}<p>${esc(c.text)}</p></div></div>`).join("")
-                      : '<p class="note">Chưa có bình luận nào. Hãy là người đầu tiên!</p>';
-                  }).catch(() => { if (tok === cmtTok) $("#cList").innerHTML = '<p class="note">Không tải được bình luận.</p>'; });
-                }
-                $("#cmts").addEventListener("submit", async e => {
-                  e.preventDefault(); const msg = $("#cMsg");
-                  if (cmtBusy) { msg.textContent = "Đợi vài giây rồi gửi bình luận tiếp nhé."; return; }
-                  const t = String(new FormData(e.target).get("t") || "").trim(); if (!t) return;
-                  cmtBusy = true; setTimeout(() => cmtBusy = false, 8000); e.target.querySelector("button").disabled = true;
-                  try { await cloud.addComment(movieKey(MOVIES[cur]), { name: cu.name, avatar: /^s\d$/.test(cu.avatar) ? cu.avatar : "s0", text: t }); renderComments(); }
-                  catch (x) { msg.textContent = x.message; e.target.querySelector("button").disabled = false; cmtBusy = false; }
-                });
-                $("#cmts").addEventListener("click", async e => {
-                  const msg = $("#cMsg");
-                  if (e.target.closest("#cLogin")) return openAcct("in");
-                  if (e.target.closest("#cResend")) { try { await cloud.resend(); msg.textContent = "Đã gửi email xác minh."; } catch (x) { msg.textContent = x.message; } return; }
-                  if (e.target.closest("#cVerified")) { try { cu.verified = await cloud.refresh(); if (!cu.verified) msg.textContent = "Chưa thấy xác minh. Hãy bấm link trong email rồi thử lại."; else after(); } catch (x) { msg.textContent = x.message; } return; }
-                  const d = e.target.closest("[data-cdel]");
-                  if (d && confirm("Xóa bình luận này?")) { try { await cloud.delComment(movieKey(MOVIES[cur]), d.dataset.cdel); renderComments(); } catch (x) { msg.textContent = x.message; } }
-                });
-                window.RF = {
-                  get cloud() { return cloud; },
-                  get cu() { return cu; },
-                  get me() { return me; },
-                  get currentMovieKey() { return movieKey(MOVIES[cur]); },
-                  get currentEpisode() { return ep; },
-                  get currentKind() { return activeKind; },
-                  isAdmin, uid, data, save, av, openAcct, after, SAMPLES, ADMIN
-                };      // ===== XEM GẦN ĐÂY =====
+      // ---- hàng "Phim mới ra" trên trang chủ
+      const _rr = renderRows;
+      renderRows = function () {
+        _rr(); const n = MOVIES.map((m, i) => i).filter(i => isNew(MOVIES[i])); if (!n.length) return;
+        $("#rows").insertAdjacentHTML("afterbegin", `<section class="row" id="moi"><h2>Phim mới ra ${NOW}</h2><button class="arrow l" data-dir="-1" aria-label="Cuộn trái">‹</button><div class="rail">${n.map(i => cardHTML(i, MOVIES[i].yt ? "full" : "trailer")).join("")}</div><button class="arrow r" data-dir="1" aria-label="Cuộn phải">›</button></section>`);
+      };
+      // ---- bình luận (cần máy chủ)
+      let cmtTok = 0, cmtBusy = false;
+      const ago = t => { const s = Math.max(1, Math.round((Date.now() - t) / 1000)); if (s < 60) return "vừa xong"; const m = Math.round(s / 60); if (m < 60) return m + " phút trước"; const h = Math.round(m / 60); if (h < 24) return h + " giờ trước"; const d = Math.round(h / 24); return d < 30 ? d + " ngày trước" : new Date(t).toLocaleDateString("vi-VN"); };
+      function renderComments() {
+        if (window.RFX) { RFX.onRender(); return; }
+        const box = $("#cmts"); if (!box || !$("#modal").open) return;
+        if (!cloud) { box.innerHTML = '<h4>Bình luận</h4><p class="note">Bình luận sẽ bật khi trang được kết nối máy chủ (Firebase).</p>'; return; }
+        const key = movieKey(MOVIES[cur]), tok = ++cmtTok;
+        const form = !cu ? '<p class="note">Hãy <button type="button" class="linkbtn" id="cLogin">đăng nhập</button> để bình luận.</p>'
+          : !cu.verified ? '<p class="note">Cần xác minh email để bình luận (bấm link trong email Firebase gửi cho bạn, nhớ xem mục Spam). <button type="button" class="chip2" id="cResend">Gửi lại email</button> <button type="button" class="chip2" id="cVerified">Tôi đã xác minh</button></p>'
+            : '<form id="cForm"><textarea name="t" maxlength="500" rows="2" placeholder="Viết bình luận (tối đa 500 ký tự)" aria-label="Bình luận" required></textarea><button class="btn main" type="submit">Gửi</button></form>';
+        box.innerHTML = `<h4>Bình luận</h4>${form}<div id="cMsg"></div><div id="cList"><p class="note">Đang tải bình luận…</p></div>`;
+        cloud.comments(key).then(list => {
+          if (tok !== cmtTok) return;
+          $("#cList").innerHTML = list.length ? list.map(c => `<div class="cmt"><div class="cav">${av(c.avatar)}</div><div><b>${esc(c.name)}</b> <span class="meta">${ago(c.at)}</span>${cu && (c.uid === cu.uid || isAdmin()) ? ` <button type="button" class="linkbtn" data-cdel="${esc(c.id)}">Xóa</button>` : ""}<p>${esc(c.text)}</p></div></div>`).join("")
+            : '<p class="note">Chưa có bình luận nào. Hãy là người đầu tiên!</p>';
+        }).catch(() => { if (tok === cmtTok) $("#cList").innerHTML = '<p class="note">Không tải được bình luận.</p>'; });
+      }
+      $("#cmts").addEventListener("submit", async e => {
+        e.preventDefault(); const msg = $("#cMsg");
+        if (cmtBusy) { msg.textContent = "Đợi vài giây rồi gửi bình luận tiếp nhé."; return; }
+        const t = String(new FormData(e.target).get("t") || "").trim(); if (!t) return;
+        cmtBusy = true; setTimeout(() => cmtBusy = false, 8000); e.target.querySelector("button").disabled = true;
+        try { await cloud.addComment(movieKey(MOVIES[cur]), { name: cu.name, avatar: /^s\d$/.test(cu.avatar) ? cu.avatar : "s0", text: t }); renderComments(); }
+        catch (x) { msg.textContent = x.message; e.target.querySelector("button").disabled = false; cmtBusy = false; }
+      });
+      $("#cmts").addEventListener("click", async e => {
+        const msg = $("#cMsg");
+        if (e.target.closest("#cLogin")) return openAcct("in");
+        if (e.target.closest("#cResend")) { try { await cloud.resend(); msg.textContent = "Đã gửi email xác minh."; } catch (x) { msg.textContent = x.message; } return; }
+        if (e.target.closest("#cVerified")) { try { cu.verified = await cloud.refresh(); if (!cu.verified) msg.textContent = "Chưa thấy xác minh. Hãy bấm link trong email rồi thử lại."; else after(); } catch (x) { msg.textContent = x.message; } return; }
+        const d = e.target.closest("[data-cdel]");
+        if (d && confirm("Xóa bình luận này?")) { try { await cloud.delComment(movieKey(MOVIES[cur]), d.dataset.cdel); renderComments(); } catch (x) { msg.textContent = x.message; } }
+      });
+      window.RF = {
+        get cloud() { return cloud; },
+        get cu() { return cu; },
+        get me() { return me; },
+        get currentMovieKey() { return movieKey(MOVIES[cur]); },
+        get currentEpisode() { return ep; },
+        get currentKind() { return activeKind; },
+        isAdmin, uid, data, save, av, openAcct, after, SAMPLES, ADMIN
+      };      // ===== XEM GẦN ĐÂY =====
 
-                // Lưu phim vừa mở
-                const _openMovieRecent = openMovie;
+      // Lưu phim vừa mở
+      const _openMovieRecent = openMovie;
 
-                openMovie = function (i, k) {
-                  const d = data();
-                  const key = movieKey(MOVIES[i]);
+      openMovie = function (i, k) {
+        const d = data();
+        const key = movieKey(MOVIES[i]);
 
-                  d.recent = [
-                    key,
-                    ...(d.recent || []).filter(x => x !== key)
-                  ].slice(0, 12);
+        d.recent = [
+          key,
+          ...(d.recent || []).filter(x => x !== key)
+        ].slice(0, 12);
 
-                  save(d);
-                  _openMovieRecent(i, k);
-                };
+        save(d);
+        _openMovieRecent(i, k);
+      };
 
-                // Hiển thị hàng Xem gần đây
-                const _renderRowsRecent = renderRows;
+      // Hiển thị hàng Xem gần đây
+      const _renderRowsRecent = renderRows;
 
-                renderRows = function () {
-                  _renderRowsRecent();
+      renderRows = function () {
+        _renderRowsRecent();
 
-                  const recent = data().recent || [];
+        const recent = data().recent || [];
 
-                  const items = recent
-                    .map(key => MOVIES.findIndex(m => movieKey(m) === key))
-                    .filter(i => i >= 0);
+        const items = recent
+          .map(key => MOVIES.findIndex(m => movieKey(m) === key))
+          .filter(i => i >= 0);
 
-                  if (!items.length) return;
+        if (!items.length) return;
 
-                  $("#rows").insertAdjacentHTML(
-                    "afterbegin",
-                    `<section class="row" id="recent">
+        $("#rows").insertAdjacentHTML(
+          "afterbegin",
+          `<section class="row" id="recent">
       <h2>Tiếp tục khám phá</h2>
       <button class="arrow l" data-dir="-1"
         aria-label="Cuộn trái">‹</button>
@@ -2605,82 +2614,82 @@
       <button class="arrow r" data-dir="1"
         aria-label="Cuộn phải">›</button>
     </section>`
-                  );
-                };
-                // ===== YÊU THÍCH TRỰC TIẾP TRÊN POSTER =====
-                document.addEventListener("click", e => {
-                  const btn = e.target.closest("[data-card-fav]");
-                  if (!btn) return;
+        );
+      };
+      // ===== YÊU THÍCH TRỰC TIẾP TRÊN POSTER =====
+      document.addEventListener("click", e => {
+        const btn = e.target.closest("[data-card-fav]");
+        if (!btn) return;
 
-                  e.preventDefault();
-                  e.stopImmediatePropagation();
+        e.preventDefault();
+        e.stopImmediatePropagation();
 
-                  const i = Number(btn.dataset.cardFav);
-                  const m = MOVIES[i];
-                  const k = movieKey(m);
+        const i = Number(btn.dataset.cardFav);
+        const m = MOVIES[i];
+        const k = movieKey(m);
 
-                  const d = RF.data();
-                  const on = d.fav.includes(k);
+        const d = RF.data();
+        const on = d.fav.includes(k);
 
-                  d.fav = on
-                    ? d.fav.filter(x => x !== k)
-                    : [...d.fav, k];
+        d.fav = on
+          ? d.fav.filter(x => x !== k)
+          : [...d.fav, k];
 
-                  RF.save(d);
+        RF.save(d);
 
-                  document.querySelectorAll(
-                    `[data-card-fav="${i}"]`
-                  ).forEach(b => {
-                    b.innerHTML = heartSVG(!on);
-                    b.classList.toggle("on", !on);
-                    b.setAttribute("aria-pressed", String(!on));
-                  });
+        document.querySelectorAll(
+          `[data-card-fav="${i}"]`
+        ).forEach(b => {
+          b.innerHTML = heartSVG(!on);
+          b.classList.toggle("on", !on);
+          b.setAttribute("aria-pressed", String(!on));
+        });
 
-                  renderSave();
-                }, true);
+        renderSave();
+      }, true);
 
-                // ---- kết nối máy chủ (nếu có)
-                function useCloud(c) {
-                  cloud = c;
-                  c.onAuth(u => { cu = u ? Object.assign(u, { data: Object.assign(blank(), u.data || {}) }) : null; me = cu ? cu.email : null; after(); });
-                }
-                if (window.RFCloud) useCloud(window.RFCloud); else addEventListener("rf-cloud-ready", () => useCloud(window.RFCloud), { once: true });
-                addEventListener("pagehide", () => cloud && cloud.flush && cloud.flush());
-                renderRows(); renderGenreMenu();
-                $(".chips")?.insertAdjacentHTML("afterbegin", '<button data-filter>Bộ lọc</button><button data-type="bo">Phim bộ</button>');
-                head(); renderBell();
-              })();
-            </script>
-            <script type="module" src="cloud.js"></script>
-            <script type="module" src="extras.js"></script>
-            <script src="https://www.youtube.com/iframe_api" async></script>
-            <script>
-              if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol))
-                addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => { }));
-            </script>
+      // ---- kết nối máy chủ (nếu có)
+      function useCloud(c) {
+        cloud = c;
+        c.onAuth(u => { cu = u ? Object.assign(u, { data: Object.assign(blank(), u.data || {}) }) : null; me = cu ? cu.email : null; after(); });
+      }
+      if (window.RFCloud) useCloud(window.RFCloud); else addEventListener("rf-cloud-ready", () => useCloud(window.RFCloud), { once: true });
+      addEventListener("pagehide", () => cloud && cloud.flush && cloud.flush());
+      renderRows(); renderGenreMenu();
+      $(".chips")?.insertAdjacentHTML("afterbegin", '<button data-filter>Bộ lọc</button><button data-type="bo">Phim bộ</button>');
+      head(); renderBell();
+    })();
+  </script>
+  <script type="module" src="cloud.js"></script>
+  <script type="module" src="extras.js"></script>
+  <script src="https://www.youtube.com/iframe_api" async></script>
+  <script>
+    if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol))
+      addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => { }));
+  </script>
 
-            <script>
-              (() => {
-                const intro = document.getElementById("intro");
-                if (!intro) return;
+  <script>
+    (() => {
+      const intro = document.getElementById("intro");
+      if (!intro) return;
 
-                const hideIntro = () => {
-                  setTimeout(() => {
-                    intro.classList.add("hide");
+      const hideIntro = () => {
+        setTimeout(() => {
+          intro.classList.add("hide");
 
-                    setTimeout(() => {
-                      intro.remove();
-                    }, 700);
-                  }, 1900);
-                };
+          setTimeout(() => {
+            intro.remove();
+          }, 700);
+        }, 1900);
+      };
 
-                if (document.readyState === "complete") {
-                  hideIntro();
-                } else {
-                  window.addEventListener("load", hideIntro, { once: true });
-                }
-              })();
-            </script>
+      if (document.readyState === "complete") {
+        hideIntro();
+      } else {
+        window.addEventListener("load", hideIntro, { once: true });
+      }
+    })();
+  </script>
 </body>
 
 </html>

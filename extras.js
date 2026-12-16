@@ -1277,7 +1277,7 @@ libTabs = function (a) {
   if (RF && RF.cloud && RF.isAdmin()) {
     tools.insertAdjacentHTML("beforeend",
       '<button class="chip2 ' + (a === "review" ? "on" : "") +
-      '" data-lib="review">Kiểm duyệt</button>'
+      '" data-lib="review">Duyệt phim đề xuất</button>'
     );
   }
 };

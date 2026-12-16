@@ -446,30 +446,42 @@ if (!$x("#rf-progress-style")) {
 }
 const idxOf = key => MOVIES.findIndex(m => movieKey(m) === key);
 const dAgo = t => { const d = Math.floor((Date.now() - t) / 864e5); return d <= 0 ? "Hôm nay" : d === 1 ? "Hôm qua" : new Date(t).toLocaleDateString("vi-VN"); };
+
 function libTabs(active) {
-  const chips = [["fav", "♥ Yêu thích"], ["seen", "Đã xem"], ["hist", "Lịch sử"], ["lists", "Danh sách"]];
-  $x("#r-tools").innerHTML = chips.map(([k, l]) => '<button class="chip2 ' + (k === active ? "on" : "") + '" data-lib="' + k + '">' + l + "</button>").join("");
+  const chips = [
+    ["fav", "♥ Yêu thích"],
+    ["seen", "Đã xem"],
+    ["hist", "Lịch sử"],
+    ["lists", "Danh sách"]
+  ];
+
+  if (RF.isAdmin()) {
+    chips.push(["mod", "🛡 Kiểm duyệt"]);
+  }
+
+  $x("#r-tools").innerHTML = chips.map(([k, l]) =>
+    '<button class="chip2 ' + (k === active ? "on" : "") +
+    '" data-lib="' + k + '">' + l + "</button>"
+  ).join("");
 }
-function showHist() {
-  resetSearch(); showList("Lịch sử xem", [], ""); libTabs("hist");
-  const h = (RF.data().hist || []).filter(x => idxOf(x.k) >= 0);
-  $x("#r-grid").innerHTML = h.length ? h.map(x => '<div class="lwrap">' + cardHTML(idxOf(x.k), x.t) + '<span class="meta"><span class="kindtag">' + KN[x.t] + "</span> · " + dAgo(x.at) + "</span></div>").join("")
-    + '<div class="lwrap"><button class="chip2" id="clrHist">Xóa lịch sử</button></div>' : '<p class="empty">Chưa có lịch sử. Phim, trailer, teaser bạn bấm phát sẽ hiện ở đây.</p>';
-  scrollTo(0, 0);
-}
-let activeList = null;
-function showLists() {
-  resetSearch(); showList("Danh sách của tôi", [], ""); libTabs("lists");
-  const d = RF.data(), L = d.lists || []; if (!L.find(l => l.id === activeList)) activeList = L[0] ? L[0].id : null;
-  const cur2 = L.find(l => l.id === activeList);
-  $x("#r-tools").insertAdjacentHTML("beforeend", '<span style="flex-basis:100%"></span>' + L.map(l => '<button class="chip2 ' + (l.id === activeList ? "on" : "") + '" data-lopen="' + l.id + '">' + esc(l.name) + " (" + l.items.length + ")</button>").join("") + '<button class="chip2" id="newList">＋ Tạo danh sách</button>');
-  $x("#r-grid").innerHTML = !cur2 ? '<p class="empty">Chưa có danh sách nào. Bấm "＋ Tạo danh sách", hoặc mở một phim rồi bấm "＋ Danh sách".</p>'
-    : '<div class="lwrap" style="grid-column:1/-1;display:flex;gap:10px"><button class="linkbtn" id="renList">Đổi tên</button><button class="linkbtn" id="delList">Xóa danh sách</button></div>'
-    + (cur2.items.filter(k => idxOf(k) >= 0).map(k => '<div class="lwrap">' + cardHTML(idxOf(k), "full") + '<button class="linkbtn" data-lrm="' + esc(k) + '">Bỏ khỏi danh sách</button></div>').join("") || '<p class="empty">Danh sách trống.</p>');
-  scrollTo(0, 0);
-}
+
 const _sl = showLib;
-showLib = function (tab = "fav") { if (tab === "hist") return showHist(); if (tab === "lists") return showLists(); _sl(tab); libTabs(tab); };
+
+showLib = function (tab = "fav") {
+  if (tab === "hist") return showHist();
+  if (tab === "lists") return showLists();
+
+  if (tab === "mod") {
+    if (!RF.isAdmin()) return;
+    const dlg = document.getElementById("modDlg");
+    if (dlg && !dlg.open) dlg.showModal();
+    return;
+  }
+
+  _sl(tab);
+  libTabs(tab);
+};
+
 
 // ---------- 7. Danh sách phim riêng + nút Tải về trong cửa sổ phát ----------
 const act = document.createElement("div"); act.className = "actions";

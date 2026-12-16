@@ -2161,8 +2161,23 @@
       let cloud = null, cu = null;                       // cloud: kết nối máy chủ; cu: người đang đăng nhập trên máy chủ
       const uid = () => cu ? cu.uid : (me || "guest");
       const blank = () => ({ fav: [], seen: [], rate: {}, time: { full: 0, trailer: 0, teaser: 0 } });
-      const data = (u = uid()) => (cu && u === cu.uid) ? cu.data : Object.assign(blank(), LS.get("rf_d_" + u, {}));
-      const save = (d, u = uid()) => { if (cu && u === cu.uid) { cu.data = d; cloud.saveData(d); } else LS.set("rf_d_" + u, d); };
+      const data = (u = uid()) => {
+        const saved = (cu && u === cu.uid)
+          ? cu.data
+          : LS.get("rf_d_" + u, {});
+
+        return {
+          ...blank(),
+          ...saved,
+          time: {
+            ...blank().time,
+            ...(saved.time || {})
+          },
+          fav: saved.fav || [],
+          seen: saved.seen || [],
+          rate: saved.rate || {}
+        };
+      }; const save = (d, u = uid()) => { if (cu && u === cu.uid) { cu.data = d; cloud.saveData(d); } else LS.set("rf_d_" + u, d); };
       const profile = () => cu ? { name: cu.name, avatar: cu.avatar } : me ? users[me] : { name: "Guest", avatar: "s0" };
       const isAdmin = () => me === ADMIN && (!cu || cu.verified);   // nhãn Admin chỉ hiện khi Gmail đã được xác minh
       const setAvatar = a => { if (cu) { cu.avatar = a; cloud.saveProfile({ avatar: a }); } else { users[me].avatar = a; LS.set("rf_users", users); } };
@@ -2201,7 +2216,6 @@
         ["🦊", "#ffdec2"],
         ["🐣", "#fff4c2"],
         ["🐧", "#dceeff"],
-        ["🐻", "#ead9c8"]
       ];
 
       const av = a => {
@@ -2311,7 +2325,7 @@
       const _sl = showList; showList = function (...a) { $("#r-tools").innerHTML = ""; _sl(...a); };
       showLib = function (tab = "fav") {
         resetSearch(); const d = data();
-        showList(tab === "seen" ? "Đã xem" : "Yêu thích", idxIn(tab === "seen" ? d.seen : d.fav), tab === "seen" ? "Bạn chưa xem phim nào." : "Chưa có phim yêu thích. Mở một phim rồi bấm Lưu vào Yêu thích.");
+        showList(tab === "seen" ? "Đã xem" : "Yêu thích", idxIn(tab === "seen" ? d.seen : d.fav), tab === "seen" ? "Bạn chưa xem phim nào..." : "Bạn chưa có phim yêu thích. Hãy mở một phim rồi bấm Lưu vào Yêu thích.");
         $("#r-tools").innerHTML = `<button class="chip2 ${tab === "fav" ? "on" : ""}" data-lib="fav">♥ Yêu thích</button><button class="chip2 ${tab === "seen" ? "on" : ""}" data-lib="seen">Đã xem</button>`;
         scrollTo(0, 0);
       };

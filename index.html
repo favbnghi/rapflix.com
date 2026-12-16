@@ -2591,21 +2591,25 @@
       if (!intro) return;
 
       const hideIntro = () => {
-        setTimeout(() => {
-          intro.classList.add("hide");
+        intro.classList.add("hide");
 
-          setTimeout(() => {
-            intro.remove();
-          }, 700);
-        }, 1900);
+        setTimeout(() => {
+          intro.remove();
+        }, 700);
       };
 
-      if (document.readyState === "complete") {
-        hideIntro();
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => {
+          setTimeout(hideIntro, 700);
+        }, { once: true });
       } else {
-        window.addEventListener("load", hideIntro, { once: true });
+        setTimeout(hideIntro, 700);
       }
+
+      // Dự phòng: không để intro che trang chủ quá lâu
+      setTimeout(() => intro.remove(), 4000);
     })();
   </script>
 </body>
+
 </html>

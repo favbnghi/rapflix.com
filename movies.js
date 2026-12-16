@@ -632,6 +632,72 @@ const MOVIES = [
     desc: "Tiêu Tề Minh — thần thám lừng danh của Đại Tề — bị gài bẫy mang tội sát hại sư phụ và phản quốc đúng ngày cưới, buộc phải bỏ trốn. Ba năm sau, anh trở lại kinh thành dưới thân phận mới Tiêu Bắc Minh, cùng sư muội Chung Tuyết Mạn và nhóm đồng đội lần theo manh mối phá giải hàng loạt kỳ án, từng bước vạch trần tổ chức Dạ Sát và âm mưu đứng sau.",
     credit: "“The Wanted Detective” © iQIYI."
   },
+  {
+    trailer: "jhw2AeVpqWk", title: "A Lonely Hero's Journey", year: 2025,
+    episodes: [
+      { name: "Tập 1 [VIETSUB]", yt: "QJpap54ZdK8" },
+      { name: "Tập 1 [THUYẾT MINH]", yt: "G_OwNHab2BU" },
+      { name: "Tập 2 [VIETSUB]", yt: "7AGUjLgOPws" },
+      { name: "Tập 2 [THUYẾT MINH]", yt: "6phTm_5-0D8" },
+      { name: "Tập 3 [VIETSUB]", yt: "o2Tz8xdbLXE" },
+      { name: "Tập 3 [THUYẾT MINH]", yt: "f02eV4X8Wrc" },
+      { name: "Tập 4 [VIETSUB]", yt: "eSLIv2ogvn0" },
+      { name: "Tập 4 [THUYẾT MINH]", yt: "G8Egqn_m2Pc" },
+      { name: "Tập 5 [VIETSUB]", yt: "KFOZby4LS48" },
+      { name: "Tập 5 [THUYẾT MINH]", yt: "Ex1wc4WvXGE" },
+      { name: "Tập 6 [THUYẾT MINH]", yt: "UT91pWcS0AQ" },
+      { name: "Tập 7 [THUYẾT MINH]", yt: "oNxtA_mH5uY" },
+      { name: "Tập 8 [THUYẾT MINH]", yt: "95RWB8coxmE" },
+      { name: "Tập 9 [THUYẾT MINH]", yt: "0lHzdK7Ot8g" },
+      { name: "Tập 10 [THUYẾT MINH]", yt: "itZMNJ2J2bA" },
+      { name: "Tập 11 [THUYẾT MINH]", yt: "5crSigQj4vo" },
+      { name: "Tập 12 [THUYẾT MINH]", yt: "2j-dhJgE9vY" },
+      { name: "Tập 13 [THUYẾT MINH]", yt: "ektXp9r_SeM" },
+      { name: "Tập 14 [THUYẾT MINH]", yt: "2rVmTY_v1RM" },
+      { name: "Tập 15 [THUYẾT MINH]", yt: "cCp0a-6ydJo" },
+      { name: "Tập 16 [THUYẾT MINH]", yt: "Zm-QhagMl74" },
+      { name: "Tập 17 [THUYẾT MINH]", yt: "YZrG9P9gcKI" },
+      { name: "Tập 18 [THUYẾT MINH]", yt: "JV40NwpHels" },
+      { name: "Tập 19 [THUYẾT MINH]", yt: "gWRUHoHOgik" },
+      { name: "Tập 20 [THUYẾT MINH]", yt: "GLnxeh_8nBQ" },
+      { name: "Tập 21 [THUYẾT MINH]", yt: "9-2eX_2sVvU" },
+      { name: "Tập 22 [THUYẾT MINH]", yt: "vaTJYnCBQKw" },
+      { name: "Tập 23 [THUYẾT MINH]", yt: "PEj1GcSq0TY" },
+      { name: "Tập 24 [THUYẾT MINH]", yt: "15-uDlfhAx8" },
+      { name: "Tập 25 [THUYẾT MINH]", yt: "DN89_cTlXJ0" },
+      { name: "Tập 26 [THUYẾT MINH]", yt: "x8_oG3gJk6o" },
+      { name: "Tập 27 [THUYẾT MINH]", yt: "pFsgTeH80N4" },
+      { name: "Tập 28 [THUYẾT MINH]", yt: "uWrFP4bzcXY" },
+      { name: "Tập 29 [THUYẾT MINH]", yt: "5KDfnS1adsI" },
+      { name: "Tập 30 [THUYẾT MINH]", yt: "Ud8w8G5g6No" },
+      { name: "Tập 31 [THUYẾT MINH]", yt: "mDubj4aIqEA" },
+      { name: "Tập 32 [THUYẾT MINH]", yt: "Av5lYpHTxmw" },
+      { name: "Tập 33 [THUYẾT MINH]", yt: "KkJveSo_RdI" },
+      { name: "Tập 34 [THUYẾT MINH]", yt: "QESfeVU7XDM" },
+      { name: "Tập 35 [THUYẾT MINH]", yt: "ag0QDNbYUc4" },
+      { name: "Tập 36 [THUYẾT MINH]", yt: "n3T5QvFUjlo" }
+    ],
+    totalEps: 36, runtime: "45 phút/tập", genre: "Chính kịch, Tâm lý, Gián điệp, Lịch sử",
+    desc: "Cô Châu kể về hành trình Cố Dị Trung – một thiếu gia kiến trúc sư tại Tô Châu thời kháng Nhật – bị vu oan phản bội nên phải dấn thân vào hàng ngũ đặc vụ địch để nằm vùng, vừa đấu trí với kẻ thù xảo quyệt vừa âm thầm bảo vệ tổ chức và tìm ra nội gián thực sự.",
+    credit: "“A Lonely Hero's Journey” © iQIYI."
+  },
+  {
+    trailer: "szzi23Xh8TI", title: "Yunchu's Vengeance", year: 2026,
+    episodes: [
+      { name: "Tập 1 [VIETSUB]", yt: "KOZQH7HQXBU" },
+      { name: "Tập 1 [THUYẾT MINH]", yt: "p7ge8Fq4ak8" },
+      { name: "Tập 2 [VIETSUB]", yt: "dNzuYybDirI" },
+      { name: "Tập 2 [THUYẾT MINH]", yt: "ZlvMBxwNVzQ" },
+      { name: "Tập 3 [VIETSUB]", yt: "dzdaoahqtUI" },
+      { name: "Tập 3 [THUYẾT MINH]", yt: "wZbl6Q4TOwc" },
+      { name: "Tập 4 [VIETSUB]", yt: "BaiWqpu6XbU" },
+      { name: "Tập 4 [THUYẾT MINH]", yt: "SAXLPtyTYJ0" },
+      { name: "Tập 5 [THUYẾT MINH]", yt: "XRCFG8lRFBw" }
+    ],
+    totalEps: 24, runtime: "44 phút/tập", genre: "Cổ trang, Trùng sinh, Báo thù",
+    desc: "Ở kiếp trước, Vân Sơ vốn là tiểu thư xuất thân từ gia đình quyền quý nhưng lại chấp nhận hạ mình gả cho một người đàn ông xuất thân hàn môn. Cô hết lòng vun vén, che chở nhà phu quân trước mọi sóng gió, nhưng đổi lại là sự phản bội, bị đầu độc và thảm kịch cả gia tộc bị tàn sát đẫm máu. Cô thề rằng nếu có kiếp sau, chắc chắn sẽ khiến những kẻ phản bội chịu nỗi đau gấp trăm lần. Cô cố gắng hết sức thoát khỏi vòng lặp số phận vô tận, tái sinh trở lại, dùng sự dịu dàng làm lưỡi kiếm, dùng sự lạnh lùng làm lá chắn, từng bước tính kế, âm thầm khuấy đảo sóng gió chốn triều đình. Cô muốn những kẻ đã lừa dối mình phải trả giá bằng máu, đồng thời giành lại quyền làm chủ số phận, sống một cuộc đời thực sự thuộc về mình giữa thời loạn thế.",
+    credit: "“Yunchu's Vengeance” © iQIYI."
+  },
   // <<< HẾT DANH SÁCH PHIM (dòng dưới là dấu đóng danh sách, đừng xóa) >>>
 ];
 
@@ -666,7 +732,7 @@ const EXTRA = {
   "20th Century Girl": { country: "Hàn Quốc", type: "le", score: 7.4 }, "Scarlet Heart Ullavee": { country: "Thái Lan", type: "bo", score: 6.0 }, "Oxytoxin": { country: "Thái Lan", type: "bo", score: 9.0 },
   "The Gifted": { country: "Thái Lan", type: "bo", score: 8.2 }, "The Gifted: Graduation": { country: "Thái Lan", type: "bo", score: 8.1 }, "Blacklist": { country: "Thái Lan", type: "bo", score: 7.2 },
   "The Uncanny Counter": { country: "Hàn Quốc", type: "bo", score: 8.0 }, "Payback": { country: "Thái Lan", type: "bo", score: 8.7 }, "Coroner's Diary": { country: "Trung Quốc", type: "bo", score: 8.0 },
-  "The Wanted Detective": { country: "Trung Quốc", type: "bo", score: 7.5 },
+  "The Wanted Detective": { country: "Trung Quốc", type: "bo", score: 7.5 }, "A Lonely Hero's Journey": { country: "Trung Quốc", type: "bo", score: 6.4 }, "Yunchu's Vengeance": { country: "Trung Quốc", type: "bo", score: 8.5 }, 
 };
 
 // =====================================================================
@@ -722,4 +788,10 @@ const VI_TITLES = {
   "Payback": "Báo Thù",
   "Coroner's Diary": "Triều Tuyết Lục",
   "The Wanted Detective": "Định Phong Ba",
+  "A Lonely Hero's Journey": "Cô Châu",
+  "Yunchu's Vengeance": "Vân Sơ Lệnh",
+  "Tantara": "Chậm rãi mà mãnh liệt",
+  "The Uncanny Counter": "Nghệ thuật săn quỷ và nấu mì",
+  "Tears of Steel": "Giọt Lệ Thép",
+  "Tears of Steel - 4k version": "Giọt Lệ Thép - phiên bản 4k",
 };

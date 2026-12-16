@@ -911,58 +911,443 @@ $x("#modBody").addEventListener("click", async e => {
 });
 
 // ---------- 8. Admin thêm phim bằng form ----------
-document.body.insertAdjacentHTML("beforeend", `<dialog id="addDlg" aria-label="Thêm phim"><button class="close" id="addX" aria-label="Đóng">×</button><h3>Thêm phim</h3>
-<p class="note">Dán link YouTube hoặc mã 11 ký tự. Cần ít nhất một video (phim, trailer hoặc teaser). Chỉ thêm phim bạn có quyền dùng.</p>
+
+// ---------- 8. Gửi đề xuất phim + Admin kiểm duyệt ----------
+
+document.body.insertAdjacentHTML("beforeend", `<dialog id="addDlg" aria-label="Gửi đề xuất phim">
+<button class="close" id="addX" aria-label="Đóng">×</button>
+<h3>Gửi đề xuất phim</h3>
+<p class="note">Đề xuất sẽ được gửi đến Admin để kiểm tra. Phim chỉ xuất hiện trên Rapflix sau khi được duyệt. Chỉ gửi phim bạn có quyền sử dụng.</p>
+
 <form id="addForm">
-<label>Link phim đầy đủ</label><input name="yt"><div class="two"><div><label>Link trailer</label><input name="trailer"></div><div><label>Link teaser</label><input name="teaser"></div></div>
-<div class="two"><div><label>Tên phim (gốc) *</label><input name="title" required maxlength="150"></div><div><label>Tên tiếng Việt</label><input name="viTitle" maxlength="150"></div></div>
-<div class="two"><div><label>Năm *</label><input name="year" type="number" min="1900" max="2100" required></div><div><label>Số phút (0 nếu phim bộ)</label><input name="min" type="number" min="0" max="999" value="0"></div></div>
-<label>Thể loại (cách nhau bằng dấu phẩy)</label><input name="genre" maxlength="150" placeholder="Hoạt hình, Phiêu lưu">
-<div class="two"><div><label>Quốc gia</label><input name="country" maxlength="60"></div><div><label>Loại</label><select name="type"><option value="le">Phim lẻ</option><option value="bo">Phim bộ</option></select></div></div>
-<div class="two"><div><label>Chất lượng</label><select name="quality"><option value="">Không ghi</option><option>HD</option><option>4K</option><option>8K</option></select></div><div><label>Độ tuổi</label><select name="age"><option value="">Không ghi</option><option>13+</option><option>16+</option><option>18+</option></select></div></div>
+<label>Link phim đầy đủ</label><input name="yt">
+<div class="two">
+<div><label>Link trailer</label><input name="trailer"></div>
+<div><label>Link teaser</label><input name="teaser"></div>
+</div>
+
+<div class="two">
+<div><label>Tên phim (gốc) *</label><input name="title" required maxlength="150"></div>
+<div><label>Tên tiếng Việt</label><input name="viTitle" maxlength="150"></div>
+</div>
+
+<div class="two">
+<div><label>Năm *</label><input name="year" type="number" min="1900" max="2100" required></div>
+<div><label>Số phút (0 nếu phim bộ)</label><input name="min" type="number" min="0" max="999" value="0"></div>
+</div>
+
+<label>Thể loại (cách nhau bằng dấu phẩy)</label>
+<input name="genre" maxlength="150" placeholder="Hoạt hình, Phiêu lưu">
+
+<div class="two">
+<div><label>Quốc gia</label><input name="country" maxlength="60"></div>
+<div><label>Loại</label>
+<select name="type"><option value="le">Phim lẻ</option><option value="bo">Phim bộ</option></select>
+</div>
+</div>
+
+<div class="two">
+<div><label>Chất lượng</label>
+<select name="quality"><option value="">Không ghi</option><option>HD</option><option>4K</option><option>8K</option></select>
+</div>
+<div><label>Độ tuổi</label>
+<select name="age"><option value="">Không ghi</option><option>13+</option><option>16+</option><option>18+</option></select>
+</div>
+</div>
+
 <label>Mô tả</label><textarea name="desc" rows="3" maxlength="1500"></textarea>
-<label>Nguồn / giấy phép (credit) *</label><input name="credit" required maxlength="300" placeholder="“Tên phim” © Tác giả, CC BY 4.0">
-<label>Link tải chính thức (https, tùy chọn)</label><input name="download" maxlength="500">
-<button class="btn main" type="submit">Lưu phim</button><div id="addMsg" class="note"></div></form><h3 style="margin-top:16px">Phim đã thêm bằng form</h3><div id="addList"></div></dialog>`);
-$x("#modBtn").insertAdjacentHTML("beforebegin", '<button class="chip2" id="addBtn" type="button" hidden>＋ Thêm phim</button>');
+<label>Nguồn / giấy phép (credit) *</label>
+<input name="credit" required maxlength="300" placeholder="Tên phim © Tác giả, CC BY 4.0">
+<label>Link tải chính thức (https, tùy chọn)</label>
+<input name="download" maxlength="500">
+
+<button class="btn main" type="submit">Gửi đề xuất</button>
+<div id="addMsg" class="note"></div>
+</form>
+</dialog>`);
+
 $x("#addX").addEventListener("click", () => $x("#addDlg").close());
-function drawAddList() {
-  const L = MOVIES.filter(m => m.fromCatalog);
-  $x("#addList").innerHTML = L.length ? L.map(m => '<div class="rep"><b>' + esc(m.title) + "</b> (" + m.year + ') <button class="chip2" data-adel="' + esc(m.fromCatalog) + '">Xóa</button></div>').join("") : '<p class="note">Chưa có.</p>';
+
+function openSubmitForm() {
+  if (!RF || !RF.cloud || !RF.cu || !RF.cu.email) {
+    toast("Bạn cần đăng nhập tài khoản thành viên để gửi đề xuất.");
+    if (RF && RF.openAcct) RF.openAcct("in");
+    return;
+  }
+
+  $x("#addForm").reset();
+  $x("#addMsg").textContent = "";
+  $x("#addDlg").showModal();
 }
-$x("#addBtn").addEventListener("click", () => { $x("#addDlg").showModal(); drawAddList(); });
-$x("#addForm").addEventListener("submit", async e => {
-  e.preventDefault(); const v = Object.fromEntries(new FormData(e.target)), msg = $x("#addMsg");
+
+async function submitMovie(e) {
+  e.preventDefault();
+
+  const msg = $x("#addMsg");
+
+  if (!RF || !RF.cloud || !RF.cu || !RF.cu.email) {
+    msg.textContent = "Bạn cần đăng nhập tài khoản thành viên.";
+    return;
+  }
+
+  const v = Object.fromEntries(new FormData(e.target));
   const yt = ytId(v.yt), tr = ytId(v.trailer), te = ytId(v.teaser);
-  if (!yt && !tr && !te) { msg.textContent = "Cần ít nhất một link YouTube hợp lệ (mã đúng 11 ký tự, nằm trước dấu ? hoặc &si=)."; return; }
+
+  if (!yt && !tr && !te) {
+    msg.textContent = "Cần ít nhất một link YouTube hợp lệ.";
+    return;
+  }
+
   const doc = {
-    title: v.title.trim(), viTitle: v.viTitle.trim(), yt, trailer: tr, teaser: te, year: +v.year, min: +v.min || 0, genre: v.genre.trim(), country: v.country.trim(), type: v.type, quality: v.quality, age: v.age,
-    desc: v.desc.trim(), credit: v.credit.trim(), download: /^https:\/\//.test(v.download.trim()) ? v.download.trim() : "", added: new Date().toISOString().slice(0, 10)
+    title: v.title.trim(),
+    viTitle: v.viTitle.trim(),
+    yt,
+    trailer: tr,
+    teaser: te,
+    year: +v.year,
+    min: +v.min || 0,
+    genre: v.genre.trim(),
+    country: v.country.trim(),
+    type: v.type,
+    quality: v.quality,
+    age: v.age,
+    desc: v.desc.trim(),
+    credit: v.credit.trim(),
+    download: /^https:\/\//.test(v.download.trim()) ? v.download.trim() : "",
+    added: new Date().toISOString().slice(0, 10)
   };
+
+  if (!doc.title || !doc.year || !doc.credit) {
+    msg.textContent = "Vui lòng điền đủ các trường bắt buộc.";
+    return;
+  }
+
   try {
-    if (!await ensureFB()) throw 0; const { S, db } = FB, id = slug(doc.title) + "-" + doc.year;
-    await S.setDoc(S.doc(db, "catalog", id), { ...doc, at: S.serverTimestamp() });
-    const old = MOVIES.findIndex(m => m.fromCatalog === id); if (old >= 0) MOVIES.splice(old, 1);
-    MOVIES.push({ ...doc, fromCatalog: id }); rebuildHome(); drawAddList(); e.target.reset(); msg.textContent = "Đã lưu. Phim đã hiện trên trang.";
-  } catch (x) { msg.textContent = "Không lưu được (bạn cần đăng nhập Gmail admin đã xác minh và đã dán luật mới)."; }
-});
-$x("#addList").addEventListener("click", async e => {
-  const b = e.target.closest("[data-adel]"); if (!b || !confirm("Bạn muốn xóa phim này ra khỏi trang?")) return;
-  try { const { S, db } = FB; await S.deleteDoc(S.doc(db, "catalog", b.dataset.adel)); const i = MOVIES.findIndex(m => m.fromCatalog === b.dataset.adel); if (i >= 0) MOVIES.splice(i, 1); rebuildHome(); drawAddList(); }
-  catch { toast("Không xóa được."); }
-});
-async function loadCatalog() {                                    // nạp phim do admin thêm bằng form
-  if (!RF || !RF.cloud || !await ensureFB()) return;
-  try {
-    const { S, db } = FB, snap = await S.getDocs(S.query(S.collection(db, "catalog"), S.limit(300))); let n = 0;
-    snap.docs.forEach(d => {
-      const v = d.data(); if (!v.title || MOVIES.some(m => m.title === v.title && m.year == v.year)) return;
-      const m = { ...v, yt: ytId(v.yt), trailer: ytId(v.trailer), teaser: ytId(v.teaser), type: String(v.type || "le").trim(), fromCatalog: d.id }; delete m.at; MOVIES.push(m); n++;
+    if (!await ensureFB()) throw 0;
+
+    const { S, db } = FB;
+    const ref = S.doc(S.collection(db, "submissions"));
+
+    await S.setDoc(ref, {
+      ...doc,
+      uid: RF.cu.uid,
+      name: String(RF.cu.name || RF.cu.email.split("@")[0]).slice(0, 30),
+      status: "pending",
+      at: S.serverTimestamp()
     });
-    if (n) rebuildHome();
-  } catch (e) { console.warn("Không tải được phim thêm từ máy chủ:", e.code || e); }
+
+    e.target.reset();
+    msg.textContent = "Đã gửi đề xuất! Vui lòng chờ Admin kiểm duyệt.";
+    toast("Đã gửi đề xuất phim.");
+  } catch (err) {
+    console.warn("Gửi đề xuất thất bại:", err);
+    msg.textContent = "Không gửi được. Hãy kiểm tra đăng nhập và Firestore Rules.";
+  }
 }
-const waitCloud = setInterval(() => { if (RF && RF.cloud) { clearInterval(waitCloud); loadCatalog(); } }, 600); setTimeout(() => clearInterval(waitCloud), 30000);
+
+$x("#addForm").addEventListener("submit", submitMovie);
+
+// ---------- Danh sách phim đã được duyệt ----------
+
+function drawAddList() {
+  const box = $x("#r-grid");
+  const L = MOVIES.filter(m => m.fromCatalog);
+
+  box.innerHTML = L.length
+    ? L.map(m =>
+      '<div class="rep"><b>' + esc(m.title) + '</b> (' + m.year +
+      ') <button class="chip2" data-adel="' + esc(m.fromCatalog) +
+      '">Xóa</button></div>'
+    ).join("")
+    : '<p class="empty">Chưa có phim nào được thêm bằng hệ thống.</p>';
+}
+
+async function deleteCatalogMovie(id) {
+  if (!confirm("Bạn muốn xóa phim này ra khỏi Rapflix?")) return;
+
+  try {
+    const { S, db } = FB;
+    await S.deleteDoc(S.doc(db, "catalog", id));
+
+    const i = MOVIES.findIndex(m => m.fromCatalog === id);
+    if (i >= 0) MOVIES.splice(i, 1);
+
+    rebuildHome();
+    drawAddList();
+    toast("Đã xóa phim.");
+  } catch {
+    toast("Không xóa được phim.");
+  }
+}
+
+// ---------- Admin: hàng chờ kiểm duyệt ----------
+
+async function drawSubmissions() {
+  const box = $x("#r-grid");
+
+  if (!RF || !RF.cloud || !RF.isAdmin()) {
+    box.innerHTML = '<p class="empty">Bạn không có quyền truy cập khu vực này.</p>';
+    return;
+  }
+
+  box.innerHTML = '<p class="note">Đang tải đề xuất...</p>';
+
+  try {
+    if (!await ensureFB()) throw 0;
+
+    const { S, db } = FB;
+    const snap = await S.getDocs(
+      S.query(S.collection(db, "submissions"), S.limit(300))
+    );
+
+    const L = snap.docs
+      .map(d => ({ id: d.id, ...d.data() }))
+      .filter(x => x.status === "pending")
+      .sort((a, b) => {
+        const ta = a.at && a.at.toMillis ? a.at.toMillis() : 0;
+        const tb = b.at && b.at.toMillis ? b.at.toMillis() : 0;
+        return tb - ta;
+      });
+
+    box.innerHTML = L.length
+      ? '<p class="note">Có ' + L.length + ' đề xuất đang chờ duyệt.</p>' +
+      L.map(x => `
+          <div class="rep" data-sub="${esc(x.id)}">
+            <b>${esc(x.title)}</b> (${x.year || "?"})
+            <p class="note">Tên Việt: ${esc(x.viTitle || "Chưa có")}</p>
+            <p class="note">Người gửi: ${esc(x.name || "Thành viên")}</p>
+            <p class="note">Thể loại: ${esc(x.genre || "Chưa ghi")} · ${esc(x.country || "")}</p>
+            <p class="note">${esc(x.desc || "")}</p>
+            <p class="note">Nguồn: ${esc(x.credit || "")}</p>
+            <div class="actions">
+              <button class="chip2" type="button" data-subapprove="${esc(x.id)}">✓ Duyệt</button>
+              <button class="chip2" type="button" data-subreject="${esc(x.id)}">Từ chối</button>
+            </div>
+          </div>
+        `).join("")
+      : '<p class="empty">Không có đề xuất nào đang chờ duyệt.</p>';
+
+  } catch (err) {
+    console.warn("Không tải được đề xuất:", err);
+    box.innerHTML = '<p class="empty">Không tải được hàng chờ kiểm duyệt.</p>';
+  }
+}
+
+async function reviewSubmission(id, approve) {
+  if (!RF || !RF.isAdmin()) {
+    toast("Bạn không có quyền thực hiện thao tác này.");
+    return;
+  }
+
+  const action = approve ? "duyệt" : "từ chối";
+  if (!confirm("Bạn chắc chắn muốn " + action + " đề xuất này?")) return;
+
+  try {
+    const { S, db } = FB;
+    const subRef = S.doc(db, "submissions", id);
+    const snap = await S.getDoc(subRef);
+
+    if (!snap.exists()) {
+      toast("Đề xuất không còn tồn tại.");
+      return drawSubmissions();
+    }
+
+    const v = snap.data();
+
+    if (v.status !== "pending") {
+      toast("Đề xuất này đã được xử lý.");
+      return drawSubmissions();
+    }
+
+    if (approve) {
+      const doc = {
+        title: v.title,
+        viTitle: v.viTitle || "",
+        yt: v.yt || "",
+        trailer: v.trailer || "",
+        teaser: v.teaser || "",
+        year: v.year,
+        min: v.min || 0,
+        genre: v.genre || "",
+        country: v.country || "",
+        type: v.type,
+        quality: v.quality || "",
+        age: v.age || "",
+        desc: v.desc || "",
+        credit: v.credit,
+        download: v.download || "",
+        added: v.added || new Date().toISOString().slice(0, 10)
+      };
+
+      const catalogId = slug(doc.title) + "-" + doc.year;
+      const batch = S.writeBatch(db);
+
+      batch.set(S.doc(db, "catalog", catalogId), {
+        ...doc,
+        at: S.serverTimestamp()
+      });
+
+      batch.update(subRef, {
+        status: "approved",
+        reviewedAt: S.serverTimestamp()
+      });
+
+      await batch.commit();
+
+      const old = MOVIES.findIndex(m => m.fromCatalog === catalogId);
+      if (old >= 0) MOVIES.splice(old, 1);
+
+      MOVIES.push({ ...doc, fromCatalog: catalogId });
+      rebuildHome();
+      toast("Đã duyệt và đăng phim lên Rapflix.");
+
+    } else {
+      await S.updateDoc(subRef, {
+        status: "rejected",
+        reviewedAt: S.serverTimestamp()
+      });
+
+      toast("Đã từ chối đề xuất.");
+    }
+
+    drawSubmissions();
+
+  } catch (err) {
+    console.warn("Kiểm duyệt thất bại:", err);
+    toast("Không xử lý được. Hãy kiểm tra quyền Firestore.");
+  }
+}
+
+// ---------- Tab Thư Viện mới ----------
+
+function showSubmitTab() {
+  resetSearch();
+  showList("Gửi thêm phim", [], "");
+  libTabs("submit");
+
+  $x("#r-grid").innerHTML = `
+    <div class="stats" style="grid-column:1/-1">
+      <h3>Đóng góp phim cho Rapflix</h3>
+      <p>Gửi thông tin phim để Admin kiểm tra nguồn và nội dung trước khi đăng.</p>
+      <button class="btn main" id="openSubmit" type="button">＋ Gửi đề xuất phim</button>
+      <p class="note">Đề xuất chưa được duyệt sẽ không xuất hiện trong danh sách phim.</p>
+    </div>
+  `;
+
+  scrollTo(0, 0);
+}
+
+function showReviewTab() {
+  resetSearch();
+  showList("Kiểm duyệt đề xuất", [], "");
+  libTabs("review");
+  drawSubmissions();
+  scrollTo(0, 0);
+}
+
+// Nối thêm hai tab mà không làm mất các tab cũ
+const _libTabsNew = libTabs;
+libTabs = function (a) {
+  _libTabsNew(a);
+
+  const tools = $x("#r-tools");
+  tools.insertAdjacentHTML("beforeend",
+    '<button class="chip2 ' + (a === "submit" ? "on" : "") +
+    '" data-lib="submit">＋ Gửi thêm phim</button>'
+  );
+
+  if (RF && RF.cloud && RF.isAdmin()) {
+    tools.insertAdjacentHTML("beforeend",
+      '<button class="chip2 ' + (a === "review" ? "on" : "") +
+      '" data-lib="review">Kiểm duyệt</button>'
+    );
+  }
+};
+
+// Bắt tab mới trước trình xử lý tab cũ
+$x("#r-tools").addEventListener("click", e => {
+  const b = e.target.closest('[data-lib="submit"], [data-lib="review"]');
+  if (!b) return;
+
+  e.preventDefault();
+  e.stopPropagation();
+  e.stopImmediatePropagation();
+
+  showLib(b.dataset.lib);
+}, true);
+
+// Mở form gửi đề xuất
+$x("#r-grid").addEventListener("click", e => {
+  if (e.target.closest("#openSubmit")) openSubmitForm();
+
+  const del = e.target.closest("[data-adel]");
+  if (del) deleteCatalogMovie(del.dataset.adel);
+
+  const yes = e.target.closest("[data-subapprove]");
+  if (yes) reviewSubmission(yes.dataset.subapprove, true);
+
+  const no = e.target.closest("[data-subreject]");
+  if (no) reviewSubmission(no.dataset.subreject, false);
+});
+
+// Nối với showLib hiện có
+const _showLibNew = showLib;
+showLib = function (tab = "fav") {
+  if (tab === "submit") return showSubmitTab();
+  if (tab === "review") return showReviewTab();
+  return _showLibNew(tab);
+};
+
+// ---------- Nạp phim đã được duyệt từ máy chủ ----------
+
+async function loadCatalog() {
+  if (!RF || !RF.cloud || !await ensureFB()) return;
+
+  try {
+    const { S, db } = FB;
+    const snap = await S.getDocs(
+      S.query(S.collection(db, "catalog"), S.limit(300))
+    );
+
+    let n = 0;
+
+    snap.docs.forEach(d => {
+      const v = d.data();
+
+      if (!v.title || MOVIES.some(m =>
+        m.title === v.title && m.year == v.year
+      )) return;
+
+      const m = {
+        ...v,
+        yt: ytId(v.yt),
+        trailer: ytId(v.trailer),
+        teaser: ytId(v.teaser),
+        type: String(v.type || "le").trim(),
+        fromCatalog: d.id
+      };
+
+      delete m.at;
+      MOVIES.push(m);
+      n++;
+    });
+
+    if (n) rebuildHome();
+
+  } catch (e) {
+    console.warn("Không tải được phim từ máy chủ:", e.code || e);
+  }
+}
+
+const waitCloud = setInterval(() => {
+  if (RF && RF.cloud) {
+    clearInterval(waitCloud);
+    loadCatalog();
+  }
+}, 600);
+
+setTimeout(() => clearInterval(waitCloud), 30000);
+
 
 // ---------- Nối vào các chức năng có sẵn ----------
 const _om3 = openMovie;
@@ -973,7 +1358,10 @@ openMovie = function (i, k) {
   if (a) $x("#m-meta").insertAdjacentHTML("afterbegin", '<span class="age">' + esc(a) + "</span>");
 };
 const _or = window.RFX.onRender;
-window.RFX.onRender = function () { _or(); $x("#addBtn").hidden = !(RF && RF.cloud && RF.isAdmin()); drawContinue(); };
+window.RFX.onRender = function () {
+  _or();
+  drawContinue();
+};
 document.addEventListener("click", e => {
   const g = s => e.target.closest(s);
   if (g("[data-rnd]")) return randomMovie();

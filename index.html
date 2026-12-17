@@ -1784,6 +1784,92 @@
     .card-fav:active svg {
       transform: scale(.88);
     }
+
+    /* ===== RAPFLIX PLAYER XOAY 4 HƯỚNG ===== */
+
+    #modal:fullscreen {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 12px;
+      border: 0;
+      border-radius: 0;
+      background: #000;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    #modal:fullscreen .tabs {
+      flex: none;
+      width: 100%;
+    }
+
+    #modal:fullscreen .player {
+      width: min(100%, calc(100dvh * 16 / 9));
+      max-width: 100%;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      flex: none;
+    }
+
+    #modal:fullscreen .player iframe {
+      width: 100%;
+      height: 100%;
+    }
+
+    #modal:fullscreen .info {
+      display: none;
+    }
+
+    .player-full {
+      position: absolute;
+      top: 12px;
+      right: 62px;
+      z-index: 20;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    #modal:fullscreen .player-full {
+      position: fixed;
+      top: 12px;
+      right: 62px;
+    }
+
+    /* Màn hình ngang */
+    @media (orientation: landscape) and (max-height: 600px) {
+      #modal:fullscreen {
+        padding: 4px;
+      }
+
+      #modal:fullscreen .tabs {
+        padding: 4px 52px 4px 8px;
+      }
+
+      #modal:fullscreen .player {
+        width: min(100vw, calc(100dvh * 16 / 9));
+        max-height: calc(100dvh - 48px);
+      }
+    }
+
+    /* Tablet */
+    @media (min-width: 601px) and (max-width: 1200px) {
+      #modal:fullscreen .player {
+        width: min(100%, calc(100dvh * 16 / 9));
+      }
+    }
   </style>
 </head>
 
@@ -1897,6 +1983,12 @@
 
   <dialog id="modal" aria-label="Trình phát phim">
     <button class="close" id="close" aria-label="Đóng">×</button>
+
+    <button id="playerFull" class="player-full" type="button" aria-label="Bật hoặc tắt toàn màn hình"
+      title="Toàn màn hình">
+      ⛶
+    </button>
+
     <div class="tabs" id="tabs" role="tablist" aria-label="Chọn nội dung"></div>
     <div class="player" id="player"></div>
     <div class="info">
@@ -1908,6 +2000,76 @@
       <button class="btn soft save" id="save"></button>
     </div>
   </dialog>
+
+  <script>
+    // ===== RAPFLIX FULLSCREEN & SCREEN ORIENTATION =====
+    (() => {
+      const modal = document.getElementById("modal");
+      const btn = document.getElementById("playerFull");
+
+      if (!modal || !btn) return;
+
+      const isFullscreen = () =>
+        document.fullscreenElement === modal;
+
+      async function enterPlayerFullscreen() {
+        try {
+          if (!isFullscreen()) {
+            await modal.requestFullscreen();
+
+            // Chỉ khóa xoay nếu thiết bị và trình duyệt cho phép.
+            if (screen.orientation?.lock) {
+              try {
+                await screen.orientation.lock("any");
+              } catch (_) {
+                // iOS Safari thường không hỗ trợ khóa xoay.
+              }
+            }
+          }
+        } catch (err) {
+          console.warn("Rapflix: Không thể bật toàn màn hình.", err);
+        }
+      }
+
+      async function exitPlayerFullscreen() {
+        try {
+          if (isFullscreen()) {
+            await document.exitFullscreen();
+          }
+        } catch (err) {
+          console.warn("Rapflix: Không thể thoát toàn màn hình.", err);
+        }
+      }
+
+      btn.addEventListener("click", async () => {
+        if (isFullscreen()) {
+          await exitPlayerFullscreen();
+        } else {
+          await enterPlayerFullscreen();
+        }
+      });
+
+      document.addEventListener("fullscreenchange", () => {
+        const active = isFullscreen();
+
+        btn.textContent = active ? "⤢" : "⛶";
+        btn.title = active ? "Thoát toàn màn hình" : "Toàn màn hình";
+
+        if (!active && screen.orientation?.unlock) {
+          try {
+            screen.orientation.unlock();
+          } catch (_) { }
+        }
+      });
+
+      // Khi đóng trình phát, thoát chế độ toàn màn hình.
+      modal.addEventListener("close", async () => {
+        if (isFullscreen()) {
+          await exitPlayerFullscreen();
+        }
+      });
+    })();
+  </script>
 
   <script src="movies.js"
     onerror="document.body.innerHTML='<p style=&quot;padding:40px;font:16px sans-serif;color:#fff&quot;>Không tải được movies.js. Hãy tải file này lên cùng thư mục với index.html.</p>'"></script>

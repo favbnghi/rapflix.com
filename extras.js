@@ -121,18 +121,193 @@ if (RF && RF.SAMPLES.length < 15) RF.SAMPLES.push(["🐰", "#ffe0ec"], ["🦊", 
 
 // ---------- 6. Lịch sử xem (phim, trailer, teaser) ----------
 const KN = { full: "Phim", trailer: "Trailer", teaser: "Teaser" };
+
 function logPlay() {
-  if (!RF || !$x("#modal").open) return;
-  const t = $x('#tabs .tab[aria-selected="true"]'), kind = t ? t.dataset.tab : "full", key = movieKey(MOVIES[cur]), d = RF.data();
-  d.hist = d.hist || []; const now = Date.now();
-  if (d.hist[0] && d.hist[0].k === key && d.hist[0].t === kind && now - d.hist[0].at < 30 * 60 * 1000) return;  // cùng video trong 30 phút chỉ tính một lần
-  d.hist.unshift({ k: key, t: kind, at: now }); d.hist = d.hist.slice(0, 200); RF.save(d);
+  if (!RF || !$x("#modal")?.open) return;
+
+  const tab = $x('#tabs .tab[aria-selected="true"]');
+  const kind = tab?.dataset.tab || "full";
+  const key = movieKey(MOVIES[cur]);
+
+  if (!key) return;
+
+  const d = RF.data();
+  const now = Date.now();
+
+  d.hist = Array.isArray(d.hist) ? d.hist : [];
+  d.seen = Array.isArray(d.seen) ? d.seen : [];
+
+  // Ghi nhận phim đã xem, không thêm trùng.
+  if (!d.seen.includes(key)) {
+    d.seen.unshift(key);
+    d.seen = d.seen.slice(0, 200);
+  }
+
+  // Ghi lịch sử theo từng loại nội dung.
+  const last = d.hist[0];
+
+  if (
+    !last ||
+    last.k !== key ||
+    last.t !== kind ||
+    now - Number(last.at || 0) >= 30 * 60 * 1000
+  ) {
+    d.hist.unshift({
+      k: key,
+      t: kind,
+      at: now
+    });
+
+    d.hist = d.hist.slice(0, 200);
+  }
+
+  RF.save(d);
+
+  // Hiển thị lịch sử xem
+  function showHist() {
+    if (!RF) return;
+
+    resetSearch();
+
+    const d = RF.data();
+    const hist = Array.isArray(d.hist) ? d.hist : [];
+
+    // Sắp xếp mới nhất trước, loại phim không còn trong danh sách.
+    const keys = [
+      ...new Set(
+        hist
+          .slice()
+          .sort((a, b) => Number(b.at || 0) - Number(a.at || 0))
+          .map(x => x.k)
+          .filter(k => idxOf(k) >= 0)
+      )
+    ];
+
+    const indexes = keys.map(k => idxOf(k));
+
+    showList(
+      "Lịch sử xem",
+      indexes,
+      "Bạn chưa xem phim nào."
+    );
+
+    libTabs("hist");
+    scrollTo(0, 0);
+  }
 }
+// ---------- GHI NHẬN THỜI GIAN XEM ----------
+let rfPlayStarted = 0;
+let rfPlayKey = "";
+let rfPlayKind = "full";
+let rfPlayTimer = null;
+
+function rfFlushWatchTime() {
+  if (!rfPlayStarted) return;
+
+  const elapsed = Math.max(0, (Date.now() - rfPlayStarted) / 1000);
+  rfPlayStarted = 0;
+
+  if (rfPlayTimer) {
+    clearInterval(rfPlayTimer);
+    rfPlayTimer = null;
+  }
+
+  if (elapsed < 1 || !RF) return;
+
+  const d = RF.data();
+  d.time = d.time || {
+    full: 0,
+    trailer: 0,
+    teaser: 0
+  };
+
+  d.time[rfPlayKind] =
+    (Number(d.time[rfPlayKind]) || 0) + elapsed;
+
+  RF.save(d);
+}
+
+function rfStartWatchTime() {
+  if (!RF || !$x("#modal")?.open) return;
+
+  const key = movieKey(MOVIES[cur]);
+  if (!key) return;
+
+  const tab = $x('#tabs .tab[aria-selected="true"]');
+  const kind = tab?.dataset.tab || "full";
+
+  // Nếu đang xem nội dung khác thì lưu phiên trước.
+  if (rfPlayStarted && (key !== rfPlayKey || kind !== rfPlayKind)) {
+    rfFlushWatchTime();
+  }
+
+  // Không khởi động lại nếu YouTube gửi tín hiệu phát lặp.
+  if (rfPlayStarted) return;
+
+  rfPlayKey = key;
+  rfPlayKind = kind;
+  rfPlayStarted = Date.now();
+
+  logPlay();
+
+  // Lưu định kỳ để hạn chế mất dữ liệu.
+  rfPlayTimer = setInterval(() => {
+    if (!rfPlayStarted || !RF) return;
+
+    const elapsed = Math.max(
+      0,
+      (Date.now() - rfPlayStarted) / 1000
+    );
+
+    rfPlayStarted = Date.now();
+
+    const d = RF.data();
+    d.time = d.time || {
+      full: 0,
+      trailer: 0,
+      teaser: 0
+    };
+
+    d.time[rfPlayKind] =
+      (Number(d.time[rfPlayKind]) || 0) + elapsed;
+
+    RF.save(d);
+  }, 10000);
+}
+
+// Nhận trạng thái phát từ YouTube.
 addEventListener("message", e => {
-  if (!/(^|\.)youtube(-nocookie)?\.com$/.test(String(e.origin).replace(/^https?:\/\//, ""))) return;
-  let d = e.data; try { if (typeof d === "string") d = JSON.parse(d); } catch { return; }
-  if (d && d.event === "onStateChange" && d.info === 1) logPlay();
+  if (!/(^|\.)youtube(-nocookie)?\.com$/.test(
+    String(e.origin).replace(/^https?:\/\//, "")
+  )) return;
+
+  let d = e.data;
+
+  try {
+    if (typeof d === "string") d = JSON.parse(d);
+  } catch {
+    return;
+  }
+
+  if (!d || d.event !== "onStateChange") return;
+
+  if (d.info === 1) {
+    // Đang phát
+    rfStartWatchTime();
+  } else if ([0, 2, 3, 5].includes(d.info)) {
+    // Kết thúc, tạm dừng, buffering hoặc chờ phát
+    rfFlushWatchTime();
+  }
 });
+
+// Lưu khi đóng phim hoặc rời trang.
+$x("#modal")?.addEventListener("close", rfFlushWatchTime);
+addEventListener("pagehide", rfFlushWatchTime);
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) rfFlushWatchTime();
+});
+
 // ---------- 6B. TIẾN ĐỘ XEM VÀ TIẾP TỤC XEM ----------
 
 const PROGRESS_KEY = "rf_progress_v1";

@@ -1897,73 +1897,171 @@
       cursor: pointer;
     }
 
-    /* ===== RAPFLIX PLAYER FULLSCREEN ===== */
+    /* ===== RAPFLIX PLAYER ROTATE ===== */
 
-    #modal.rf-player-expanded {
+    #modal.rf-player-landscape {
       position: fixed;
       inset: 0;
       z-index: 99999;
       width: 100vw;
-      max-width: none;
       height: 100dvh;
+      max-width: none;
       max-height: none;
       margin: 0;
-      padding: 12px;
+      padding: 0;
       border: 0;
       border-radius: 0;
       background: #000;
       overflow: auto;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
     }
 
-    #modal.rf-player-expanded .tabs {
-      flex: none;
-      width: 100%;
-    }
-
-    #modal.rf-player-expanded .player {
-      width: min(100%, calc(100dvh * 16 / 9));
-      max-width: 100%;
+    #modal.rf-player-landscape .player {
+      position: fixed;
+      inset: 50% auto auto 50%;
+      transform: translate(-50%, -50%);
+      width: min(100vw, calc(100dvh * 16 / 9));
       aspect-ratio: 16 / 9;
       height: auto;
-      flex: none;
+      max-width: none;
     }
 
-    #modal.rf-player-expanded .player iframe {
+    #modal.rf-player-landscape .player iframe {
       width: 100%;
       height: 100%;
     }
 
-    #modal.rf-player-expanded .info {
+    #modal.rf-player-landscape .info {
       display: none;
     }
 
-    #modal.rf-player-expanded .player-full {
+    #modal.rf-player-landscape .tabs {
       position: fixed;
-      top: 12px;
-      right: 62px;
-      z-index: 100000;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100001;
+      padding-right: 55px;
+      background: #111;
     }
 
-    #modal.rf-player-expanded::backdrop {
+    #modal.rf-player-landscape #playerRotate {
+      position: fixed;
+      top: 8px;
+      right: 55px;
+      z-index: 100002;
+    }
+
+    #modal.rf-player-landscape .close {
+      position: fixed;
+      top: 8px;
+      right: 8px;
+      z-index: 100003;
+    }
+
+    #modal.rf-player-landscape::backdrop {
       background: #000;
     }
 
-    /* Khi xoay ngang */
-    @media (orientation: landscape) and (max-height: 600px) {
-      #modal.rf-player-expanded {
-        padding: 4px;
+    /* ===== RAPFLIX PRIVACY FEATURES ===== */
+
+    .privacy-section {
+      margin: 24px 0;
+      padding: 22px;
+      border: 1px solid rgba(255, 183, 203, .15);
+      border-radius: 18px;
+      background: var(--surface);
+    }
+
+    .privacy-section h2 {
+      color: var(--pink);
+      font-family: "Baloo 2", sans-serif;
+      font-size: 23px;
+      margin: 0 0 8px;
+    }
+
+    .privacy-desc {
+      color: var(--muted, #aaa);
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .privacy-feature-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .privacy-feature {
+      border: 1px solid rgba(255, 183, 203, .12);
+      border-radius: 13px;
+      background: rgba(255, 255, 255, .025);
+      overflow: hidden;
+      transition: border-color .2s, background .2s;
+    }
+
+    .privacy-feature[open] {
+      border-color: rgba(255, 183, 203, .4);
+      background: rgba(255, 183, 203, .045);
+    }
+
+    .privacy-feature summary {
+      padding: 15px 17px;
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 14px;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .privacy-feature summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .privacy-feature summary::after {
+      content: "+";
+      color: var(--pink);
+      font-size: 21px;
+      font-weight: 400;
+      transition: transform .2s;
+    }
+
+    .privacy-feature[open] summary::after {
+      content: "−";
+    }
+
+    .privacy-feature-content {
+      padding: 0 17px 15px;
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.8;
+      opacity: .85;
+    }
+
+    .privacy-feature-content p {
+      margin: 8px 0 0;
+    }
+
+    @media (max-width: 600px) {
+      .privacy-section {
+        padding: 16px;
+        border-radius: 15px;
       }
 
-      #modal.rf-player-expanded .tabs {
-        padding: 4px 52px 4px 8px;
+      .privacy-section h2 {
+        font-size: 20px;
       }
 
-      #modal.rf-player-expanded .player {
-        width: min(100vw, calc(100dvh * 16 / 9));
-        max-height: calc(100dvh - 48px);
+      .privacy-feature summary {
+        padding: 13px;
+        font-size: 13px;
+      }
+
+      .privacy-feature-content {
+        padding: 0 13px 13px;
       }
     }
   </style>
@@ -2079,8 +2177,7 @@
   <dialog id="modal" aria-label="Trình phát phim">
     <button class="close" id="close" aria-label="Đóng">×</button>
 
-    <button id="playerFull" class="player-full" type="button" aria-label="Toàn màn hình"
-      title="Toàn màn hình">⛶</button>
+    <button id="playerRotate" class="player-full" type="button" aria-label="Xoay ngang" title="Xoay ngang">↻</button>
 
     <div class="tabs" id="tabs" role="tablist" aria-label="Chọn nội dung"></div>
     <div class="player" id="player"></div>
@@ -2095,157 +2192,72 @@
   </dialog>
 
   <script>
-    // ===== RAPFLIX FULLSCREEN & SCREEN ORIENTATION =====
     (() => {
       const modal = document.getElementById("modal");
-      const btn = document.getElementById("playerFull");
+      const btn = document.getElementById("playerRotate");
 
       if (!modal || !btn) return;
 
-      const isFullscreen = () =>
-        document.fullscreenElement === modal;
+      let landscape = false;
 
-      async function enterPlayerFullscreen() {
-        try {
-          if (!isFullscreen()) {
-            await modal.requestFullscreen();
+      async function rotatePlayer() {
+        landscape = !landscape;
+        if (!modal.open) return;
 
-            // Chỉ khóa xoay nếu thiết bị và trình duyệt cho phép.
-            if (screen.orientation?.lock) {
-              try {
-                await screen.orientation.lock("any");
-              } catch (_) {
-                // iOS Safari thường không hỗ trợ khóa xoay.
-              }
-            }
-          }
-        } catch (err) {
-          console.warn("Rapflix: Không thể bật toàn màn hình.", err);
-        }
-      }
-
-      async function exitPlayerFullscreen() {
-        try {
-          if (isFullscreen()) {
-            await document.exitFullscreen();
-          }
-        } catch (err) {
-          console.warn("Rapflix: Không thể thoát toàn màn hình.", err);
-        }
-      }
-
-      btn.addEventListener("click", async () => {
-        if (isFullscreen()) {
-          await exitPlayerFullscreen();
-        } else {
-          await enterPlayerFullscreen();
-        }
-      });
-
-      document.addEventListener("fullscreenchange", () => {
-        const active = isFullscreen();
-
-        btn.textContent = active ? "⤢" : "⛶";
-        btn.title = active ? "Thoát toàn màn hình" : "Toàn màn hình";
-
-        if (!active && screen.orientation?.unlock) {
+        if (landscape) {
+          // Mở toàn màn hình để trình duyệt cho phép khóa hướng.
           try {
-            screen.orientation.unlock();
-          } catch (_) { }
-        }
-      });
-
-      // Khi đóng trình phát, thoát chế độ toàn màn hình.
-      modal.addEventListener("close", async () => {
-        if (isFullscreen()) {
-          await exitPlayerFullscreen();
-        }
-      });
-    })();
-  </script>
-
-  <script>
-    (() => {
-      const modal = document.getElementById("modal");
-      const btn = document.getElementById("playerFull");
-
-      if (!modal || !btn) return;
-
-      const isNativeFullscreen = () =>
-        document.fullscreenElement === modal;
-
-      const isExpanded = () =>
-        isNativeFullscreen() ||
-        modal.classList.contains("rf-player-expanded");
-
-      function updateButton() {
-        const active = isExpanded();
-
-        btn.textContent = active ? "⤢" : "⛶";
-        btn.title = active
-          ? "Thoát toàn màn hình"
-          : "Toàn màn hình";
-
-        btn.setAttribute(
-          "aria-label",
-          btn.title
-        );
-      }
-
-      async function enterFullscreen() {
-        if (isExpanded()) return;
-
-        try {
-          if (typeof modal.requestFullscreen === "function") {
-            await modal.requestFullscreen();
-          } else {
-            modal.classList.add("rf-player-expanded");
+            if (!document.fullscreenElement) {
+              await modal.requestFullscreen();
+            }
+          } catch (e) {
+            console.warn("Không thể mở toàn màn hình:", e);
           }
-        } catch (error) {
-          // Trình duyệt không hỗ trợ thì dùng chế độ mở rộng CSS.
-          modal.classList.add("rf-player-expanded");
-        }
 
-        // Không khóa hướng màn hình, cho phép thiết bị tự xoay.
-        try {
-          screen.orientation?.unlock?.();
-        } catch (_) { }
-
-        updateButton();
-      }
-
-      async function exitFullscreen() {
-        try {
-          if (
-            isNativeFullscreen() &&
-            document.exitFullscreen
-          ) {
-            await document.exitFullscreen();
+          // Yêu cầu xoay màn hình ngang trên thiết bị hỗ trợ.
+          try {
+            if (screen.orientation?.lock) {
+              await screen.orientation.lock("landscape");
+            }
+          } catch (e) {
+            console.warn("Thiết bị không hỗ trợ khóa hướng ngang:", e);
           }
-        } catch (_) { }
 
-        modal.classList.remove("rf-player-expanded");
-        updateButton();
-      }
-
-      btn.addEventListener("click", () => {
-        if (isExpanded()) {
-          exitFullscreen();
+          modal.classList.add("rf-player-landscape");
+          btn.textContent = "↻";
+          btn.title = "Trở về màn hình dọc";
         } else {
-          enterFullscreen();
-        }
-      });
+          modal.classList.remove("rf-player-landscape");
 
-      document.addEventListener(
-        "fullscreenchange",
-        updateButton
-      );
+          try {
+            screen.orientation?.unlock?.();
+          } catch (e) { }
+
+          try {
+            if (document.fullscreenElement) {
+              await document.exitFullscreen();
+            }
+          } catch (e) { }
+
+          btn.textContent = "↻";
+          btn.title = "Xoay ngang";
+        }
+      }
+
+      btn.addEventListener("click", rotatePlayer);
 
       modal.addEventListener("close", () => {
-        if (isExpanded()) exitFullscreen();
-      });
+        landscape = false;
+        modal.classList.remove("rf-player-landscape");
 
-      updateButton();
+        try {
+          screen.orientation?.unlock?.();
+        } catch (e) { }
+
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => { });
+        }
+      });
     })();
   </script>
 

@@ -1870,6 +1870,32 @@
         width: min(100%, calc(100dvh * 16 / 9));
       }
     }
+
+    /* Nút toàn màn hình nằm gọn trong hàng tab */
+    #tabs {
+      align-items: center;
+      padding-right: 58px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    #tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    #tabs .player-full {
+      position: static;
+      flex: 0 0 38px;
+      width: 38px;
+      height: 34px;
+      margin-left: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text);
+      font-size: 23px;
+      cursor: pointer;
+    }
   </style>
 </head>
 
@@ -2251,8 +2277,12 @@
 
     function showKind(kind) {
       const m = MOVIES[cur], id = kind === "full" ? m.yt : m[kind];
-      $("#tabs").innerHTML = Object.entries(KINDS).map(([k, label]) =>
-        `<button class="tab" role="tab" aria-selected="${k === kind}" data-tab="${k}">${label}</button>`).join("");
+      $("#tabs").innerHTML =
+        Object.entries(KINDS).map(([k, label]) =>
+          `<button class="tab" role="tab" aria-selected="${k === kind}" data-tab="${k}">${label}</button>`
+        ).join("") +
+        `<button id="playerFull" class="player-full" type="button"
+    aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button>`;
       if (id) {
         $("#player").innerHTML = `<iframe id="rfYTPlayer" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="${esc(m.title)} – ${KINDS[kind]}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
       } else {

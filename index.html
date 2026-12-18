@@ -1896,6 +1896,76 @@
       font-size: 23px;
       cursor: pointer;
     }
+
+    /* ===== RAPFLIX PLAYER FULLSCREEN ===== */
+
+    #modal.rf-player-expanded {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      width: 100vw;
+      max-width: none;
+      height: 100dvh;
+      max-height: none;
+      margin: 0;
+      padding: 12px;
+      border: 0;
+      border-radius: 0;
+      background: #000;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    #modal.rf-player-expanded .tabs {
+      flex: none;
+      width: 100%;
+    }
+
+    #modal.rf-player-expanded .player {
+      width: min(100%, calc(100dvh * 16 / 9));
+      max-width: 100%;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      flex: none;
+    }
+
+    #modal.rf-player-expanded .player iframe {
+      width: 100%;
+      height: 100%;
+    }
+
+    #modal.rf-player-expanded .info {
+      display: none;
+    }
+
+    #modal.rf-player-expanded .player-full {
+      position: fixed;
+      top: 12px;
+      right: 62px;
+      z-index: 100000;
+    }
+
+    #modal.rf-player-expanded::backdrop {
+      background: #000;
+    }
+
+    /* Khi xoay ngang */
+    @media (orientation: landscape) and (max-height: 600px) {
+      #modal.rf-player-expanded {
+        padding: 4px;
+      }
+
+      #modal.rf-player-expanded .tabs {
+        padding: 4px 52px 4px 8px;
+      }
+
+      #modal.rf-player-expanded .player {
+        width: min(100vw, calc(100dvh * 16 / 9));
+        max-height: calc(100dvh - 48px);
+      }
+    }
   </style>
 </head>
 
@@ -2009,10 +2079,8 @@
   <dialog id="modal" aria-label="Trình phát phim">
     <button class="close" id="close" aria-label="Đóng">×</button>
 
-    <button id="playerFull" class="player-full" type="button" aria-label="Bật hoặc tắt toàn màn hình"
-      title="Toàn màn hình">
-      ⛶
-    </button>
+    <button id="playerFull" class="player-full" type="button" aria-label="Toàn màn hình"
+      title="Toàn màn hình">⛶</button>
 
     <div class="tabs" id="tabs" role="tablist" aria-label="Chọn nội dung"></div>
     <div class="player" id="player"></div>
@@ -2093,6 +2161,91 @@
           await exitPlayerFullscreen();
         }
       });
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const modal = document.getElementById("modal");
+      const btn = document.getElementById("playerFull");
+
+      if (!modal || !btn) return;
+
+      const isNativeFullscreen = () =>
+        document.fullscreenElement === modal;
+
+      const isExpanded = () =>
+        isNativeFullscreen() ||
+        modal.classList.contains("rf-player-expanded");
+
+      function updateButton() {
+        const active = isExpanded();
+
+        btn.textContent = active ? "⤢" : "⛶";
+        btn.title = active
+          ? "Thoát toàn màn hình"
+          : "Toàn màn hình";
+
+        btn.setAttribute(
+          "aria-label",
+          btn.title
+        );
+      }
+
+      async function enterFullscreen() {
+        if (isExpanded()) return;
+
+        try {
+          if (typeof modal.requestFullscreen === "function") {
+            await modal.requestFullscreen();
+          } else {
+            modal.classList.add("rf-player-expanded");
+          }
+        } catch (error) {
+          // Trình duyệt không hỗ trợ thì dùng chế độ mở rộng CSS.
+          modal.classList.add("rf-player-expanded");
+        }
+
+        // Không khóa hướng màn hình, cho phép thiết bị tự xoay.
+        try {
+          screen.orientation?.unlock?.();
+        } catch (_) { }
+
+        updateButton();
+      }
+
+      async function exitFullscreen() {
+        try {
+          if (
+            isNativeFullscreen() &&
+            document.exitFullscreen
+          ) {
+            await document.exitFullscreen();
+          }
+        } catch (_) { }
+
+        modal.classList.remove("rf-player-expanded");
+        updateButton();
+      }
+
+      btn.addEventListener("click", () => {
+        if (isExpanded()) {
+          exitFullscreen();
+        } else {
+          enterFullscreen();
+        }
+      });
+
+      document.addEventListener(
+        "fullscreenchange",
+        updateButton
+      );
+
+      modal.addEventListener("close", () => {
+        if (isExpanded()) exitFullscreen();
+      });
+
+      updateButton();
     })();
   </script>
 
@@ -2279,9 +2432,7 @@
       $("#tabs").innerHTML =
         Object.entries(KINDS).map(([k, label]) =>
           `<button class="tab" role="tab" aria-selected="${k === kind}" data-tab="${k}">${label}</button>`
-        ).join("") +
-        `<button id="playerFull" class="player-full" type="button"
-    aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button>`;
+        ).join("");
       if (id) {
         $("#player").innerHTML = `<iframe id="rfYTPlayer" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="${esc(m.title)} – ${KINDS[kind]}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
       } else {

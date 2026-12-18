@@ -1897,68 +1897,52 @@
       cursor: pointer;
     }
 
-    /* ===== RAPFLIX PLAYER ROTATE ===== */
+    /* Nút xoay cạnh Teaser */
+    .player-rotate {
+      margin-left: 8px;
+      min-width: 42px;
+      padding: 0 14px;
+      color: var(--pink);
+      font-size: 21px;
+      flex-shrink: 0;
+    }
 
-    #modal.rf-player-landscape {
+    /* Xoay giao diện dự phòng khi trình duyệt không hỗ trợ */
+    #modal.rf-player-css-landscape {
       position: fixed;
-      inset: 0;
-      z-index: 99999;
-      width: 100vw;
-      height: 100dvh;
+      top: 50%;
+      left: 50%;
+      inset: auto;
+      width: 100dvh;
+      height: 100vw;
       max-width: none;
       max-height: none;
       margin: 0;
       padding: 0;
       border: 0;
       border-radius: 0;
+      transform: translate(-50%, -50%) rotate(90deg);
+      transform-origin: center;
       background: #000;
       overflow: auto;
     }
 
-    #modal.rf-player-landscape .player {
-      position: fixed;
-      inset: 50% auto auto 50%;
-      transform: translate(-50%, -50%);
-      width: min(100vw, calc(100dvh * 16 / 9));
-      aspect-ratio: 16 / 9;
-      height: auto;
-      max-width: none;
+    #modal.rf-player-css-landscape .player {
+      width: 100%;
+      height: calc(100% - 60px);
+      aspect-ratio: auto;
     }
 
-    #modal.rf-player-landscape .player iframe {
+    #modal.rf-player-css-landscape .player iframe {
       width: 100%;
       height: 100%;
     }
 
-    #modal.rf-player-landscape .info {
+    #modal.rf-player-css-landscape .info {
       display: none;
     }
 
-    #modal.rf-player-landscape .tabs {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100001;
-      padding-right: 55px;
-      background: #111;
-    }
-
-    #modal.rf-player-landscape #playerRotate {
-      position: fixed;
-      top: 8px;
-      right: 55px;
-      z-index: 100002;
-    }
-
-    #modal.rf-player-landscape .close {
-      position: fixed;
-      top: 8px;
-      right: 8px;
-      z-index: 100003;
-    }
-
-    #modal.rf-player-landscape::backdrop {
+    #modal.rf-player-css-landscape::backdrop {
       background: #000;
     }
 
@@ -2263,7 +2247,9 @@
 
   <script src="movies.js"
     onerror="document.body.innerHTML='<p style=&quot;padding:40px;font:16px sans-serif;color:#fff&quot;>Không tải được movies.js. Hãy tải file này lên cùng thư mục với index.html.</p>'"></script>
-  <script src="firebase-config.js"></script>
+  <script src="firebase-config.js">
+  </script>
+
   <script>
     // Danh sách phim nằm trong file movies.js (cùng thư mục với index.html).
 
@@ -2441,10 +2427,13 @@
 
     function showKind(kind) {
       const m = MOVIES[cur], id = kind === "full" ? m.yt : m[kind];
+
       $("#tabs").innerHTML =
         Object.entries(KINDS).map(([k, label]) =>
           `<button class="tab" role="tab" aria-selected="${k === kind}" data-tab="${k}">${label}</button>`
-        ).join("");
+        ).join("") +
+        `<button class="tab player-rotate" id="playerRotate" type="button" title="Xoay ngang" aria-label="Xoay ngang">↻</button>`;
+
       if (id) {
         $("#player").innerHTML = `<iframe id="rfYTPlayer" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="${esc(m.title)} – ${KINDS[kind]}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
       } else {
@@ -2469,7 +2458,40 @@
     modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
     $("#close").addEventListener("click", () => modal.close());
 
-    document.addEventListener("click", e => {
+    document.addEventListener("click", async e => {
+      const rotateBtn = e.target.closest("#playerRotate");
+      if (rotateBtn) {
+        const modal = $("#modal");
+        if (!modal.open) return;
+
+        const isRotated = modal.classList.contains("rf-player-landscape") ||
+          modal.classList.contains("rf-player-css-landscape");
+
+        if (isRotated) {
+          modal.classList.remove("rf-player-landscape", "rf-player-css-landscape");
+
+          try {
+            screen.orientation?.unlock?.();
+          } catch (e) { }
+
+          if (document.fullscreenElement) {
+            document.exitFullscreen().catch(() => { });
+          }
+        } else {
+          try {
+            if (!document.fullscreenElement) {
+              await modal.requestFullscreen();
+            }
+
+            await screen.orientation.lock("landscape");
+            modal.classList.add("rf-player-landscape");
+          } catch (e) {
+            modal.classList.add("rf-player-css-landscape");
+          }
+        }
+
+        return;
+      }
       const go = e.target.closest("[data-go]");
       if (go) { if (go.dataset.go === "lib") showLib(); else { resetSearch(); showHome(); } return; }
       const gn = e.target.closest("[data-genre]");

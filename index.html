@@ -1942,6 +1942,11 @@
       display: none;
     }
 
+    #modal.rf-player-landscape .tabs,
+    #modal.rf-player-css-landscape .tabs {
+      display: none !important;
+    }
+
     #modal.rf-player-css-landscape::backdrop {
       background: #000;
     }
@@ -2047,6 +2052,32 @@
       .privacy-feature-content {
         padding: 0 13px 13px;
       }
+    }
+
+    #playerRotate {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100010;
+      opacity: 1;
+      transition: opacity .25s;
+    }
+
+    #modal.controls-hidden #playerRotate,
+    #modal.controls-hidden .close {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #modal.controls-visible #playerRotate,
+    #modal.controls-visible .close {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #modal.rf-player-landscape .tabs,
+    #modal.rf-player-css-landscape .tabs {
+      display: none !important;
     }
   </style>
 </head>
@@ -2165,6 +2196,7 @@
 
     <div class="tabs" id="tabs" role="tablist" aria-label="Chọn nội dung"></div>
     <div class="player" id="player"></div>
+
     <div class="info">
       <h3 id="m-title"></h3>
       <div class="meta" id="m-meta"></div>
@@ -2174,76 +2206,6 @@
       <button class="btn soft save" id="save"></button>
     </div>
   </dialog>
-
-  <script>
-    (() => {
-      const modal = document.getElementById("modal");
-      const btn = document.getElementById("playerRotate");
-
-      if (!modal || !btn) return;
-
-      let landscape = false;
-
-      async function rotatePlayer() {
-        landscape = !landscape;
-        if (!modal.open) return;
-
-        if (landscape) {
-          // Mở toàn màn hình để trình duyệt cho phép khóa hướng.
-          try {
-            if (!document.fullscreenElement) {
-              await modal.requestFullscreen();
-            }
-          } catch (e) {
-            console.warn("Không thể mở toàn màn hình:", e);
-          }
-
-          // Yêu cầu xoay màn hình ngang trên thiết bị hỗ trợ.
-          try {
-            if (screen.orientation?.lock) {
-              await screen.orientation.lock("landscape");
-            }
-          } catch (e) {
-            console.warn("Thiết bị không hỗ trợ khóa hướng ngang:", e);
-          }
-
-          modal.classList.add("rf-player-landscape");
-          btn.textContent = "↻";
-          btn.title = "Trở về màn hình dọc";
-        } else {
-          modal.classList.remove("rf-player-landscape");
-
-          try {
-            screen.orientation?.unlock?.();
-          } catch (e) { }
-
-          try {
-            if (document.fullscreenElement) {
-              await document.exitFullscreen();
-            }
-          } catch (e) { }
-
-          btn.textContent = "↻";
-          btn.title = "Xoay ngang";
-        }
-      }
-
-      btn.addEventListener("click", rotatePlayer);
-
-      modal.addEventListener("close", () => {
-        landscape = false;
-        modal.classList.remove("rf-player-landscape");
-
-        try {
-          screen.orientation?.unlock?.();
-        } catch (e) { }
-
-        if (document.fullscreenElement) {
-          document.exitFullscreen().catch(() => { });
-        }
-      });
-    })();
-  </script>
 
   <script src="movies.js"
     onerror="document.body.innerHTML='<p style=&quot;padding:40px;font:16px sans-serif;color:#fff&quot;>Không tải được movies.js. Hãy tải file này lên cùng thư mục với index.html.</p>'"></script>
@@ -2431,8 +2393,7 @@
       $("#tabs").innerHTML =
         Object.entries(KINDS).map(([k, label]) =>
           `<button class="tab" role="tab" aria-selected="${k === kind}" data-tab="${k}">${label}</button>`
-        ).join("") +
-        `<button class="tab player-rotate" id="playerRotate" type="button" title="Xoay ngang" aria-label="Xoay ngang">↻</button>`;
+        ).join("");
 
       if (id) {
         $("#player").innerHTML = `<iframe id="rfYTPlayer" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="${esc(m.title)} – ${KINDS[kind]}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
@@ -2449,76 +2410,185 @@
       $("#m-meta").textContent = meta(m) + " · " + m.credit;
       $("#m-desc").textContent = m.desc;
       renderSave();
+      showPlayerControls();
       $("#modal").showModal();
       $("#close").focus();
     }
 
     const modal = $("#modal");
-    modal.addEventListener("close", () => { $("#player").innerHTML = ""; if (lastFocus) lastFocus.focus(); });
-    modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
+    let controlsTimer;
+
+    function showPlayerControls() {
+      clearTimeout(controlsTimer);
+
+      modal.classList.remove("controls-hidden");
+      modal.classList.add("controls-visible");
+
+      controlsTimer = setTimeout(() => {
+        modal.classList.remove("controls-visible");
+        modal.classList.add("controls-hidden");
+      }, 3000);
+    }
+
+    // Hiện lại nút khi chạm vùng phát
+    modal.addEventListener("pointerdown", e => {
+      if (e.target.closest("button")) return;
+      showPlayerControls();
+    });
+
+    // Xoay trình phát
+    $("#playerRotate").addEventListener("click", async e => {
+      e.stopPropagation();
+
+      const rotated =
+        modal.classList.contains("rf-player-landscape") ||
+        modal.classList.contains("rf-player-css-landscape");
+
+      if (rotated) {
+        modal.classList.remove(
+          "rf-player-landscape",
+          "rf-player-css-landscape"
+        );
+
+        try {
+          screen.orientation?.unlock?.();
+        } catch (e) { }
+
+        if (document.fullscreenElement) {
+          try {
+            await document.exitFullscreen();
+          } catch (e) { }
+        }
+      } else {
+        try {
+          if (!document.fullscreenElement) {
+            await modal.requestFullscreen();
+          }
+
+          await screen.orientation.lock("landscape");
+          modal.classList.add("rf-player-landscape");
+        } catch (e) {
+          modal.classList.add("rf-player-css-landscape");
+        }
+      }
+
+      showPlayerControls();
+    });
+
+    // Khi đóng trình phát
+    modal.addEventListener("close", () => {
+      clearTimeout(controlsTimer);
+
+      modal.classList.remove(
+        "controls-hidden",
+        "controls-visible",
+        "rf-player-landscape",
+        "rf-player-css-landscape"
+      );
+
+      try {
+        screen.orientation?.unlock?.();
+      } catch (e) { }
+
+      $("#player").innerHTML = "";
+
+      if (lastFocus) lastFocus.focus();
+    });
+
+    modal.addEventListener("click", e => {
+      if (e.target === modal) modal.close();
+    });
+
     $("#close").addEventListener("click", () => modal.close());
 
+    // Điều hướng toàn trang
     document.addEventListener("click", async e => {
-      const rotateBtn = e.target.closest("#playerRotate");
-      if (rotateBtn) {
-        const modal = $("#modal");
-        if (!modal.open) return;
-
-        const isRotated = modal.classList.contains("rf-player-landscape") ||
-          modal.classList.contains("rf-player-css-landscape");
-
-        if (isRotated) {
-          modal.classList.remove("rf-player-landscape", "rf-player-css-landscape");
-
-          try {
-            screen.orientation?.unlock?.();
-          } catch (e) { }
-
-          if (document.fullscreenElement) {
-            document.exitFullscreen().catch(() => { });
-          }
-        } else {
-          try {
-            if (!document.fullscreenElement) {
-              await modal.requestFullscreen();
-            }
-
-            await screen.orientation.lock("landscape");
-            modal.classList.add("rf-player-landscape");
-          } catch (e) {
-            modal.classList.add("rf-player-css-landscape");
-          }
+      const go = e.target.closest("[data-go]");
+      if (go) {
+        if (go.dataset.go === "lib") showLib();
+        else {
+          resetSearch();
+          showHome();
         }
-
         return;
       }
-      const go = e.target.closest("[data-go]");
-      if (go) { if (go.dataset.go === "lib") showLib(); else { resetSearch(); showHome(); } return; }
+
       const gn = e.target.closest("[data-genre]");
       if (gn) {
-        resetSearch(); document.activeElement.blur();
-        showList(`Thể loại: ${gn.dataset.genre}`, MOVIES.map((m, i) => i).filter(i => genresOf(MOVIES[i]).includes(gn.dataset.genre)), ""); scrollTo(0, 0); return;
+        resetSearch();
+        document.activeElement.blur();
+
+        showList(
+          `Thể loại: ${gn.dataset.genre}`,
+          MOVIES.map((m, i) => i).filter(i =>
+            genresOf(MOVIES[i]).includes(gn.dataset.genre)
+          ),
+          ""
+        );
+
+        scrollTo(0, 0);
+        return;
       }
+
       if (e.target.closest("#save")) {
         const k = movieKey(MOVIES[cur]);
         const a = getLib();
-        setLib(a.includes(k) ? a.filter(x => x !== k) : [...a, k]);
+
+        setLib(
+          a.includes(k)
+            ? a.filter(x => x !== k)
+            : [...a, k]
+        );
+
         return renderSave();
       }
-      const tab = e.target.closest("[data-tab]"); if (tab) return showKind(tab.dataset.tab);
+
+      const tab = e.target.closest("[data-tab]");
+      if (tab) return showKind(tab.dataset.tab);
+
       const ar = e.target.closest(".arrow");
-      if (ar) { const rail = ar.parentElement.querySelector(".rail"); return rail.scrollBy({ left: +ar.dataset.dir * rail.clientWidth * .85, behavior: "smooth" }); }
-      const c = e.target.closest("[data-i]"); if (c) openMovie(+c.dataset.i, c.dataset.k);
+      if (ar) {
+        const rail = ar.parentElement.querySelector(".rail");
+        return rail.scrollBy({
+          left: +ar.dataset.dir * rail.clientWidth * .85,
+          behavior: "smooth"
+        });
+      }
+
+      const c = e.target.closest("[data-i]");
+      if (c) openMovie(+c.dataset.i, c.dataset.k);
     });
 
-    const search = $("#search"), q = $("#q");
-    $("#sbtn").addEventListener("click", () => { search.classList.add("open"); q.focus(); });
-    $("#cap-search").addEventListener("click", () => { scrollTo(0, 0); search.classList.add("open"); q.focus(); });
-    q.addEventListener("input", () => renderResults(q.value));
-    q.addEventListener("blur", () => { if (!q.value) search.classList.remove("open"); });
-    addEventListener("scroll", () => $("#top").classList.toggle("solid", scrollY > 30), { passive: true });
+    const search = $("#search");
+    const q = $("#q");
 
-    renderBillboard(); renderRows(); renderGenreMenu();
+    $("#sbtn").addEventListener("click", () => {
+      search.classList.add("open");
+      q.focus();
+    });
+
+    $("#cap-search").addEventListener("click", () => {
+      scrollTo(0, 0);
+      search.classList.add("open");
+      q.focus();
+    });
+
+    q.addEventListener("input", () => renderResults(q.value));
+
+    q.addEventListener("blur", () => {
+      if (!q.value) search.classList.remove("open");
+    });
+
+    addEventListener(
+      "scroll",
+      () => $("#top").classList.toggle("solid", scrollY > 30),
+      { passive: true }
+    );
+
+    renderBillboard();
+    renderRows();
+    renderGenreMenu();
+
   </script>
 
   <script>

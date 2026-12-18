@@ -133,6 +133,90 @@
       outline-offset: 3px;
       border-radius: 6px;
     }
+
+    /* ===== PRIVACY FEATURES ===== */
+
+    .privacy-section {
+      margin: 28px 0;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .privacy-section h2 {
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+
+    .privacy-desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .privacy-feature-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .privacy-feature {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .025);
+      overflow: hidden;
+    }
+
+    .privacy-feature[open] {
+      border-color: var(--pink);
+      background: rgba(255, 183, 203, .04);
+    }
+
+    .privacy-feature summary {
+      padding: 14px 16px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .privacy-feature summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .privacy-feature summary::after {
+      content: "+";
+      color: var(--pink);
+      font-size: 20px;
+    }
+
+    .privacy-feature[open] summary::after {
+      content: "−";
+    }
+
+    .privacy-feature-content {
+      padding: 0 16px 14px;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .privacy-feature-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 600px) {
+      .privacy-section {
+        padding: 15px;
+      }
+
+      .privacy-section h2 {
+        font-size: 21px;
+      }
+    }
   </style>
 </head>
 
@@ -155,14 +239,84 @@
   </header>
 
   <main>
+
     <h1>Chính sách quyền riêng tư</h1>
-    <p class="updated">Cập nhật lần cuối: 13/12/2026</p>
+    <p class="updated">Cập nhật lần cuối: 18/12/2026</p>
 
     <div class="box">
       <p><b>Tóm tắt:</b> Rapflix sử dụng Google Firebase để quản lý tài khoản và đồng bộ dữ liệu giữa các thiết bị khi
         bạn đăng nhập. Nếu sử dụng Guest, dữ liệu hoạt động được lưu trong trình duyệt trên thiết bị hiện tại. Rapflix
         không hiển thị quảng cáo và không sử dụng Google Analytics.</p>
     </div>
+
+    <section class="privacy-section" id="privacy-features">
+      <h2>✦ Tính năng và khả năng tương thích</h2>
+      <p class="privacy-desc">
+        Thông tin về các tính năng của Rapflix, cách hoạt động
+        và khả năng tương thích trên các thiết bị.
+      </p>
+
+      <div class="privacy-feature-list">
+
+        <details class="privacy-feature">
+          <summary>🎬 Xem phim và trình phát video</summary>
+          <div class="privacy-feature-content">
+            <p>Rapflix hỗ trợ phát video thông qua các nguồn được tích hợp hoặc liên kết bên ngoài.</p>
+            <p>Chất lượng và khả năng phát phụ thuộc vào nguồn video, trình duyệt và kết nối Internet.</p>
+          </div>
+        </details>
+
+        <details class="privacy-feature">
+          <summary>↻ Xoay màn hình và xem ngang</summary>
+          <div class="privacy-feature-content">
+            <p>Rapflix hỗ trợ giao diện xem phim ngang trên các thiết bị tương thích.</p>
+            <p>Trên một số thiết bị sử dụng Safari như iPhone và iPad, người dùng có thể cần bật chế độ Tự động xoay màn
+              hình (Auto-Rotate).</p>
+            <p>Khả năng tự động khóa hướng màn hình phụ thuộc vào hệ điều hành và trình duyệt.</p>
+          </div>
+        </details>
+
+        <details class="privacy-feature">
+          <summary>◷ Lịch sử xem và tiến độ phát</summary>
+          <div class="privacy-feature-content">
+            <p>Rapflix có thể lưu lịch sử xem và vị trí phát gần nhất để hỗ trợ tiếp tục xem.</p>
+            <p>Dữ liệu có thể được lưu trên thiết bị hoặc đồng bộ với tài khoản tùy theo tính năng được hỗ trợ.</p>
+          </div>
+        </details>
+
+        <details class="privacy-feature">
+          <summary>♙ Tài khoản và dữ liệu người dùng</summary>
+          <div class="privacy-feature-content">
+            <p>Rapflix hỗ trợ đăng ký, đăng nhập và sử dụng các tính năng dành cho thành viên.</p>
+            <p>Một số dữ liệu tài khoản được xử lý thông qua dịch vụ Firebase.</p>
+          </div>
+        </details>
+
+        <details class="privacy-feature">
+          <summary>♡ Yêu thích và danh sách cá nhân</summary>
+          <div class="privacy-feature-content">
+            <p>Người dùng có thể sử dụng các chức năng yêu thích, danh sách phim và những tiện ích cá nhân khác.</p>
+          </div>
+        </details>
+
+        <details class="privacy-feature">
+          <summary>☷ Bình luận và kiểm duyệt</summary>
+          <div class="privacy-feature-content">
+            <p>Người dùng có thể bình luận, phản hồi và báo cáo nội dung theo các chức năng được cung cấp.</p>
+            <p>Nội dung có thể được quản trị viên kiểm tra và xử lý theo quy định của Rapflix.</p>
+          </div>
+        </details>
+
+        <details class="privacy-feature">
+          <summary>◈ Dịch vụ bên thứ ba</summary>
+          <div class="privacy-feature-content">
+            <p>Một số chức năng có thể sử dụng dịch vụ bên ngoài như YouTube và Firebase.</p>
+            <p>Các dịch vụ này có chính sách quyền riêng tư và điều khoản sử dụng riêng.</p>
+          </div>
+        </details>
+
+      </div>
+    </section>
 
     <h2>1. Dữ liệu chúng tôi lưu</h2>
     <p><b>Khi bạn tạo tài khoản</b>, những thông tin sau có thể được lưu trên Google Firebase Authentication và Cloud
@@ -281,17 +435,21 @@
 
     <p>Lưu ý: Nội dung đăng công khai trên GitHub Issues có thể được người khác xem. Không gửi mật khẩu, mã xác minh
       hoặc thông tin nhạy cảm tại đây.</p>
+
+    <div class="box">
+      <p><b>Lưu ý về xoay màn hình:</b> Tính năng xem phim ngang trên Rapflix phụ thuộc vào khả năng hỗ trợ của trình
+        duyệt và thiết bị.</p>
+      <p>Trên một số thiết bị sử dụng Safari (iPhone/iPad), người dùng có thể cần bật chế độ Tự động xoay màn hình
+        (Auto-Rotate) trong cài đặt thiết bị.</p>
+      <p>Rapflix không yêu cầu quyền truy cập đặc biệt vào cảm biến hoặc thu thập dữ liệu hướng xoay màn hình nhằm nhận
+        dạng người dùng.</p>
+    </div>
   </main>
 
   <footer>
     <a href="index.html">← Về trang chủ Rapflix</a>
     <p style="margin-top:12px">© 2026 Rapflix. All rights reserved.</p>
   </footer>
-
-  <script>
-    document.getElementById("host").textContent =
-      location.hostname || "trang này";
-  </script>
 </body>
 
 </html>

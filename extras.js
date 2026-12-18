@@ -39,6 +39,26 @@ a.btn.soft{text-decoration:none}
 .rep{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}
 .rep p{margin:4px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
 .rep .chip2{margin:2px 4px 2px 0;min-height:34px;height:34px}
+#modBody {
+  max-height: 65dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 4px;
+}
+
+#modSummary {
+  margin-bottom: 10px;
+}
+
+.rep .mod-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rep .mod-actions button {
+  min-height: 36px;
+}
 #modBtn{position:relative}
 dialog{margin:auto}                                   /* sửa lỗi: hộp thoại bị lệch trái trên màn hình rộng */
 /* ===== Chế độ sáng: đổi nền và chữ theo trang, giữ màu hồng, ảnh và video không bị đổi màu ===== */
@@ -822,33 +842,29 @@ cm.addEventListener("click", async e => {
 
   if (rp) {
     const c = (cm._all || []).find(x => x.id === rp.dataset.report);
+    if (!c) return say("Bình luận này không còn tồn tại.");
 
-    if (!c) return say("Bình luận không còn tồn tại.");
+    const u = RF.cu;
+    if (!u || !u.uid) return say("Bạn cần đăng nhập để báo cáo.");
 
     const reason = (
-      prompt("Lý do báo cáo (ví dụ: spam, quảng cáo, xúc phạm, spoil):", "Spam") || ""
+      prompt("Lý do báo cáo:", "Spam") || ""
     ).trim().slice(0, 100);
 
     if (!reason) return;
 
     try {
       const { S, db } = FB;
-      const u = RF.cu;
-
-      if (!u || !u.uid) {
-        return say("Bạn cần đăng nhập để báo cáo.");
-      }
-
       const reportRef = S.doc(db, "reports", c.id + "__" + u.uid);
-      const oldReport = await S.getDoc(reportRef);
 
-      if (oldReport.exists()) {
+      const old = await S.getDoc(reportRef);
+      if (old.exists()) {
         return say("Bạn đã báo cáo bình luận này rồi.");
       }
 
-      const b = S.writeBatch(db);
+      const batch = S.writeBatch(db);
 
-      b.set(reportRef, {
+      batch.set(reportRef, {
         movie: key,
         cid: c.id,
         uid: u.uid,
@@ -860,17 +876,17 @@ cm.addEventListener("click", async e => {
         status: "open"
       });
 
-      b.update(S.doc(colRef(key), c.id), {
+      batch.update(S.doc(colRef(key), c.id), {
         reports: S.increment(1)
       });
 
-      await b.commit();
+      await batch.commit();
 
       say("Đã gửi báo cáo. Cảm ơn bạn!");
       renderCmts();
 
     } catch (x) {
-      say(perm(x, "Không gửi được báo cáo. Có thể bình luận đã bị xóa hoặc bạn không có quyền.").message);
+      say(perm(x, "Không gửi được báo cáo.").message);
     }
 
     return;
@@ -878,30 +894,191 @@ cm.addEventListener("click", async e => {
 });
 
 
-// ----- Bảng kiểm duyệt cho admin -----
-document.body.insertAdjacentHTML("beforeend", '<dialog id="modDlg" aria-label="Kiểm duyệt"><button class="close" id="modX" aria-label="Đóng">×</button><h3>Báo cáo chờ xử lý</h3><div id="modBody"></div></dialog>');
+
+// ----- BẢNG KIỂM DUYỆT BÁO CÁO GỘP -----
+document.body.insertAdjacentHTML(
+  "beforeend",
+  '<dialog id="modDlg" aria-label="Kiểm duyệt">' +
+  '<button class="close" id="modX" aria-label="Đóng">×</button>' +
+  '<h3>Báo cáo chờ xử lý</h3>' +
+  '<div id="modSummary"></div>' +
+  '<div id="modBody"></div>' +
+  '</dialog>'
+);
+
+$x("#bell").closest(".bellwrap").insertAdjacentHTML(
+  "beforebegin",
+  '<button class="chip2" id="modBtn" type="button" hidden>Kiểm duyệt</button>'
+);
+
 $x("#modX").addEventListener("click", () => $x("#modDlg").close());
+
 async function drawMod() {
-  const body = $x("#modBody"); body.innerHTML = '<p class="note">Đang tải…</p>';
+  const body = $x("#modBody");
+  const summary = $x("#modSummary");
+
+  body.innerHTML = '<p class="note">Đang tải báo cáo...</p>';
+
   try {
-    if (!await ensureFB()) throw 0; const { S, db } = FB;
-    const snap = await S.getDocs(S.query(S.collection(db, "reports"), S.where("status", "==", "open"), S.limit(100)));
-    const R = snap.docs.map(d => ({ id: d.id, ...d.data(), at: ms(d.data().at) })).sort((a, b) => a.at - b.at);
-    body.innerHTML = R.length ? R.map(r => {
-      const i = idxOf(r.movie); return '<div class="rep" data-rid="' + esc(r.id) + '"><b>' + esc(i >= 0 ? MOVIES[i].title : r.movie) + "</b> · lý do: " + esc(r.reason) + " · " + ago(r.at) + "<p>“" + esc(r.text) + "” — " + esc(r.cname) + "</p>"
-        + '<button class="chip2" data-m="del">Xóa bình luận</button><button class="chip2" data-m="ban">Xóa + cấm người này</button><button class="chip2" data-m="ok">Bỏ qua (bình luận ổn)</button></div>';
-    }).join("") : '<p class="note">Không có báo cáo nào. 🎉</p>';
+    if (!await ensureFB()) throw new Error("Firebase chưa sẵn sàng");
+
+    const { S, db } = FB;
+
+    const snap = await S.getDocs(
+      S.query(
+        S.collection(db, "reports"),
+        S.where("status", "==", "open"),
+        S.limit(200)
+      )
+    );
+
+    const reports = snap.docs.map(d => ({
+      id: d.id,
+      ...d.data(),
+      at: ms(d.data().at)
+    }));
+
+    // Gom các báo cáo cùng một bình luận thành một hồ sơ
+    const grouped = new Map();
+
+    reports.forEach(r => {
+      const key = r.movie + "__" + r.cid;
+
+      if (!grouped.has(key)) {
+        grouped.set(key, {
+          key,
+          movie: r.movie,
+          cid: r.cid,
+          tuid: r.tuid,
+          cname: r.cname,
+          text: r.text,
+          reports: [],
+          at: r.at
+        });
+      }
+
+      grouped.get(key).reports.push(r);
+    });
+
+    const R = [...grouped.values()].sort(
+      (a, b) => b.at - a.at
+    );
+
+    summary.innerHTML =
+      '<p class="note">Có ' + reports.length +
+      ' lượt báo cáo trong ' + R.length +
+      ' hồ sơ cần xử lý.</p>';
+
+    body.innerHTML = R.length
+      ? R.map(r => {
+        const i = idxOf(r.movie);
+        const title = i >= 0 ? MOVIES[i].title : r.movie;
+        const reasons = [...new Set(
+          r.reports.map(x => x.reason).filter(Boolean)
+        )];
+
+        return `
+            <div class="rep" data-rid="${esc(r.key)}">
+              <b>${esc(title)}</b>
+              <span class="flag">
+                ⚑ ${r.reports.length} lượt báo cáo
+              </span>
+
+              <p><b>Bình luận:</b> “${esc(r.text || "")}”</p>
+              <p><b>Người đăng:</b> ${esc(r.cname || "Không rõ")}</p>
+              <p><b>Lý do:</b> ${reasons.map(esc).join(" · ")}</p>
+              <p class="meta">${ago(r.at)}</p>
+
+              <div class="mod-actions">
+                <button class="chip2" data-m="del">
+                  Xóa bình luận
+                </button>
+                <button class="chip2" data-m="ban">
+                  Xóa + cấm người đăng
+                </button>
+                <button class="chip2" data-m="ok">
+                  Bỏ qua
+                </button>
+              </div>
+            </div>
+          `;
+      }).join("")
+      : '<p class="note">Không có báo cáo nào. 🎉</p>';
+
     body._R = R;
-  } catch (e) { body.innerHTML = '<p class="note">Không tải được báo cáo (cần đăng nhập bằng Gmail admin đã xác minh).</p>'; }
+
+  } catch (e) {
+    console.warn("Tải báo cáo thất bại:", e);
+    body.innerHTML =
+      '<p class="note">Không tải được báo cáo. Hãy kiểm tra quyền admin và Firestore.</p>';
+    summary.innerHTML = "";
+  }
 }
+
+$x("#modBtn").addEventListener("click", () => {
+  $x("#modDlg").showModal();
+  drawMod();
+});
+
 $x("#modBody").addEventListener("click", async e => {
-  const b = e.target.closest("[data-m]"); if (!b) return; const rid = b.closest(".rep").dataset.rid, r = $x("#modBody")._R.find(x => x.id === rid), { S, db } = FB;
+  const b = e.target.closest("[data-m]");
+  if (!b) return;
+
+  const card = b.closest(".rep");
+  const group = $x("#modBody")._R.find(
+    x => x.key === card.dataset.rid
+  );
+
+  if (!group) return;
+
+  const action = b.dataset.m;
+  const { S, db } = FB;
+
+  b.disabled = true;
+
   try {
-    const cref = S.doc(S.collection(db, "movies", enc(r.movie), "comments"), r.cid);
-    if (b.dataset.m === "ok") await S.updateDoc(cref, { reports: 0 }).catch(() => { });
-    else { await S.deleteDoc(cref); if (b.dataset.m === "ban") await S.setDoc(S.doc(db, "banned", r.tuid), { at: S.serverTimestamp(), by: RF.cu.uid }); }
-    await S.updateDoc(S.doc(db, "reports", rid), { status: b.dataset.m === "ok" ? "dismissed" : "removed" }); drawMod();
-  } catch (x) { $x("#modBody").insertAdjacentHTML("afterbegin", '<p class="note">Có lỗi: ' + esc(x.code || "") + "</p>"); }
+    const batch = S.writeBatch(db);
+
+    const cref = S.doc(
+      S.collection(db, "movies", enc(group.movie), "comments"),
+      group.cid
+    );
+
+    if (action === "ok") {
+      batch.update(cref, { reports: 0 });
+    } else {
+      batch.delete(cref);
+
+      if (action === "ban" && group.tuid) {
+        batch.set(
+          S.doc(db, "banned", group.tuid),
+          {
+            at: S.serverTimestamp(),
+            by: RF.cu.uid
+          }
+        );
+      }
+    }
+
+    // Đóng toàn bộ báo cáo thuộc cùng bình luận
+    group.reports.forEach(r => {
+      batch.update(
+        S.doc(db, "reports", r.id),
+        {
+          status: action === "ok" ? "dismissed" : "removed",
+          reviewedAt: S.serverTimestamp()
+        }
+      );
+    });
+
+    await batch.commit();
+    await drawMod();
+
+  } catch (x) {
+    console.warn("Xử lý báo cáo thất bại:", x);
+    b.disabled = false;
+    alert("Không xử lý được báo cáo. Hãy kiểm tra quyền Firestore.");
+  }
 });
 
 // ---------- Cầu nối với index.html ----------

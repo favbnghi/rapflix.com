@@ -182,39 +182,32 @@ function logPlay() {
   }
 
   RF.save(d);
-
-  // Hiển thị lịch sử xem
-  function showHist() {
-    if (!RF) return;
-
-    resetSearch();
-
-    const d = RF.data();
-    const hist = Array.isArray(d.hist) ? d.hist : [];
-
-    // Sắp xếp mới nhất trước, loại phim không còn trong danh sách.
-    const keys = [
-      ...new Set(
-        hist
-          .slice()
-          .sort((a, b) => Number(b.at || 0) - Number(a.at || 0))
-          .map(x => x.k)
-          .filter(k => idxOf(k) >= 0)
-      )
-    ];
-
-    const indexes = keys.map(k => idxOf(k));
-
-    showList(
-      "Lịch sử xem",
-      indexes,
-      "Bạn chưa xem phim nào."
-    );
-
-    libTabs("hist");
-    scrollTo(0, 0);
-  }
 }
+
+function showHist() {
+  if (!RF) return;
+
+  resetSearch();
+
+  const d = RF.data();
+  const hist = Array.isArray(d.hist) ? d.hist : [];
+
+  const keys = [
+    ...new Set(
+      hist.slice()
+        .sort((a, b) => Number(b.at || 0) - Number(a.at || 0))
+        .map(x => x.k)
+        .filter(k => idxOf(k) >= 0)
+    )
+  ];
+
+  const indexes = keys.map(k => idxOf(k));
+
+  showList("Lịch sử xem", indexes, "Bạn chưa xem phim nào.");
+  libTabs("hist");
+  scrollTo(0, 0);
+}
+
 // ---------- GHI NHẬN THỜI GIAN XEM ----------
 let rfPlayStarted = 0;
 let rfPlayKey = "";

@@ -11,6 +11,7 @@ const $x = s => document.querySelector(s);
 
 // ---------- CSS ----------
 document.head.insertAdjacentHTML("beforeend", `<style id="rf-x">
+#r-grid>.empty,#r-grid>.note{grid-column:1/-1}
 .vi{display:block;font:italic 12px/1.3 var(--body);color:#ffd6e0}
 .card{align-self:start}
 .ctitle{padding:8px 2px 0}
@@ -1287,7 +1288,8 @@ async function drawBroken() {
     const snap = await S.getDocs(S.query(S.collection(db, "broken"), S.limit(300))), g = {};
     snap.docs.forEach(d => { const v = d.data(), k = v.movie + "|" + v.kind; (g[k] = g[k] || { movie: v.movie, kind: v.kind, ids: [] }).ids.push(d.id); });
     const L = Object.values(g).sort((a, b) => b.ids.length - a.ids.length);
-    body.insertAdjacentHTML("beforeend", '<h3 style="margin-top:18px">Video báo lỗi</h3>' + (L.length ? L.map(x => { const i = idxOf(x.movie); return '<div class="rep" data-bids="' + esc(x.ids.join(",")) + '"><b>' + esc(i >= 0 ? MOVIES[i].title : x.movie) + "</b> · " + KN[x.kind] + " · " + x.ids.length + ' người báo <button class="chip2" data-bfix>Đã xử lý</button></div>'; }).join("") : '<p class="note">Chưa có báo lỗi video.</p>'));
+    body.querySelector("#brokenBox")?.remove();
+    body.insertAdjacentHTML("beforeend", '<div id="brokenBox"><h3 style="margin-top:18px">Video báo lỗi</h3>' + (L.length ? L.map(x => { const i = idxOf(x.movie); return '<div class="rep" data-bids="' + esc(x.ids.join(",")) + '"><b>' + esc(i >= 0 ? MOVIES[i].title : x.movie) + "</b> · " + KN[x.kind] + " · " + x.ids.length + ' người báo <button class="chip2" data-bfix>Đã xử lý</button></div>'; }).join("") : '<p class="note">Chưa có báo lỗi video.</p>') + '</div>');
   } catch { }
 }
 const _dm = drawMod; drawMod = async function () { await _dm(); await drawBroken(); };
@@ -1673,6 +1675,7 @@ $x("#r-tools").addEventListener("click", e => {
   if (tab === "submit" || tab === "review") return;
 
   e.preventDefault();
+  e.stopPropagation();
   showLib(tab);
 });
 

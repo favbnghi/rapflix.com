@@ -2132,7 +2132,8 @@
       const eps = m.totalEps || (m.episodes || []).length;
       $("#m-meta").innerHTML = [
         ["Năm", m.year],
-        eps ? ["Số tập", eps + " tập"] : ["Thời lượng", m.runtime || (m.min ? m.min + " phút" : "")],
+        ["Số tập", eps ? eps + " tập" : ""],
+        ["Thời lượng", (!/^0\b/.test(m.runtime || "") && m.runtime) || (m.min ? m.min + " phút" + (eps ? " (tổng các tập)" : "") : "")],
         ["Thể loại", m.genre],
         ["Bản quyền", m.credit]
       ].filter(x => x[1]).map(([k, v]) => `<div><b>${k}:</b> ${esc(String(v))}</div>`).join("");

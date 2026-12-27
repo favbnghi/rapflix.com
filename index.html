@@ -2528,18 +2528,23 @@
 
       // ---- thông báo phim mới
       const isNew = m => m.year >= NOW || (m.added && Date.now() - new Date(m.added) < 2592e6);
+      // Phim đã bấm "Đã nhận" được lưu theo tài khoản (đăng nhập máy khác vẫn nhớ)
+      const seenNotif = () => [...(data().notif || []), ...LS.get("rf_n_" + uid(), [])];
       function renderBell() {
-        const seen = LS.get("rf_n_" + uid(), []), list = MOVIES.map((m, i) => i).filter(i => isNew(MOVIES[i]));
-        const unread = list.filter(i => !seen.includes(movieKey(MOVIES[i]))).length;
-        $("#bdot").hidden = !unread; $("#bdot").textContent = unread;
+        const seen = seenNotif(), list = MOVIES.map((m, i) => i).filter(i => isNew(MOVIES[i]) && !seen.includes(movieKey(MOVIES[i])));
+        $("#bdot").hidden = !list.length; $("#bdot").textContent = list.length;
         $("#bellP").innerHTML = `<h4>Phim mới ra</h4>` + (list.length ? list.map(i => {
           const m = MOVIES[i], id = m.yt || m.trailer;
-          return `<button data-i="${i}" data-k="${m.yt ? "full" : "trailer"}">${id ? `<img src="${hq(id)}" alt="" onerror="this.remove()">` : ""}<span><b>${esc(m.title)}</b><br><span class="meta">${m.year}</span> ${seen.includes(movieKey(m)) ? "" : '<span class="new">Mới</span>'}</span></button>`;
-        }).join("") : '<p class="note">Chưa có phim mới.</p>');
+          return `<button data-i="${i}" data-k="${m.yt ? "full" : "trailer"}">${id ? `<img src="${hq(id)}" alt="" onerror="this.remove()">` : ""}<span><b>${esc(m.title)}</b><br><span class="meta">${m.year}</span> <span class="new">Mới</span></span></button>`;
+        }).join("") + '<button type="button" class="chip2" id="bellOk">✓ Đã nhận thông báo</button>' : '<p class="note">Không có thông báo mới.</p>');
       }
-      $("#bell").addEventListener("click", () => {
-        const p = $("#bellP"); p.hidden = !p.hidden;
-        if (!p.hidden) { LS.set("rf_n_" + uid(), MOVIES.filter(isNew).map(movieKey)); $("#bdot").hidden = true; }
+      $("#bell").addEventListener("click", () => { const p = $("#bellP"); p.hidden = !p.hidden; });
+      $("#bellP").addEventListener("click", e => {
+        if (!e.target.closest("#bellOk")) return;
+        e.stopPropagation();
+        const d = data();
+        d.notif = [...new Set([...seenNotif(), ...MOVIES.filter(isNew).map(movieKey)])];
+        save(d); renderBell();
       });
       document.addEventListener("click", e => { if (!e.target.closest(".bellwrap")) $("#bellP").hidden = true; else if (e.target.closest("#bellP [data-i]")) $("#bellP").hidden = true; });
 

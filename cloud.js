@@ -248,7 +248,7 @@ const fail = e => {
           await S.setDoc(
             uref(u),
             { data },
-            { merge: true }
+            { mergeFields: ["data"] }
           );
         } catch (e) {
           console.error("Lỗi lưu dữ liệu:", e);

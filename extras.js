@@ -680,6 +680,29 @@ showLib = function (tab = "fav") {
 };
 
 
+// ---------- Trang "Danh sách" trong Thư Viện ----------
+let activeList = null;
+function showLists() {
+  resetSearch();
+  const L = RF.data().lists || [];
+  const l = L.find(x => x.id === activeList) || L[0];
+  activeList = l ? l.id : null;
+  showList("Danh sách của tôi", [], "");
+  libTabs("lists");
+
+  const bar = L.map(x => '<button type="button" class="chip2' + (x === l ? " on" : "") + '" data-lopen="' + x.id + '">' + esc(x.name) + " (" + x.items.length + ")</button>").join("")
+    + '<button type="button" class="chip2" id="newList">＋ Tạo danh sách</button>'
+    + (l ? '<button type="button" class="chip2" id="renList">Đổi tên</button><button type="button" class="chip2" id="delList">Xóa danh sách</button>' : "");
+
+  const cards = l ? l.items.filter(k => idxOf(k) >= 0).map(k =>
+    '<div class="lwrap">' + cardHTML(idxOf(k), "full") + '<button type="button" class="linkbtn" data-lrm="' + esc(k) + '">Bỏ khỏi danh sách</button></div>'
+  ).join("") : "";
+
+  $x("#r-grid").innerHTML = '<div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px">' + bar + "</div>"
+    + (cards || '<p class="empty" style="grid-column:1/-1">' + (l ? "Danh sách này chưa có phim. Mở một phim rồi bấm ＋ Danh sách." : "Bạn chưa có danh sách nào.") + "</p>");
+  scrollTo(0, 0);
+}
+
 // ---------- 7. Danh sách phim riêng + nút Tải về trong cửa sổ phát ----------
 const act = document.createElement("div"); act.className = "actions";
 $x("#save").before(act); act.append($x("#save"));

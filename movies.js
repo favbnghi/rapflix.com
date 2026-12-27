@@ -83,7 +83,7 @@ const MOVIES = [
     credit: "“Burnout” © Escena - Escuela de Animación y Artes creativas."
   },
   {
-    trailer: "wl7uj7n7DoY", title: "The Body", totalEps: 8, year: 2026, runtime: "0 phút/tập", type: "bo", genre: "Kinh dị, Chính kịch, Tâm lý",
+    trailer: "wl7uj7n7DoY", title: "The Body", totalEps: 8, year: 2026, runtime: "46-60 phút/tập", type: "bo", genre: "Kinh dị, Chính kịch, Tâm lý",
     desc: "Vào đêm Halloween năm 2004, một nhóm nữ sinh trường Công giáo tổ chức một bữa tiệc tại một tu viện bỏ hoang , uống thuốc lắc và thực hiện một nghi lễ giả thờ Satan, trong đó họ đùa cợt đề nghị hiến tế một trong những bạn cùng lớp làm vật hi sinh trinh nữ để giúp đội nhảy của họ giành được giải thưởng trong một cuộc thi. Sau khi cô gái rơi vào trạng thái hôn mê, những người khác bắt đầu trải nghiệm những gì họ tin là những ảo ảnh tiên tri về cô ấy, gây ra chứng cuồng loạn hàng loạt lan rộng khắp trường học và cộng đồng của họ.",
     credit: "“The Body” © Netflix."
   },
@@ -163,7 +163,7 @@ const MOVIES = [
     credit: "“Caminandes 2: Gran Dillama” © Blender Foundation, studio.blender.org, CC BY 3.0"
   },
   {
-    trailer: "jotnnMcKTBU", teaser: "A0niUtf-pXU", title: "Tantara", totalEps: 22, year: 2026, runtime: "0 phút/tập", genre: "Cổ trang, Chính kịch, Âm nhạc",
+    trailer: "jotnnMcKTBU", teaser: "A0niUtf-pXU", title: "Tantara", totalEps: 22, year: 2026, runtime: "50 phút/tập", genre: "Cổ trang, Chính kịch, Âm nhạc",
     desc: "Lấy bối cảnh ngành giải trí Hàn Quốc từ những năm 1960 đến 1980, câu chuyện kể về Min-ja, một phụ nữ theo đuổi sự nghiệp âm nhạc sau khi lớn lên trong nghèo khó. Cô được người bạn thời thơ ấu Dong-gu đồng hành, cùng bước chân vào ngành công nghiệp giải trí và vượt qua những biến động của thời đại. Sự nghiệp của họ gắn liền với Gil-yeo, một nhà soạn nhạc nổi tiếng với việc phát hiện ra nhiều nghệ sĩ thành công, và Min-hui, một người quen thời thơ ấu theo đuổi con đường riêng trong ngành. Câu chuyện cũng có sự xuất hiện của mẹ Min-hui, Yang-ja, người cố gắng trở thành ca sĩ trong khi phải đối mặt với những khó khăn về tài chính và xã hội của thời kỳ đó.",
     credit: "“Tantara” © Netflix."
   },
@@ -175,7 +175,7 @@ const MOVIES = [
   {
     trailer: "AGh-CwbKMlM", title: "Perfect Crown", totalEps: 12, year: 2026, runtime: "72-73 phút/tập", genre: "Hài hước, Lãng mạn, Hài lãng mạn",
     desc: "Lấy bối cảnh một chế độ quân chủ lập hiến thế kỷ 21 , Seong Hui-ju là một người thừa kế giàu có của một tập đoàn chaebol, người tìm cách vượt qua sự kỳ thị xã hội về thân phận thường dân, chưa kết hôn của mình bằng cách đề nghị một hợp đồng hôn nhân với Đại hoàng tử I-an. Trong khi I-an phải đối mặt với áp lực chính trị từ Thái hậu Yoon Yi-rang để kết hôn và dập tắt những tin đồn về tham vọng lên ngôi của mình, cuộc hôn nhân của anh với Hui-ju vấp phải sự phản đối dữ dội từ hoàng gia, Thủ tướng Min Jeong-woo và công chúng hoài nghi. Khi cặp đôi phải vượt qua những nghi thức cung đình cứng nhắc và những lời đe dọa về thể chất nhắm vào Hui-ju, liên minh giao dịch của họ dần dần biến thành một mối tình lãng mạn thực sự, tập trung vào cuộc đấu tranh chung của họ để phá bỏ các hệ thống phân cấp xã hội và bảo vệ lẫn nhau khỏi những ràng buộc của thể chế.",
-    credit: "“Perfect Crown” © Netflix."
+    credit: "“Perfect Crown” © Disney+ / MBC TV."
   },
   {
     trailer: "hXGozmNBwt4", teaser: "IwS0d1KPgy8", title: "The Ancestral Home", year: 2025, min: 117, genre: "Hài hước, Tâm linh, Chính kịch",
@@ -331,7 +331,7 @@ const MOVIES = [
     credit: "“King the Land” © Netflix."
   },
   {
-    trailer: "lDkEsU4YSNs", title: "The Uncanny Counter", totalEps: 16, year: 2020, runtime: "70 phút/tập", genre: "Kỳ ảo, Huyền bí, Giật gân",
+    trailer: "rI55SRM6uhs", title: "The Uncanny Counter", totalEps: 16, year: 2020, runtime: "70 phút/tập", genre: "Kỳ ảo, Huyền bí, Giật gân",
     desc: "Tại một thành phố hư cấu Jungjin, một nhóm người săn quỷ được gọi “Bộ đếm”, họ làm nhiệm vụ tìm kiếm và trục xuất những linh hồn ác quỷ thoát khỏi thế giới bên kia để có được sự bất tử. Những linh hồn ác quỷ tìm kiếm và chiếm hữu vật chủ của mình là những người địa phương, những tên sát nhân hoặc những người bạo lực muốn giết người, khuyến khích vật chủ giết người và hấp thụ linh hồn của nạn nhân. Những người có thể tham gia hội săn quỷ là những người đã từng hôn mê, họ đứng giữa ranh giới sự sống và cái chết, họ liên kết với linh hồn cộng sự từ Yung, chiếm hữu và mang lại cho họ cơ thể và ý thức hoàn toàn khỏe mạnh cùng với sức mạnh siêu phàm và khả năng siêu nhiên. Ba thành viên của nhóm “Bộ đếm” là Ga Mo-tak (Yoo Jun-sang), Do Ha-na (Kim Se-jeong) và Chu Mae-ok (Yeom Hye-ran). Họ cùng nhau làm việc tại quán Mì Của Chị, và cũng là nơi ẩn náu của họ.",
     credit: "“The Uncanny Counter” © OCN."
   },
@@ -356,7 +356,7 @@ const MOVIES = [
     credit: "“My Liberation Notes” © Netflix."
   },
   {
-    trailer: "EeSN1zRTp84", title: "The Parades", totalEps: 16, year: 2024, min: 132, genre: "Chính kịch, Kỳ ảo, Tâm lý, Lãng mạn",
+    trailer: "EeSN1zRTp84", title: "The Parades", year: 2024, min: 132, genre: "Chính kịch, Kỳ ảo, Tâm lý, Lãng mạn",
     desc: "Người mẹ đơn thân Minako tỉnh dậy trên bãi biển hoang tàn sau một trận động đất lớn và điên cuồng đi tìm cậu con trai thất lạc của mình.",
     credit: "“The Parades” © Netflix."
   },
@@ -600,7 +600,7 @@ const MOVIES = [
     credit: "“Blacklist” © GMMTV / GMM 25."
   },
   {
-    trailer: "VJTDTI_Tol8", title: "Payback", year: 2026, runtime: "43 phút/tập", genre: "Chính kịch, Lãng mạn, Báo thủ",
+    trailer: "VJTDTI_Tol8", title: "Payback", year: 2026, runtime: "43 phút/tập", genre: "Chính kịch, Lãng mạn, Báo th",
     desc: "Chuyển thể từ webtoon nổi tiếng cùng tên của Hàn Quốc, kể về Sun – chàng trai giao hàng mang quá khứ đau thương quyết định dấn thân vào showbiz để trả thù người yêu cũ đã phản bội mình. Tại công ty giải trí, anh gặp gỡ và nảy sinh mối quan hệ phức tạp với vị giám đốc quyền lực Jay.",
     credit: "“Payback” © iQIYI."
   },
@@ -698,6 +698,92 @@ const MOVIES = [
     desc: "Ở kiếp trước, Vân Sơ vốn là tiểu thư xuất thân từ gia đình quyền quý nhưng lại chấp nhận hạ mình gả cho một người đàn ông xuất thân hàn môn. Cô hết lòng vun vén, che chở nhà phu quân trước mọi sóng gió, nhưng đổi lại là sự phản bội, bị đầu độc và thảm kịch cả gia tộc bị tàn sát đẫm máu. Cô thề rằng nếu có kiếp sau, chắc chắn sẽ khiến những kẻ phản bội chịu nỗi đau gấp trăm lần. Cô cố gắng hết sức thoát khỏi vòng lặp số phận vô tận, tái sinh trở lại, dùng sự dịu dàng làm lưỡi kiếm, dùng sự lạnh lùng làm lá chắn, từng bước tính kế, âm thầm khuấy đảo sóng gió chốn triều đình. Cô muốn những kẻ đã lừa dối mình phải trả giá bằng máu, đồng thời giành lại quyền làm chủ số phận, sống một cuộc đời thực sự thuộc về mình giữa thời loạn thế.",
     credit: "“Yunchu's Vengeance” © iQIYI."
   },
+  {
+    trailer: "UCTSqqHeMHw", teaser: "9fJAmDxhD4M", title: "Mousetrap", year: 2026, totalEps: 10, runtime: "49-64 phút", genre: "Bí ẩn, Giật gân",
+    desc: "Je Moon-Jae, một tiểu thuyết gia từng có một thành công lớn nhiều năm trước, đã không rời khỏi căn hộ của mình kể từ khi bị chấn thương tâm lý do mẹ anh lái xe lao xuống biển, khiến cả mẹ và cha anh thiệt mạng. Mắc chứng sợ không gian rộng và phải dùng thuốc, Moon-Jae bằng lòng để người bạn thời đại học Son Su-Hyun quản lý toàn bộ cuộc sống của mình: tài khoản ngân hàng, đơn thuốc, thậm chí cả giấy tờ nhà đất. Mọi chuyện đổ bể vào ngày dấu vân tay của anh không còn mở khóa được điện thoại nữa. Chỉ vài giờ sau, anh phát hiện ra căn hộ của mình đã bị bán mất, giấy tờ tùy thân của anh đã được người khác đăng ký lại một cách lặng lẽ hai tháng trước, và một tay môi giới bạo lực tên Noja, người tin rằng Moon-jae đã biến mất cùng số tiền hắn biển thủ ba năm trước, đang truy lùng anh. Bị dồn vào đường cùng trong một con hẻm, Moon-jae đối mặt với lý do của tất cả mọi chuyện: một người đàn ông mang khuôn mặt giống hệt anh.",
+    credit: "“Mousetrap” © Netflix."
+  },
+  {
+    trailer: "D6gwMcL9OVM", teaser: "D0kt6A8ZaKI", title: "The Art of Sarah", year: 2026, totalEps: 8, runtime: "39-51 phút", genre: "Bí ẩn, Giật gân",
+    desc: "Sarah Kim, một người phụ nữ đã tạo dựng một danh tính giả dựa trên sự giàu có, địa vị xã hội, và cuộc sống của cô bị đảo lộn khi một thi thể được cho là của cô được tìm thấy trong cống ngầm bên dưới một khu phố thượng lưu ở Seoul. Thám tử Park Mu-Gyeong điều tra vụ án và phát hiện ra rằng Sarah không có bất kỳ giấy tờ tùy thân rõ ràng nào, dẫn đến việc anh ta phát hiện ra những điểm bất nhất trong lý lịch của cô và bằng chứng cho thấy cô đã sống dưới nhiều danh tính khác nhau. Khi cuộc điều tra tiến triển, cuộc sống giả tạo của Sarah bắt đầu sụp đổ, hé lộ hậu quả của sự lừa dối lâu dài và đặt ra những câu hỏi về danh tính, sự thật và khả năng tự tạo dựng bản thân.",
+    credit: "“The Art of Sarah” © Netflix."
+  },
+  {
+    trailer: "Wndx_3B0lgc", teaser: "I1UxljDVUzk", title: "Our Sticky Love", year: 2026, totalEps: 12, runtime: "51-67 phút", genre: "Lãng mạn, Hài hước, Hài lãng mạn",
+    desc: "Trong khi truy tìm một băng đảng tội phạm Hàn Quốc do một ông trùm quyền lực cầm đầu, nữ công tố viên Go Eun-sae vướng vào một sự cố khiến cô bị mất trí nhớ ngược dòng . Sau đó, cô gặp Jang Tae-ha, một cựu vô địch quyền anh trẻ tuổi nay đã trở thành thành viên băng đảng và đang làm huấn luyện viên ở một thị trấn nhỏ. Tae-ha nhận ra Eun-sae là mối tình đầu của mình, nhưng vì cô không nhớ gì về quá khứ, anh ta giả vờ là bạn trai của cô để bảo vệ cô, dẫn đến việc cả hai chuyển đến sống chung.",
+    credit: "“Our Sticky Love” © Netflix."
+  },
+  {
+    trailer: "tPAHynPDHbo", title: "My Royal Nemesis", year: 2026, totalEps: 14, runtime: "70 phút", genre: "Lãng mạn, Giả tưởng, Hài lãng mạn",
+    desc: "Trong thời Joseon , Kang Dan-shim vươn lên từ xuất thân thấp kém để trở thành phi tần hạng nhất nhờ mưu mẹo chính trị. Bà nổi tiếng là một nhân vật tai tiếng trong triều đình. Thầm yêu Thái tử Cheongheon (Yi Hyeon), em trai của vua Anjong (Yi Jae), Dan-shim dính líu vào cuộc thanh trừng các đối thủ chính trị của Anjong. Vào năm thứ sáu triều đại của Anjong, nhà vua ra lệnh xử tử bà bằng thuốc độc, sayak.  Khi bà qua đời, một nghi lễ của thầy cúng trùng hợp với hiện tượng băng giá giữa mùa hè và nhật thực toàn phần.",
+    credit: "“My Royal Nemesis” © Netflix / SBS TV."
+  },
+  {
+    trailer: "2W9wOtwEWE8", title: "We Are All Trying Here", year: 2026, totalEps: 12, runtime: "70 phút", genre: "Hài kịch đen, Đời thường, Tâm lý, Bi kịch",
+    desc: "“Group of Eight” là một nhóm bạn làm phim quen nhau từ thời sinh viên năm nhất và năm cuối trong câu lạc bộ điện ảnh của trường đại học. Từ đó, họ đã xây dựng được sự nghiệp thành công trong ngành – tất cả trừ Hwang Dong-man. Một đạo diễn đầy tham vọng nhưng đã hai mươi năm chưa ra mắt phim nào. Để che giấu điều đó, anh ta thường xuyên lấn át mọi người trong các cuộc trò chuyện và đưa ra những lời chỉ trích gay gắt. Anh ta cố gắng đóng vai trò người hướng dẫn, nhưng những lời nói liên tục của anh ta khiến mọi người mệt mỏi. Hành vi này khiến bạn bè anh ta cảm thấy thất vọng. Mặc dù Hwang đang vật lộn với cảm giác thất bại của chính mình, bạn bè anh vẫn tiếp tục ủng hộ anh.",
+    credit: "“We Are All Trying Here” © Netflix / JTBC."
+  },
+  {
+    trailer: "tNZG1aLBATY", title: "Can This Love Be Translated?", year: 2026, totalEps: 12, runtime: "51-67 phút", genre: "Lãng mạn, Hài hước, Hài lãng mạn",
+    desc: "Ju Ho-jin là một phiên dịch viên đa ngôn ngữ tài giỏi, vô tình gặp gỡ Cha Mu-hee, một nữ diễn viên chưa nổi tiếng, trong chuyến đi đến Nhật Bản khi cả hai đều đang gặp khủng hoảng tình cảm. Tại đây, Mu-hee đã chụp lén Ho-jin và đăng lên mạng xã hội, đây là sợi dây liên kết duy nhất giữa họ sau chuyến đi. Sau đó, Mu-hee bất ngờ trở nên nổi tiếng toàn cầu nhờ một bộ phim về xác sống, nhưng sự nổi tiếng này cũng khiến cô rơi vào trạng thái tâm lý bất ổn, luôn bị ám ảnh bởi vai diễn “Do Ra Mi”.",
+    credit: "“Can This Love Be Translated?” © Netflix."
+  },
+  {
+    trailer: "62WcqUVFxS8", teaser: "r--u88qbwMQ", title: "Dear X", year: 2025, totalEps: 12, runtime: "60-70 phút", genre: "Chính kịch, Bi kịch, Giật gân",
+    desc: "Lớn lên, Baek Ah-jin phải đối mặt với sự ngược đãi và bỏ rơi. Ngay từ sớm, cô đã học cách che giấu cảm xúc và thao túng mọi việc để có lợi cho bản thân. Đó là cách cô có thể sống sót và sau này biến tham vọng của mình thành con đường dẫn đến thành công. Khi trưởng thành, cô trở thành một nữ diễn viên triển vọng, vẻ đẹp, tài năng và sự quyến rũ của cô che đậy một khát vọng danh vọng và quyền lực tàn nhẫn. Bên cạnh cô từ thuở nhỏ là Yoon Jun-seo. Anh yêu thương và bảo vệ cô vô điều kiện và tin rằng sự tận tâm của mình có thể cứu cô. Khi hành động của Ah-jin ngày càng trở nên đen tối, Jun-seo bắt đầu tự hỏi liệu mình đang giúp đỡ hay đang tiếp tay cho cô. Một người khác cũng bị ảnh hưởng bởi quá khứ bi thảm là Kim Jae-oh, người trở nên thân thiết với Ah-jin. Anh đóng vai trò là cái bóng của cô, hỗ trợ và bảo vệ cô, đồng thời cũng tham gia sâu vào những đấu tranh đạo đức của cô. Cô vươn lên đỉnh cao sự nghiệp giữa sự cạnh tranh từ Im Re-na, một nữ diễn viên đối thủ và cựu thần tượng. Sự hiện diện và sự quan tâm của Re-na đối với Jun-seo đã tạo ra căng thẳng và sự cạnh tranh, làm phức tạp thêm mối quan hệ giữa Ah-jin, Jun-seo và Jae-oh. Trong hành trình của Ah-jin giữa thế giới giải trí, quyền lực và sự phản bội, những mưu mẹo của cô đã tạo nên một mạng lưới bí mật và lòng trung thành luôn thay đổi. Những người yêu thương hoặc tin tưởng cô, bao gồm cả Jun-seo và Jae-oh, đều bị cuốn vào vòng xoáy hỗn loạn đó.",
+    credit: "“Dear X” © TVING."
+  },
+  {
+    trailer: "BCN3rBLSJQk", teaser: "ZClbs4CWRBk", title: "Head Over Heels", year: 2025, totalEps: 12, runtime: "70 phút", genre: "Lãng mạn, Kỳ ảo",
+    desc: "Bộ phim thuộc thể loại lãng mạn, kỳ ảo. Câu chuyện xoay quanh Seong-ah, một cô đồng có khả năng nhìn thấu tương lai. Cô nỗ lực thay đổi định mệnh nghiệt ngã để bảo vệ mối tình đầu của mình là Bae Gyeon-woo.",
+    credit: "“Head Over Heels” © tvN."
+  },
+  {
+    trailer: "njsHoZ482PQ", title: "Detective Kien: The Golden Curse", year: 2027, min: 0, genre: "Trinh thám, Bí ẩn, Tâm lý, Chính kịch",
+    desc: "Khi điều tra cái chết bí ẩn của một kỹ nữ tại tửu lầu Thanh Trúc, Thám tử Kiên (Quốc Huy) vô tình phát hiện một lời nguyền chết chóc gắn liền với một thỏi vàng cổ đang khiến kinh thành nhuốm máu.",
+    credit: "“Detective Kien: The Golden Curse” © Galaxy Studio."
+  },
+  {
+    trailer: "sejNoY-1BWc", teaser: "KSipDn7z3zw", title: "Inherit", year: 2026, min: 129, genre: "Kinh dị, Tâm linh",
+    desc: "50 năm sau ngày mất tích, Woranart bất ngờ trở về nhà mà không hề già đi dù chỉ một ngày. Ở tuổi ngoài 80, bà xuất hiện trước gia đình với diện mạo của một người phụ nữ ngoài 30 tuổi - xinh đẹp, quyến rũ và mang đến cảm giác bất an khó lý giải. Nhưng bà không trở về một mình: lời nguyền truyền kiếp cũng theo chân bà xâm nhập vào gia đình. Như con rết độc hại âm thầm len lỏi, lời nguyền dần thao túng cuộc sống của từng thành viên, kéo tất cả vào vòng xoáy của một quá khứ, tội lỗi bị chôn vùi mà không ai có thể trốn chạy. Và mục tiêu tiếp theo của lời nguyền từ “Độc Phụ” Woranart chính là cô cháu gái 18 tuổi - Oui, người được chọn để trở thành “kẻ kế thừa”.",
+    credit: "“Inherit” © CJ HK Entertainment / CJ ENM Vietnam / Mockingbird Pictures."
+  },
+  {
+    trailer: "pTG-TmB6cE8", teaser: "pTG-TmB6cE8", title: "Case Closed: The Counterfeit Case of Ultra 30", year: 2027, min: 93, genre: "Hoạt hình, Trinh thám, Bí ẩn, Tội phạm",
+    desc: "Cả nước Nhật đang xôn xao trước sự kiện phát hành tờ tiền giấy mệnh giá 10.000 yên mẫu mới. Conan cùng Ran, tiến sĩ Agasa và Đội thám tử nhí có chuyến tham quan Nhà máy Nagano thuộc Cục In ấn Tiền tệ Nhật Bản.",
+    credit: "“Case Closed: The Counterfeit Case of Ultra 30” © CJ CGV Việt Nam."
+  },
+  {
+    trailer: "QeaDg8oqCj4", title: "Running Man Việt Nam 2026: Về Nhà", year: 2026, min: 181, genre: "Truyền hình thực tế, Tài liệu, Vận động",
+    desc: "Mở đầu tại bảo tàng ký ức, 7 thành viên gồm Trấn Thành, Ninh Dương Lan Ngọc, Liên Bỉnh Phát, Anh Tú Atus, Quang Trung, Quân A.P và Quang Tuấn cùng nhìn lại chặng đường đã qua trước khi nhận nhiệm vụ bí mật từ Quản gia (Lê Nhân). Dàn cast phải vận dụng cả thể lực lẫn chiến thuật để vượt qua loạt trò chơi kinh điển được làm mới, các màn đối kháng trực tiếp và chặng đua xé bảng tên quyết định. Đằng sau cuộc truy tìm danh hiệu Quán quân còn là câu chuyện xúc động về tình cảm cha con, những tâm nguyện dang dở và khoảnh khắc cả 7 anh em ngồi lại tâm sự để khép lại mùa giải một cách lắng đọng.",
+    credit: "“Running Man Việt Nam 2026: Về Nhà” © CJ CGV Việt Nam."
+  },
+  {
+    trailer: "uCXi2yUYpb8", title: "Running Man Việt Nam Mùa 3: Con Rối Tự Do", year: 2026, min: 161, genre: "Truyền hình thực tế, Tài liệu, Giật gân, Hài hước",
+    desc: "Dàn thành viên gồm Trấn Thành, Ninh Dương Lan Ngọc, Liên Bỉnh Phát, Anh Tú Atus, Quang Trung, Quang Tuấn, Quân A.P và Lê Nhân bước vào cuộc đua mang màu sắc ẩn dụ xoay quanh chủ đề Tiền – Tài – Sắc – Danh để tìm người thắng chung cuộc (trong đó Anh Tú Atus là người chiến thắng).",
+    credit: "“Running Man Việt Nam Mùa 3: Con Rối Tự Do” © CJ CGV Việt Nam."
+  },
+  {
+    trailer: "Qa5kFRxBkNw", teaser: "Di310WS8zLk", title: "Wednesday Addams", year: 2022, totalEps: 8, runtime: "48-60 phút", genre: "Hài kịch đen, Kinh dị, Siêu nhiên, Giả tưởng",
+    desc: "Wednesday bị đuổi khỏi trường trung học Nancy Reagan sau khi dùng cá piranha làm trọng thương kẻ bắt nạt em trai Pugsley của mình. Cô chuyển đến trường cũ của cha mẹ, Học viện Nevermore, một trường nội trú dành cho “những kẻ bị ruồng bỏ”, nằm ngoài Jericho, Vermont. Wednesday gặp gỡ và hình thành những mối quan hệ căng thẳng hoặc không chắc chắn với một số người ở trường mới, bao gồm Hiệu trưởng Weems, bạn cùng phòng người sói Enid Sinclair , quản lý ký túc xá Marilyn Thornhill, cư dân thị trấn Tyler Galpin và những người khác. Cô cũng phát hiện ra gián điệp của mình, một bàn tay không có thân thể biết suy nghĩ tên là Thing , và giành được lòng trung thành của hắn. Trong khi cố gắng trốn thoát khỏi trường, Wednesday suýt bị một bạn cùng lớp giết chết, người này viện dẫn một lời tiên tri rằng Wednesday sẽ phá hủy Nevermore. Để ngăn chặn nỗi sợ hãi lớn nhất của mình là phải chịu trách nhiệm cho điều gì đó khủng khiếp, Wednesday quyết định ở lại trường để điều tra các vụ giết người địa phương và lời tiên tri.",
+    credit: "“Wednesday Addams” © Netflix."
+  },
+  {
+    trailer: "03u4xyj0TH4", teaser: "uQx8jKiIDTI", title: "Wednesday: Season 2", year: 2025, totalEps: 8, runtime: "59-69 phút", genre: "Hài kịch đen, Kinh dị, Siêu nhiên, Giả tưởng",
+    desc: "Wednesday dành cả mùa hè để rèn luyện khả năng ngoại cảm của mình, sử dụng nó để bắt giữ một kẻ giết người hàng loạt. Tự nguyện trở lại trường lần đầu tiên, cô được chào đón như một người hùng ở Nevermore, điều này khiến cô khá khó chịu. Wednesday gặp lại Enid, người mà giờ đây cô thừa nhận coi là bạn, nhưng lại có linh cảm rằng mình sẽ phải chịu trách nhiệm cho cái chết của Enid. Wednesday bắt đầu nỗ lực cứu mạng bạn cùng phòng nhưng lại mất khả năng ngoại cảm. Enid bị bắt cóc và suýt bị giết bởi kẻ theo dõi Wednesday năm ngoái, Agnes DeMille, người bắt đầu hỗ trợ Wednesday trong cuộc điều tra. Cuộc điều tra dẫn Wednesday đến một trại tâm thần địa phương, nơi cô vô tình giải thoát Tyler, người đã đẩy cô ra khỏi cửa sổ và khiến cô rơi vào trạng thái hôn mê.",
+    credit: "“Wednesday: Season 2” © Netflix."
+  },
+  {
+    trailer: "2fl7lk4EC2c", title: "Under the Queen's Umbrella", year: 2026, totalEps: 16, runtime: "73 phút", genre: "Hài kịch đen, Hư cấu, Lịch sử",
+    desc: "Phim lấy bối cảnh một giai đoạn giả tưởng trong triều đại Joseon, theo chân Trung điện nương nương (do Kim Hye-soo thủ vai) trong hành trình cố gắng rèn giũa các con của bà là những vị Đại quân từ những kẻ chuyên gây rắc rối trở thành những ứng cử viên sáng giá cho ngôi vị Thế tử.",
+    credit: "“Under the Queen's Umbrella” © Netflix / tvN."
+  },
+  //367 - THÊM DESCRIPTIONS//
+  {
+    trailer: "59xj48qtdJU", title: "Be Mine", year: 2027, totalEps: 0, runtime: "00 phút", genre: "Lãng mạn, Chính kịch",
+    desc: "",
+    credit: "“Be Mine” © GMMTV / GMM 25."
+  },
   // <<< HẾT DANH SÁCH PHIM (dòng dưới là dấu đóng danh sách, đừng xóa) >>>
 ];
 
@@ -716,7 +802,7 @@ const EXTRA = {
   "100 Days of Deception": { country: "Hàn Quốc", type: "bo", score: 8.8 }, "WING IT!": { country: "Hà Lan", type: "le", score: 7.0 }, "CHARGE": { country: "Hà Lan", type: "le", score: 7.7 },
   "Sprite Fright": { country: "Hà Lan", type: "le", score: 7.5 }, "Coffee Run": { country: "Hà Lan", type: "le", score: 7.1 }, "The Daily Dweebs": { country: "Hà Lan", type: "le", score: 6.4, quality: "8K" },
   "Agent 327: Operation Barbershop": { country: "Hà Lan", type: "le", score: 6.9 }, "Caminandes 3: Llamigos": { country: "Hà Lan", type: "le", score: 6.9 }, "Glass Half ": { country: "Hà Lan", type: "le", score: 6.9 },
-  "Tantara": { country: "Hàn Quốc", type: "bo" }, "Boyfriend on Demand": { country: "Hàn Quốc", type: "bo", score: 7.3 }, "Perfect Crown": { country: "Hàn Quốc", type: "bo", score: 7.8 },
+  "Tantara": { country: "Hàn Quốc", type: "bo", score: 8.1 }, "Boyfriend on Demand": { country: "Hàn Quốc", type: "bo", score: 7.3 }, "Perfect Crown": { country: "Hàn Quốc", type: "bo", score: 7.8 },
   "The Ancestral Home": { country: "Việt Nam", type: "le", score: 6.8 }, "Hem Cut": { country: "Việt Nam", type: "bo" }, "Dad, I'm Sorry": { country: "Việt Nam", type: "bo", score: 6.6 },
   "Cuc's Uncle": { country: "Việt Nam", type: "le" }, "Cuc's Uncle 2": { country: "Việt Nam", type: "le" }, "Cuc's Uncle 3": { country: "Việt Nam", type: "le" },
   "Cuc's Uncle 4": { country: "Việt Nam", type: "le" }, "Cuc's Uncle 5": { country: "Việt Nam", type: "le" }, "Bunnie!!": { country: "Việt Nam", type: "le", score: 5.6 },
@@ -732,7 +818,13 @@ const EXTRA = {
   "20th Century Girl": { country: "Hàn Quốc", type: "le", score: 7.4 }, "Scarlet Heart Ullavee": { country: "Thái Lan", type: "bo", score: 6.0 }, "Oxytoxin": { country: "Thái Lan", type: "bo", score: 9.0 },
   "The Gifted": { country: "Thái Lan", type: "bo", score: 8.2 }, "The Gifted: Graduation": { country: "Thái Lan", type: "bo", score: 8.1 }, "Blacklist": { country: "Thái Lan", type: "bo", score: 7.2 },
   "The Uncanny Counter": { country: "Hàn Quốc", type: "bo", score: 8.0 }, "Payback": { country: "Thái Lan", type: "bo", score: 8.7 }, "Coroner's Diary": { country: "Trung Quốc", type: "bo", score: 8.0 },
-  "The Wanted Detective": { country: "Trung Quốc", type: "bo", score: 7.5 }, "A Lonely Hero's Journey": { country: "Trung Quốc", type: "bo", score: 6.4 }, "Yunchu's Vengeance": { country: "Trung Quốc", type: "bo", score: 8.5 }, 
+  "The Wanted Detective": { country: "Trung Quốc", type: "bo", score: 7.5 }, "A Lonely Hero's Journey": { country: "Trung Quốc", type: "bo", score: 6.4 }, "Yunchu's Vengeance": { country: "Trung Quốc", type: "bo", score: 8.5 },
+  "Mousetrap": { country: "Hàn Quốc", type: "bo", score: 6.8 }, "The Art of Sarah": { country: "Hàn Quốc", type: "bo", score: 7.3 }, "Our Sticky Love": { country: "Hàn Quốc", type: "bo", score: 7.4 },
+  "My Royal Nemesis": { country: "Hàn Quốc", type: "bo", score: 7.5 }, "We Are All Trying Here": { country: "Hàn Quốc", type: "bo", score: 8.4 }, "Can This Love Be Translated?": { country: "Hàn Quốc", type: "bo", score: 7.8 },
+  "Dear X": { country: "Hàn Quốc", type: "bo", score: 7.6 }, "Head Over Heels": { country: "Hàn Quốc", type: "bo", score: 7.4 }, "Detective Kien: The Golden Curse": { country: "Việt Nam", type: "le" },
+  "Inherit": { country: "Thái Lan", type: "le", score: 6.4 }, "Case Closed: The Counterfeit Case of Ultra 30": { country: "Nhật Bản", type: "le", score: 5.6 }, "Running Man Việt Nam 2026: Về Nhà": { country: "Việt Nam", type: "le" },
+  "Running Man Việt Nam Mùa 3: Con Rối Tự Do": { country: "Việt Nam", type: "le" }, "Wednesday Addams": { country: "Mỹ", type: "bo", score: 8.0 }, "Wednesday: Season 2": { country: "Mỹ", type: "bo", score: 8.0 },
+  "Under the Queen's Umbrella": { country: "Hàn Quốc", type: "bo", score: 8.4 }, "Be Mine": { country: "Thái Lan", type: "bo" },
 };
 
 // =====================================================================
@@ -790,8 +882,21 @@ const VI_TITLES = {
   "The Wanted Detective": "Định Phong Ba",
   "A Lonely Hero's Journey": "Cô Châu",
   "Yunchu's Vengeance": "Vân Sơ Lệnh",
-  "Tantara": "Chậm rãi mà mãnh liệt",
+  "Tantara": "Chậm mà mãnh liệt",
   "The Uncanny Counter": "Nghệ thuật săn quỷ và nấu mì",
   "Tears of Steel": "Giọt Lệ Thép",
   "Tears of Steel - 4k version": "Giọt Lệ Thép - phiên bản 4k",
+  "Mousetrap": "Bẫy Chuột",
+  "The Art of Sarah": "Nghệ thuật lừa dối của Sarah",
+  "Our Sticky Love": "Kẹo ngọt tình yêu",
+  "Oxytoxin": "Vỗ Về Trái Tim",
+  "My Royal Nemesis": "Kẻ thù hoàng gia của tôi",
+  "We Are All Trying Here": "Cuộc chiến trong chúng ta",
+  "Can This Love Be Translated?": "Tiếng yêu này, anh dịch được không?",
+  "Dear X": "X Thân Mến",
+  "Head Over Heels": "Ngưu Lang Chức Nữ",
+  "Detective Kien: The Golden Curse": "Thám tử Kiên: Lời nguyền hoàng kim",
+  "Inherit": "Độc Phụ",
+  "Case Closed: The Counterfeit Case of Ultra 30": "Thám Tử Lừng Danh Conan: Vụ Án Mạng Số 30",
+  "Under the Queen's Umbrella": "Dưới bóng trung điện",
 };

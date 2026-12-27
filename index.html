@@ -1784,150 +1784,6 @@
     .card-fav:active svg {
       transform: scale(.88);
     }
-
-    /* NÚT XOAY - CHỈ DÀNH CHO ĐIỆN THOẠI */
-    #playerRotate {
-      display: none !important;
-      position: fixed;
-      top: 12px;
-      left: 12px;
-      z-index: 100010;
-    }
-
-    @media (max-width: 600px) and (pointer: coarse) {
-      #playerRotate {
-        display: flex !important;
-      }
-    }
-
-    #modal.controls-hidden #playerRotate,
-    #modal.controls-hidden .close {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    #modal.controls-visible #playerRotate,
-    #modal.controls-visible .close {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    /* ===== RAPFLIX PLAYER XOAY 4 HƯỚNG ===== */
-
-    #modal:fullscreen {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100dvh;
-      max-width: none;
-      max-height: none;
-      margin: 0;
-      padding: 12px;
-      border: 0;
-      border-radius: 0;
-      background: #000;
-      overflow: auto;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    #modal:fullscreen .tabs {
-      flex: none;
-      width: 100%;
-    }
-
-    #modal:fullscreen .player {
-      width: min(100%, calc(100dvh * 16 / 9));
-      max-width: 100%;
-      aspect-ratio: 16 / 9;
-      height: auto;
-      flex: none;
-    }
-
-    #modal:fullscreen .player iframe {
-      width: 100%;
-      height: 100%;
-    }
-
-    #modal:fullscreen .info {
-      display: none;
-    }
-
-    /* XOAY NGANG DỰ PHÒNG TRÊN ĐIỆN THOẠI */
-    #modal.rf-player-css-landscape {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      inset: auto;
-      width: 100dvh;
-      height: 100vw;
-      max-width: none;
-      max-height: none;
-      margin: 0;
-      padding: 0;
-      border: 0;
-      border-radius: 0;
-      box-sizing: border-box;
-      transform: translate(-50%, -50%) rotate(90deg);
-      transform-origin: center center;
-      background: #000;
-      overflow: hidden;
-    }
-
-    #modal.rf-player-css-landscape .tabs,
-    #modal.rf-player-css-landscape .info {
-      display: none !important;
-    }
-
-    #modal.rf-player-css-landscape .player {
-      width: 100%;
-      height: 100%;
-      max-height: none;
-      aspect-ratio: auto;
-      margin: 0;
-    }
-
-    #modal.rf-player-css-landscape .player iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    #modal.rf-player-css-landscape::backdrop {
-      background: #000;
-    }
-
-    /* Chế độ xoay ngang bằng khóa hướng màn hình */
-    #modal.rf-player-landscape {
-      width: 100vw;
-      height: 100dvh;
-      max-width: none;
-      max-height: none;
-      margin: 0;
-      padding: 12px;
-      border: 0;
-      border-radius: 0;
-      background: #000;
-    }
-
-    #modal.rf-player-landscape .tabs,
-    #modal.rf-player-landscape .info {
-      display: none !important;
-    }
-
-    #modal.rf-player-landscape .player {
-      width: 100%;
-      height: 100%;
-      max-width: none;
-      aspect-ratio: auto;
-      margin: 0;
-    }
-
-    #modal.rf-player-landscape .player iframe {
-      width: 100%;
-      height: 100%;
-    }
   </style>
 </head>
 
@@ -2039,8 +1895,6 @@
 
   <dialog id="modal" aria-label="Trình phát phim">
     <button class="close" id="close" aria-label="Đóng">×</button>
-
-    <button id="playerRotate" type="button" aria-label="Xoay ngang" title="Xoay ngang">↻</button>
 
     <div class="tabs" id="tabs" role="tablist" aria-label="Chọn nội dung"></div>
     <div class="player" id="player"></div>
@@ -2206,12 +2060,21 @@
     const setLib = a => { try { localStorage.setItem(LIB_KEY, JSON.stringify(a)); } catch { } };
     function showLib() {
       resetSearch();
+
       const keys = getLib();
+      const idxs = MOVIES
+        .map((m, i) => {
+          const k = movieKey(m);
+          return keys.includes(k) ? i : -1;
+        })
+        .filter(i => i !== -1);
+
       showList(
         "Thư Viện",
-        MOVIES.map((m, i) => i).filter(i => keys.includes(movieKey(MOVIES[i]))),
-        "Chưa có phim nào. Mở một phim rồi bấm Lưu vào Thư Viện."
+        idxs,
+        "Hiện chưa có phim nào. Bạn hãy mở một bộ phim rồi bấm Lưu vào Thư Viện."
       );
+
       scrollTo(0, 0);
     }
 
@@ -2282,52 +2145,17 @@
       }, 3000);
     }
 
-    // Hiện lại nút khi chạm vùng phát
-    modal.addEventListener("pointerdown", e => {
-      if (e.target.closest("button")) return;
-      showPlayerControls();
-    });
-
-    // Xoay trình phát
-    $("#playerRotate").addEventListener("click", async e => {
-      e.stopPropagation();
-
-      const rotated =
-        modal.classList.contains("rf-player-landscape") ||
-        modal.classList.contains("rf-player-css-landscape");
-
-      if (rotated) {
-        modal.classList.remove(
-          "rf-player-landscape",
-          "rf-player-css-landscape"
-        );
-
+    // Đồng bộ khi thoát fullscreen bằng phím Esc
+    document.addEventListener("fullscreenchange", () => {
+      if (
+        !document.fullscreenElement &&
+        modal.classList.contains("rf-player-landscape")
+      ) {
+        modal.classList.remove("rf-player-landscape");
         try {
           screen.orientation?.unlock?.();
         } catch (e) { }
-
-        if (document.fullscreenElement) {
-          try {
-            await document.exitFullscreen();
-          } catch (e) { }
-        }
-      } else {
-        try {
-          await modal.requestFullscreen();
-          await screen.orientation.lock("landscape");
-          modal.classList.add("rf-player-landscape");
-        } catch (e) {
-          if (document.fullscreenElement) {
-            try {
-              await document.exitFullscreen();
-            } catch (e) { }
-          }
-
-          modal.classList.add("rf-player-css-landscape");
-        }
       }
-
-      showPlayerControls();
     });
 
     // Khi đóng trình phát
@@ -2360,7 +2188,19 @@
     document.addEventListener("click", async e => {
       const go = e.target.closest("[data-go]");
       if (go) {
-        if (go.dataset.go === "lib") showLib();
+        if (go.dataset.go === "lib") {
+          const keys = getLib();
+          const idxs = MOVIES
+            .map((m, i) => keys.includes(movieKey(m)) ? i : -1)
+            .filter(i => i !== -1);
+
+          showList("Thư Viện", idxs,
+            "Chưa có phim nào. Mở một phim rồi bấm Lưu vào Thư Viện."
+          );
+
+          resetSearch();
+          scrollTo(0, 0);
+        }
         else {
           resetSearch();
           showHome();

@@ -2060,21 +2060,12 @@
     const setLib = a => { try { localStorage.setItem(LIB_KEY, JSON.stringify(a)); } catch { } };
     function showLib() {
       resetSearch();
-
       const keys = getLib();
-      const idxs = MOVIES
-        .map((m, i) => {
-          const k = movieKey(m);
-          return keys.includes(k) ? i : -1;
-        })
-        .filter(i => i !== -1);
-
       showList(
         "Thư Viện",
-        idxs,
-        "Hiện chưa có phim nào. Bạn hãy mở một bộ phim rồi bấm Lưu vào Thư Viện."
+        MOVIES.map((m, i) => i).filter(i => keys.includes(movieKey(MOVIES[i]))),
+        "Chưa có phim nào. Mở một phim rồi bấm Lưu vào Thư Viện."
       );
-
       scrollTo(0, 0);
     }
 
@@ -2188,19 +2179,7 @@
     document.addEventListener("click", async e => {
       const go = e.target.closest("[data-go]");
       if (go) {
-        if (go.dataset.go === "lib") {
-          const keys = getLib();
-          const idxs = MOVIES
-            .map((m, i) => keys.includes(movieKey(m)) ? i : -1)
-            .filter(i => i !== -1);
-
-          showList("Thư Viện", idxs,
-            "Chưa có phim nào. Mở một phim rồi bấm Lưu vào Thư Viện."
-          );
-
-          resetSearch();
-          scrollTo(0, 0);
-        }
+        if (go.dataset.go === "lib") showLib();
         else {
           resetSearch();
           showHome();

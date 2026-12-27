@@ -1790,6 +1790,15 @@
       margin-top: 0 !important;
       padding-top: 16px;
     }
+
+    #m-meta div {
+      margin: 4px 0;
+    }
+
+    #m-meta b {
+      display: inline-block;
+      min-width: 100px;
+    }
   </style>
 </head>
 
@@ -2120,7 +2129,13 @@
 
       showKind(kind);
       $("#m-title").textContent = m.title;
-      $("#m-meta").textContent = meta(m) + " · " + m.credit;
+      const eps = m.totalEps || (m.episodes || []).length;
+      $("#m-meta").innerHTML = [
+        ["Năm", m.year],
+        eps ? ["Số tập", eps + " tập"] : ["Thời lượng", m.runtime || (m.min ? m.min + " phút" : "")],
+        ["Thể loại", m.genre],
+        ["Bản quyền", m.credit]
+      ].filter(x => x[1]).map(([k, v]) => `<div><b>${k}:</b> ${esc(String(v))}</div>`).join("");
       $("#m-desc").textContent = m.desc;
       renderSave();
 
@@ -2528,24 +2543,44 @@
 
       // ---- thông báo phim mới
       const isNew = m => m.year >= NOW || (m.added && Date.now() - new Date(m.added) < 2592e6);
-      // Phim đã bấm "Đã nhận" được lưu theo tài khoản (đăng nhập máy khác vẫn nhớ)
-      const seenNotif = () => [...(data().notif || []), ...LS.get("rf_n_" + uid(), [])];
+      // Chỉ báo phim mình đã từng xem, khi có tập / video mới.
+      // d.notif lưu "bản đã biết" của từng phim theo tài khoản.
+      const sigOf = m => [(m.episodes || []).length, m.yt || "", m.trailer || "", m.teaser || ""];
+      const changeOf = (a, b) => b[0] > a[0] ? "Có tập mới"
+        : b[1] && b[1] !== a[1] ? (a[1] ? "Cập nhật bản phim" : "Đã có phim đầy đủ")
+          : b[2] && b[2] !== a[2] ? "Có trailer mới"
+            : b[3] && b[3] !== a[3] ? "Có teaser mới" : "";
+      let updates = [];
       function renderBell() {
-        const seen = seenNotif(), list = MOVIES.map((m, i) => i).filter(i => isNew(MOVIES[i]) && !seen.includes(movieKey(MOVIES[i])));
-        $("#bdot").hidden = !list.length; $("#bdot").textContent = list.length;
-        $("#bellP").innerHTML = `<h4>Phim mới ra</h4>` + (list.length ? list.map(i => {
+        const d = data(), known = Array.isArray(d.notif) ? {} : { ...d.notif };
+        const watched = new Set([...(d.seen || []), ...(d.hist || []).map(x => x.k)]);
+        let added = false;
+        updates = [];
+        MOVIES.forEach((m, i) => {
+          const k = movieKey(m);
+          if (!watched.has(k)) return;
+          if (!known[k]) { known[k] = sigOf(m); added = true; return; }
+          const what = changeOf(known[k], sigOf(m));
+          if (what) updates.push({ i, what });
+        });
+        if (added) { d.notif = known; save(d); }
+        $("#bdot").hidden = !updates.length; $("#bdot").textContent = updates.length;
+        $("#bellP").innerHTML = `<h4>Cập nhật phim bạn đã xem</h4>` + (updates.length ? updates.map(({ i, what }) => {
           const m = MOVIES[i], id = m.yt || m.trailer;
-          return `<button data-i="${i}" data-k="${m.yt ? "full" : "trailer"}">${id ? `<img src="${hq(id)}" alt="" onerror="this.remove()">` : ""}<span><b>${esc(m.title)}</b><br><span class="meta">${m.year}</span> <span class="new">Mới</span></span></button>`;
+          return `<button data-i="${i}" data-k="${m.yt ? "full" : "trailer"}">${id ? `<img src="${hq(id)}" alt="" onerror="this.remove()">` : ""}<span><b>${esc(m.title)}</b><br><span class="new">${what}</span></span></button>`;
         }).join("") + '<button type="button" class="chip2" id="bellOk">✓ Đã nhận thông báo</button>' : '<p class="note">Không có thông báo mới.</p>');
       }
-      $("#bell").addEventListener("click", () => { const p = $("#bellP"); p.hidden = !p.hidden; });
+      $("#bell").addEventListener("click", () => { renderBell(); const p = $("#bellP"); p.hidden = !p.hidden; });
       $("#bellP").addEventListener("click", e => {
         if (!e.target.closest("#bellOk")) return;
         e.stopPropagation();
-        const d = data();
-        d.notif = [...new Set([...seenNotif(), ...MOVIES.filter(isNew).map(movieKey)])];
+        const d = data(), known = Array.isArray(d.notif) ? {} : { ...d.notif };
+        updates.forEach(({ i }) => known[movieKey(MOVIES[i])] = sigOf(MOVIES[i]));
+        d.notif = known;
         save(d); renderBell();
       });
+      // ghi nhận "bản đã biết" ngay sau khi xem xong
+      $("#m-title").closest("dialog")?.addEventListener("close", () => renderBell());
       document.addEventListener("click", e => { if (!e.target.closest(".bellwrap")) $("#bellP").hidden = true; else if (e.target.closest("#bellP [data-i]")) $("#bellP").hidden = true; });
 
       // ---- bộ lọc, Phim lẻ / Phim bộ

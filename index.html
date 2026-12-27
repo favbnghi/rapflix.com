@@ -1784,6 +1784,12 @@
     .card-fav:active svg {
       transform: scale(.88);
     }
+
+    /* Không cho hàng phim đầu tiên đè lên ảnh bìa lớn */
+    .rows {
+      margin-top: 0 !important;
+      padding-top: 16px;
+    }
   </style>
 </head>
 
@@ -1824,7 +1830,9 @@
       <button data-type="le">Phim Lẻ</button>
       <button data-type="bo">Phim Bộ</button>
       <button data-filter>Lọc phim</button>
-      <div class="dd-menu" id="genre-menu"></div>
+      <div class="dd">
+        <button type="button">Thể loại</button>
+        <div class="dd-menu" id="genre-menu"></div>
       </div>
       <button data-go="lib">Thư Viện</button>
     </nav>

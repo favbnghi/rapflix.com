@@ -33,7 +33,15 @@
       background: #000;
       opacity: 1;
       visibility: visible;
-      transition: opacity .65s ease, visibility .65s ease;
+      /* Tự mờ đi sau 1.6s, không cần chờ trang tải xong */
+      animation: introOut .5s ease 1.6s forwards;
+    }
+
+    @keyframes introOut {
+      to {
+        opacity: 0;
+        visibility: hidden;
+      }
     }
 
     #intro.hide {
@@ -2772,25 +2780,8 @@
     (() => {
       const intro = document.getElementById("intro");
       if (!intro) return;
-
-      const hideIntro = () => {
-        intro.classList.add("hide");
-
-        setTimeout(() => {
-          intro.remove();
-        }, 700);
-      };
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", () => {
-          setTimeout(hideIntro, 700);
-        }, { once: true });
-      } else {
-        setTimeout(hideIntro, 700);
-      }
-
-      // Dự phòng: không để intro che trang chủ quá lâu
-      setTimeout(() => intro.remove(), 4000);
+      // Dọn intro khỏi trang sau khi CSS đã làm nó biến mất
+      setTimeout(() => intro.remove(), 2200);
     })();
   </script>
 </body>

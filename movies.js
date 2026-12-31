@@ -84,7 +84,7 @@ const MOVIES = [
   },
   {
     trailer: "wl7uj7n7DoY", title: "The Body", totalEps: 8, year: 2026, runtime: "46-60 phút/tập", type: "bo", genre: "Kinh dị, Chính kịch, Tâm lý",
-    desc: "Vào đêm Halloween năm 2004, một nhóm nữ sinh trường Công giáo tổ chức một bữa tiệc tại một tu viện bỏ hoang , uống thuốc lắc và thực hiện một nghi lễ giả thờ Satan, trong đó họ đùa cợt đề nghị hiến tế một trong những bạn cùng lớp làm vật hi sinh trinh nữ để giúp đội nhảy của họ giành được giải thưởng trong một cuộc thi. Sau khi cô gái rơi vào trạng thái hôn mê, những người khác bắt đầu trải nghiệm những gì họ tin là những ảo ảnh tiên tri về cô ấy, gây ra chứng cuồng loạn hàng loạt lan rộng khắp trường học và cộng đồng của họ.",
+    desc: "Vào đêm Halloween năm 2004, một nhóm nữ sinh trường Công giáo tổ chức một bữa tiệc tại một tu viện bỏ hoang, uống thuốc lắc và thực hiện một nghi lễ giả thờ Satan, trong đó họ đùa cợt đề nghị hiến tế một trong những bạn cùng lớp làm vật hi sinh trinh nữ để giúp đội nhảy của họ giành được giải thưởng trong một cuộc thi. Sau khi cô gái rơi vào trạng thái hôn mê, những người khác bắt đầu trải nghiệm những gì họ tin là những ảo ảnh tiên tri về cô ấy, gây ra chứng cuồng loạn hàng loạt lan rộng khắp trường học và cộng đồng của họ.",
     credit: "“The Body” © Netflix."
   },
   {
@@ -114,7 +114,7 @@ const MOVIES = [
   },
   {
     trailer: "P0ElxnFyfXY", title: "100 Days of Deception", totalEps: 16, year: 2026, runtime: "70 phút/tập", type: "bo", genre: "Lịch sử, Hành động, Lãng mạn",
-    desc: "Lee Ga-kyung, kẻ móc túi và lừa đảo tài giỏi nhất Gyeongseong, mơ ước kiếm đủ tiền để trốn khỏi Chōsen và bắt đầu cuộc sống mới ở Hoa Kỳ. Trước đây, cô không thấy tương lai nào khi ở lại Chōsen và từng nghĩ đến việc tự tử, nhưng đã từ bỏ ý định sau khi xem tin tức về việc xây dựng tòa nhà Empire State . Cô đồng ý làm thông dịch viên bí mật tại Chính phủ Nhật Bản tại Hàn Quốc trong 100 ngày thay mặt cho phong trào độc lập , hy vọng tổ chức này có thể giúp cô hiện thực hóa giấc mơ chuyển đến Mỹ, trong khi Đạo luật Nhập cư năm 1924 vẫn còn hiệu lực. Tại đó, cô gặp Sato Hideo, còn được biết đến với tên Kim Tae-woong, một thông dịch viên ưu tú và là con nuôi của Tổng thanh tra Sato Shinichi. Khi cả hai vướng vào những bí mật và lòng trung thành ngầm trong chính quyền thuộc địa, cuộc sống của họ giao nhau giữa hoạt động gián điệp, nguy hiểm và cuộc đấu tranh ngày càng lớn mạnh cho độc lập của Hàn Quốc.",
+    desc: "Lee Ga-kyung, kẻ móc túi và lừa đảo tài giỏi nhất Gyeongseong, mơ ước kiếm đủ tiền để trốn khỏi Chōsen và bắt đầu cuộc sống mới ở Hoa Kỳ. Trước đây, cô không thấy tương lai nào khi ở lại Chōsen và từng nghĩ đến việc tự tử, nhưng đã từ bỏ ý định sau khi xem tin tức về việc xây dựng tòa nhà Empire State. Cô đồng ý làm thông dịch viên bí mật tại Chính phủ Nhật Bản tại Hàn Quốc trong 100 ngày thay mặt cho phong trào độc lập, hy vọng tổ chức này có thể giúp cô hiện thực hóa giấc mơ chuyển đến Mỹ, trong khi Đạo luật Nhập cư năm 1924 vẫn còn hiệu lực. Tại đó, cô gặp Sato Hideo, còn được biết đến với tên Kim Tae-woong, một thông dịch viên ưu tú và là con nuôi của Tổng thanh tra Sato Shinichi. Khi cả hai vướng vào những bí mật và lòng trung thành ngầm trong chính quyền thuộc địa, cuộc sống của họ giao nhau giữa hoạt động gián điệp, nguy hiểm và cuộc đấu tranh ngày càng lớn mạnh cho độc lập của Hàn Quốc.",
     credit: "“100 Days of Deception” © Netflix."
   },
   {
@@ -174,7 +174,7 @@ const MOVIES = [
   },
   {
     trailer: "AGh-CwbKMlM", title: "Perfect Crown", totalEps: 12, year: 2026, runtime: "72-73 phút/tập", genre: "Hài hước, Lãng mạn, Hài lãng mạn",
-    desc: "Lấy bối cảnh một chế độ quân chủ lập hiến thế kỷ 21 , Seong Hui-ju là một người thừa kế giàu có của một tập đoàn chaebol, người tìm cách vượt qua sự kỳ thị xã hội về thân phận thường dân, chưa kết hôn của mình bằng cách đề nghị một hợp đồng hôn nhân với Đại hoàng tử I-an. Trong khi I-an phải đối mặt với áp lực chính trị từ Thái hậu Yoon Yi-rang để kết hôn và dập tắt những tin đồn về tham vọng lên ngôi của mình, cuộc hôn nhân của anh với Hui-ju vấp phải sự phản đối dữ dội từ hoàng gia, Thủ tướng Min Jeong-woo và công chúng hoài nghi. Khi cặp đôi phải vượt qua những nghi thức cung đình cứng nhắc và những lời đe dọa về thể chất nhắm vào Hui-ju, liên minh giao dịch của họ dần dần biến thành một mối tình lãng mạn thực sự, tập trung vào cuộc đấu tranh chung của họ để phá bỏ các hệ thống phân cấp xã hội và bảo vệ lẫn nhau khỏi những ràng buộc của thể chế.",
+    desc: "Lấy bối cảnh một chế độ quân chủ lập hiến thế kỷ 21, Seong Hui-ju là một người thừa kế giàu có của một tập đoàn chaebol, người tìm cách vượt qua sự kỳ thị xã hội về thân phận thường dân, chưa kết hôn của mình bằng cách đề nghị một hợp đồng hôn nhân với Đại hoàng tử I-an. Trong khi I-an phải đối mặt với áp lực chính trị từ Thái hậu Yoon Yi-rang để kết hôn và dập tắt những tin đồn về tham vọng lên ngôi của mình, cuộc hôn nhân của anh với Hui-ju vấp phải sự phản đối dữ dội từ hoàng gia, Thủ tướng Min Jeong-woo và công chúng hoài nghi. Khi cặp đôi phải vượt qua những nghi thức cung đình cứng nhắc và những lời đe dọa về thể chất nhắm vào Hui-ju, liên minh giao dịch của họ dần dần biến thành một mối tình lãng mạn thực sự, tập trung vào cuộc đấu tranh chung của họ để phá bỏ các hệ thống phân cấp xã hội và bảo vệ lẫn nhau khỏi những ràng buộc của thể chế.",
     credit: "“Perfect Crown” © Disney+ / MBC TV."
   },
   {
@@ -197,7 +197,7 @@ const MOVIES = [
     credit: "“Hẻm Cụt” © Trấn Thành Town / A Tô Film Group."
   },
   {
-    yt: "oA-BhGNK7qw", trailer: "RT5agCvvDz8", teaser: "rQ5Xa_pXueM", title: "Dad, I'm Sorry", year: 2021,
+    yt: "oA-BhGNK7qw", trailer: "jluSu8Rw6YE", teaser: "PDp4Ic8ZGUM", title: "Dad, I'm Sorry", year: 2021,
     episodes: [
       { name: "Tập 1", yt: "Lz8nvVp3MNE" },
       { name: "Tập 2", yt: "UYgH1TJGXGU" },
@@ -211,14 +211,14 @@ const MOVIES = [
     credit: "“Dad, I'm Sorry” © Trấn Thành Town / Galaxy Studio / HKFilm."
   },
   {
-    yt: "orvlp8ikMsA", title: "Cuc's Uncle", year: 2022, min: 90, genre: "Hài hước, Tâm lý, Gia đình, Tình cảm",
+    yt: "orvlp8ikMsA", trailer: "eI09E8-fYHs", title: "Cuc's Uncle", year: 2022, min: 90, genre: "Hài hước, Tâm lý, Gia đình, Tình cảm",
     desc: "Câu chuyện kể về Dì Hai - là một người mẹ chờ con gái của mình về ăn Tết. Dì Hai sống cùng với đứa em trai của mình, mọi người hay gọi là Cậu Út (Huỳnh Lập thủ vai). Dì Hai hay gọi Cậu Út là Cậu con Cúc. Tuy vai vế là Cậu, nhưng tâm hồn luôn trẻ trung, năng động và có chút tưng tưng. Với mái tóc thề dài đen mượt, cùng với bộ râu lúng phúng, tạo hình của Cậu Út rất lãng tử nhưng đôi khi cũng không kém phần quyến rũ. Bảo (Duy Khánh thủ vai) vừa xem cậu Út là mẹ, vừa xem là ba, vừa xem cậu Út là Cậu và vừa xem là bạn, vì tuổi của cả hai không quá xa nhau. Và cuối cùng, Cúc là ai? Cúc có chịu về hay không? Cúc có lí do gì mà không dám về quê 2 năm qua. “Cậu Út Cậu Con Cúc” sẽ cho khán giả câu trả lời, một câu chuyện vừa hài hước, vừa sâu sắc về tình cảm gia đình trong thời buổi dịch bệnh vào dịp Tết.",
     credit: "“Cuc's Uncle” © Huỳnh Lập / 17 Production."
   },
   {
-    yt: "aw6rLeAo4gk", title: "Cuc's Uncle 2", year: 2023,
+    yt: "vw9lxgqsuIs", trailer: "QFiU12j20UI", title: "Cuc's Uncle 2", year: 2023,
     episodes: [
-      { name: "Tập FULL", yt: "aw6rLeAo4gk" },
+      { name: "Tập FULL", yt: "vw9lxgqsuIs" },
       { name: "Ngoại Truyện", yt: "pFv43WykSWw" }
     ],
     min: 99, genre: "Hài hước, Tâm lý, Gia đình, Tình cảm",
@@ -226,7 +226,7 @@ const MOVIES = [
     credit: "“Cuc's Uncle 2” © Huỳnh Lập / 17 Production."
   },
   {
-    yt: "eNgBeQqgbKo", title: "Cuc's Uncle 3", year: 2024, min: 138, genre: "Hài hước, Tâm lý, Gia đình, Tình cảm",
+    yt: "eNgBeQqgbKo", trailer: "5mV7lcn7oRw", title: "Cuc's Uncle 3", year: 2024, min: 138, genre: "Hài hước, Tâm lý, Gia đình, Tình cảm",
     desc: "Câu chuyện kể về quá trình đi tìm giá trị bản thân của Cậu Út qua việc kiếm nhiều tiền với nhiều chông gai thử thách và vấp ngã. Cuối cùng cậu Út có nhận ra được giá trị của bản thân đối với gia đình hay không, có đủ điều kiện cưới Mợ Thơ hay không khi cả hai đang bị cấm cản. Bộ phim sẽ là tấm gương phản ánh rõ nét tâm lý chung của thể hệ trẻ trên con đường đi tìm giá trị bản thân trong xã hội khắc nghiệt này.",
     credit: "“Cuc's Uncle 3” © Huỳnh Lập / 17 Production."
   },
@@ -241,7 +241,7 @@ const MOVIES = [
     credit: "“Cuc's Uncle 5” © Huỳnh Lập / 17 Production."
   },
   {
-    yt: "kwYGEaZxrDc", trailer: "RT5agCvvDz8", title: "Gia đình Cục Súc", year: 2021,
+    yt: "kwYGEaZxrDc", trailer: "AOffM6HZxzU", teaser: "hzlqYCbUIuw", title: "Gia đình Cục Súc", year: 2021,
     episodes: [
       { name: "Tập 1", yt: "cVXTzkdGN90" },
       { name: "Tập 2", yt: "SWhv1p1_uUg" },
@@ -376,7 +376,7 @@ const MOVIES = [
     credit: "“Frieren: Beyond Journey's End” © Netflix."
   },
   {
-    trailer: "NIsXgYoHlB8", teaser: "qPSydet6BaI", title: "The Glory 2", totalEps: 8, year: 2022, runtime: "51-55 phút/tập", genre: "Chính kịch, Trả thù, Giật gân",
+    trailer: "NIsXgYoHlB8", teaser: "qPSydet6BaI", title: "The Glory 2", totalEps: 8, year: 2023, runtime: "51-55 phút/tập", genre: "Chính kịch, Trả thù, Giật gân",
     desc: "Một cựu nạn nhân của bạo lực học đường tìm cách trả thù những kẻ bắt nạt mình sau khi nhận công việc giáo viên chủ nhiệm tại trường tiểu học của con của kẻ bắt nạt.",
     credit: "“The Glory 2” © Netflix."
   },
@@ -600,7 +600,7 @@ const MOVIES = [
     credit: "“Blacklist” © GMMTV / GMM 25."
   },
   {
-    trailer: "VJTDTI_Tol8", title: "Payback", year: 2026, runtime: "43 phút/tập", genre: "Chính kịch, Lãng mạn, Báo th",
+    trailer: "VJTDTI_Tol8", title: "Payback", year: 2026, totalEps: 10, runtime: "43 phút/tập", genre: "Chính kịch, Lãng mạn, Báo thù",
     desc: "Chuyển thể từ webtoon nổi tiếng cùng tên của Hàn Quốc, kể về Sun – chàng trai giao hàng mang quá khứ đau thương quyết định dấn thân vào showbiz để trả thù người yêu cũ đã phản bội mình. Tại công ty giải trí, anh gặp gỡ và nảy sinh mối quan hệ phức tạp với vị giám đốc quyền lực Jay.",
     credit: "“Payback” © iQIYI."
   },
@@ -710,16 +710,16 @@ const MOVIES = [
   },
   {
     trailer: "Wndx_3B0lgc", teaser: "I1UxljDVUzk", title: "Our Sticky Love", year: 2026, totalEps: 12, runtime: "51-67 phút", genre: "Lãng mạn, Hài hước, Hài lãng mạn",
-    desc: "Trong khi truy tìm một băng đảng tội phạm Hàn Quốc do một ông trùm quyền lực cầm đầu, nữ công tố viên Go Eun-sae vướng vào một sự cố khiến cô bị mất trí nhớ ngược dòng . Sau đó, cô gặp Jang Tae-ha, một cựu vô địch quyền anh trẻ tuổi nay đã trở thành thành viên băng đảng và đang làm huấn luyện viên ở một thị trấn nhỏ. Tae-ha nhận ra Eun-sae là mối tình đầu của mình, nhưng vì cô không nhớ gì về quá khứ, anh ta giả vờ là bạn trai của cô để bảo vệ cô, dẫn đến việc cả hai chuyển đến sống chung.",
+    desc: "Trong khi truy tìm một băng đảng tội phạm Hàn Quốc do một ông trùm quyền lực cầm đầu, nữ công tố viên Go Eun-sae vướng vào một sự cố khiến cô bị mất trí nhớ ngược dòng. Sau đó, cô gặp Jang Tae-ha, một cựu vô địch quyền anh trẻ tuổi nay đã trở thành thành viên băng đảng và đang làm huấn luyện viên ở một thị trấn nhỏ. Tae-ha nhận ra Eun-sae là mối tình đầu của mình, nhưng vì cô không nhớ gì về quá khứ, anh ta giả vờ là bạn trai của cô để bảo vệ cô, dẫn đến việc cả hai chuyển đến sống chung.",
     credit: "“Our Sticky Love” © Netflix."
   },
   {
     trailer: "tPAHynPDHbo", title: "My Royal Nemesis", year: 2026, totalEps: 14, runtime: "70 phút", genre: "Lãng mạn, Giả tưởng, Hài lãng mạn",
-    desc: "Trong thời Joseon , Kang Dan-shim vươn lên từ xuất thân thấp kém để trở thành phi tần hạng nhất nhờ mưu mẹo chính trị. Bà nổi tiếng là một nhân vật tai tiếng trong triều đình. Thầm yêu Thái tử Cheongheon (Yi Hyeon), em trai của vua Anjong (Yi Jae), Dan-shim dính líu vào cuộc thanh trừng các đối thủ chính trị của Anjong. Vào năm thứ sáu triều đại của Anjong, nhà vua ra lệnh xử tử bà bằng thuốc độc, sayak.  Khi bà qua đời, một nghi lễ của thầy cúng trùng hợp với hiện tượng băng giá giữa mùa hè và nhật thực toàn phần.",
+    desc: "Trong thời Joseon, Kang Dan-shim vươn lên từ xuất thân thấp kém để trở thành phi tần hạng nhất nhờ mưu mẹo chính trị. Bà nổi tiếng là một nhân vật tai tiếng trong triều đình. Thầm yêu Thái tử Cheongheon (Yi Hyeon), em trai của vua Anjong (Yi Jae), Dan-shim dính líu vào cuộc thanh trừng các đối thủ chính trị của Anjong. Vào năm thứ sáu triều đại của Anjong, nhà vua ra lệnh xử tử bà bằng thuốc độc, sayak. Khi bà qua đời, một nghi lễ của thầy cúng trùng hợp với hiện tượng băng giá giữa mùa hè và nhật thực toàn phần.",
     credit: "“My Royal Nemesis” © Netflix / SBS TV."
   },
   {
-    trailer: "2W9wOtwEWE8", title: "We Are All Trying Here", year: 2026, totalEps: 12, runtime: "70 phút", genre: "Hài kịch đen, Đời thường, Tâm lý, Bi kịch",
+    trailer: "2W9wOtwEWE8", title: "We Are All Trying Here", year: 2026, totalEps: 12, runtime: "70 phút", genre: "Hài kịch đen, Đời sống, Tâm lý, Bi kịch",
     desc: "“Group of Eight” là một nhóm bạn làm phim quen nhau từ thời sinh viên năm nhất và năm cuối trong câu lạc bộ điện ảnh của trường đại học. Từ đó, họ đã xây dựng được sự nghiệp thành công trong ngành – tất cả trừ Hwang Dong-man. Một đạo diễn đầy tham vọng nhưng đã hai mươi năm chưa ra mắt phim nào. Để che giấu điều đó, anh ta thường xuyên lấn át mọi người trong các cuộc trò chuyện và đưa ra những lời chỉ trích gay gắt. Anh ta cố gắng đóng vai trò người hướng dẫn, nhưng những lời nói liên tục của anh ta khiến mọi người mệt mỏi. Hành vi này khiến bạn bè anh ta cảm thấy thất vọng. Mặc dù Hwang đang vật lộn với cảm giác thất bại của chính mình, bạn bè anh vẫn tiếp tục ủng hộ anh.",
     credit: "“We Are All Trying Here” © Netflix / JTBC."
   },
@@ -741,7 +741,12 @@ const MOVIES = [
   {
     trailer: "njsHoZ482PQ", title: "Detective Kien: The Golden Curse", year: 2027, min: 0, genre: "Trinh thám, Bí ẩn, Tâm lý, Chính kịch",
     desc: "Khi điều tra cái chết bí ẩn của một kỹ nữ tại tửu lầu Thanh Trúc, Thám tử Kiên (Quốc Huy) vô tình phát hiện một lời nguyền chết chóc gắn liền với một thỏi vàng cổ đang khiến kinh thành nhuốm máu.",
-    credit: "“Detective Kien: The Golden Curse” © Galaxy Studio."
+    credit: "“Detective Kien: The Golden Curse” © Galaxy Studio / Amazon Prime Video / 3388 Films."
+  },
+  {
+    trailer: "QiXNbEKF3U0", teaser: "foQAoNUWyr0", title: "Detective Kien: The Headless Horror", year: 2025, min: 131, genre: "Trinh thám, Bí ẩn, Giật gân, Kinh dị",
+    desc: "Lấy bối cảnh Việt Nam thời nhà Nguyễn khoảng 200 năm trước, Thám tử Kiên: Kỳ án không đầu theo chân công sai Kiên đến một ngôi làng miền núi hẻo lánh theo lời mời của bà Hai Mẫn để điều tra vụ mất tích bí ẩn của cô cháu gái tên Nga. Tại đây, Kiên vô tình bị cuốn vào chuỗi án mạng kinh hoàng với hàng loạt thi thể không đầu dạt bờ sông suốt nhiều năm, vốn bị người dân đồn thổi là do ác quỷ Ma Da báo oán. Phớt lờ sự thờ ơ của quan huyện địa phương và các lời đồn tâm linh, Kiên cùng Hai Mẫn tự mình lần theo manh mối, từng bước bóc tách những mâu thuẫn ngầm của các gia tộc trong làng để lật mở âm mưu thâm độc của con người ẩn sau bức màn ma quái.",
+    credit: "“Detective Kien: The Headless Horror” © Galaxy Studio / Amazon Prime Video / 3388 Films."
   },
   {
     trailer: "sejNoY-1BWc", teaser: "KSipDn7z3zw", title: "Inherit", year: 2026, min: 129, genre: "Kinh dị, Tâm linh",
@@ -749,7 +754,7 @@ const MOVIES = [
     credit: "“Inherit” © CJ HK Entertainment / CJ ENM Vietnam / Mockingbird Pictures."
   },
   {
-    trailer: "pTG-TmB6cE8", teaser: "pTG-TmB6cE8", title: "Case Closed: The Counterfeit Case of Ultra 30", year: 2027, min: 93, genre: "Hoạt hình, Trinh thám, Bí ẩn, Tội phạm",
+    trailer: "pTG-TmB6cE8", title: "Case Closed: The Counterfeit Case of Ultra 30", year: 2027, min: 93, genre: "Hoạt hình, Trinh thám, Bí ẩn, Tội phạm",
     desc: "Cả nước Nhật đang xôn xao trước sự kiện phát hành tờ tiền giấy mệnh giá 10.000 yên mẫu mới. Conan cùng Ran, tiến sĩ Agasa và Đội thám tử nhí có chuyến tham quan Nhà máy Nagano thuộc Cục In ấn Tiền tệ Nhật Bản.",
     credit: "“Case Closed: The Counterfeit Case of Ultra 30” © CJ CGV Việt Nam."
   },
@@ -765,7 +770,7 @@ const MOVIES = [
   },
   {
     trailer: "Qa5kFRxBkNw", teaser: "Di310WS8zLk", title: "Wednesday Addams", year: 2022, totalEps: 8, runtime: "48-60 phút", genre: "Hài kịch đen, Kinh dị, Siêu nhiên, Giả tưởng",
-    desc: "Wednesday bị đuổi khỏi trường trung học Nancy Reagan sau khi dùng cá piranha làm trọng thương kẻ bắt nạt em trai Pugsley của mình. Cô chuyển đến trường cũ của cha mẹ, Học viện Nevermore, một trường nội trú dành cho “những kẻ bị ruồng bỏ”, nằm ngoài Jericho, Vermont. Wednesday gặp gỡ và hình thành những mối quan hệ căng thẳng hoặc không chắc chắn với một số người ở trường mới, bao gồm Hiệu trưởng Weems, bạn cùng phòng người sói Enid Sinclair , quản lý ký túc xá Marilyn Thornhill, cư dân thị trấn Tyler Galpin và những người khác. Cô cũng phát hiện ra gián điệp của mình, một bàn tay không có thân thể biết suy nghĩ tên là Thing , và giành được lòng trung thành của hắn. Trong khi cố gắng trốn thoát khỏi trường, Wednesday suýt bị một bạn cùng lớp giết chết, người này viện dẫn một lời tiên tri rằng Wednesday sẽ phá hủy Nevermore. Để ngăn chặn nỗi sợ hãi lớn nhất của mình là phải chịu trách nhiệm cho điều gì đó khủng khiếp, Wednesday quyết định ở lại trường để điều tra các vụ giết người địa phương và lời tiên tri.",
+    desc: "Wednesday bị đuổi khỏi trường trung học Nancy Reagan sau khi dùng cá piranha làm trọng thương kẻ bắt nạt em trai Pugsley của mình. Cô chuyển đến trường cũ của cha mẹ, Học viện Nevermore, một trường nội trú dành cho “những kẻ bị ruồng bỏ”, nằm ngoài Jericho, Vermont. Wednesday gặp gỡ và hình thành những mối quan hệ căng thẳng hoặc không chắc chắn với một số người ở trường mới, bao gồm Hiệu trưởng Weems, bạn cùng phòng người sói Enid Sinclair, quản lý ký túc xá Marilyn Thornhill, cư dân thị trấn Tyler Galpin và những người khác. Cô cũng phát hiện ra gián điệp của mình, một bàn tay không có thân thể biết suy nghĩ tên là Thing, và giành được lòng trung thành của hắn. Trong khi cố gắng trốn thoát khỏi trường, Wednesday suýt bị một bạn cùng lớp giết chết, người này viện dẫn một lời tiên tri rằng Wednesday sẽ phá hủy Nevermore. Để ngăn chặn nỗi sợ hãi lớn nhất của mình là phải chịu trách nhiệm cho điều gì đó khủng khiếp, Wednesday quyết định ở lại trường để điều tra các vụ giết người địa phương và lời tiên tri.",
     credit: "“Wednesday Addams” © Netflix."
   },
   {
@@ -774,15 +779,382 @@ const MOVIES = [
     credit: "“Wednesday: Season 2” © Netflix."
   },
   {
-    trailer: "2fl7lk4EC2c", title: "Under the Queen's Umbrella", year: 2026, totalEps: 16, runtime: "73 phút", genre: "Hài kịch đen, Hư cấu, Lịch sử",
+    trailer: "2fl7lk4EC2c", title: "Under the Queen's Umbrella", year: 2022, totalEps: 16, runtime: "73 phút", genre: "Hài kịch đen, Hư cấu, Lịch sử",
     desc: "Phim lấy bối cảnh một giai đoạn giả tưởng trong triều đại Joseon, theo chân Trung điện nương nương (do Kim Hye-soo thủ vai) trong hành trình cố gắng rèn giũa các con của bà là những vị Đại quân từ những kẻ chuyên gây rắc rối trở thành những ứng cử viên sáng giá cho ngôi vị Thế tử.",
     credit: "“Under the Queen's Umbrella” © Netflix / tvN."
   },
-  //367 - THÊM DESCRIPTIONS//
+  {
+    trailer: "cBq6p5lMxvg", title: "Pluto", year: 2024, yearText: "2024 - 2025",
+    episodes: [
+      { name: "Tập 1 [1/4]", yt: "dObc3WRi6TU" },
+      { name: "Tập 1 [2/4]", yt: "R917TJeA-c4" },
+      { name: "Tập 1 [3/4]", yt: "kNgQ_BdQovQ" },
+      { name: "Tập 1 [4/4]", yt: "8vc0dR-RzzM" },
+      { name: "Tập 2 [1/4]", yt: "vTyujSvkj-U" },
+      { name: "Tập 2 [2/4]", yt: "YHIlgMAROUo" },
+      { name: "Tập 2 [3/4]", yt: "KRv6_ERKxQ0" },
+      { name: "Tập 2 [4/4]", yt: "ySm3SWfgVxQ" },
+      { name: "Tập 3 [1/4]", yt: "gRJ0Sta8a7M" },
+      { name: "Tập 3 [2/4]", yt: "y48VBVL9WCg" },
+      { name: "Tập 3 [3/4]", yt: "GlfTc0zptuw" },
+      { name: "Tập 3 [4/4]", yt: "_g-irx8fNIQ" },
+      { name: "Tập 4 [1/4]", yt: "-oaTxC9wY6A" },
+      { name: "Tập 4 [2/4]", yt: "ZEzr6RE7QK0" },
+      { name: "Tập 4 [3/4]", yt: "wvEaAqQ_YY4" },
+      { name: "Tập 4 [4/4]", yt: "oujCbMwDkW8" },
+      { name: "Tập 5 [1/4]", yt: "Ae_0oz7jxVc" },
+      { name: "Tập 5 [2/4]", yt: "Ej4siaZz9t8" },
+      { name: "Tập 5 [3/4]", yt: "64tKe5JbM4s" },
+      { name: "Tập 5 [4/4]", yt: "ct98x2A1szg" },
+      { name: "Tập 6 [1/4]", yt: "cpoStplMTsY" },
+      { name: "Tập 6 [2/4]", yt: "OFoFQOFqVXw" },
+      { name: "Tập 6 [3/4]", yt: "AoCYvUdPpbw" },
+      { name: "Tập 6 [4/4]", yt: "8LNJlT8maCA" },
+      { name: "Tập 7 [1/4]", yt: "D1MJSvbKZBc" },
+      { name: "Tập 7 [2/4]", yt: "KSdCQaQzb18" },
+      { name: "Tập 7 [3/4]", yt: "RCAXPJmuvuU" },
+      { name: "Tập 7 [4/4]", yt: "LyjElHtHdpA" },
+      { name: "Tập 8 [1/4]", yt: "Yq0fM6JhAHw" },
+      { name: "Tập 8 [2/4]", yt: "mU8hthsa2j0" },
+      { name: "Tập 8 [3/4]", yt: "ASGBRtv6TGI" },
+      { name: "Tập 8 [4/4]", yt: "n6PlV7Wi0lM" },
+      { name: "Tập 9 [1/4]", yt: "VXm8zPxC67I" },
+      { name: "Tập 9 [2/4]", yt: "bl4cDPzp4Xg" },
+      { name: "Tập 9 [3/4]", yt: "nE-nFeplq1c" },
+      { name: "Tập 9 [4/4]", yt: "NuyBNTu6ZgY" },
+      { name: "Tập 10 [1/4]", yt: "avVjQtZecEs" },
+      { name: "Tập 10 [2/4]", yt: "UqrvgCN6DU8" },
+      { name: "Tập 10 [3/4]", yt: "RIwgZHTZtaw" },
+      { name: "Tập 10 [4/4]", yt: "r7r6siKq5R0" },
+      { name: "Tập 11 [1/4]", yt: "zRlp_ZAFQZU" },
+      { name: "Tập 11 [2/4]", yt: "lrjXhDzziJc" },
+      { name: "Tập 11 [3/4]", yt: "cwaLsG_ngyU" },
+      { name: "Tập 11 [4/4]", yt: "Ala-dlpnxTY" },
+      { name: "Tập 12 [1/4]", yt: "B9AeWzwZnsA" },
+      { name: "Tập 12 [2/4]", yt: "y0x-k7nKuGM" },
+      { name: "Tập 12 [3/4]", yt: "lX5cSFWasbU" },
+      { name: "Tập 12 [4/4]", yt: "YTCxPAR5yiQ" }
+    ],
+    totalEps: 12, runtime: "55 phút", genre: "Lãng mạn, Chính kịch, Ngược tâm, Bí ẩn",
+    desc: "Ai-oon buộc phải chia tay với May, bạn gái của chị gái song sinh Oaboom, theo yêu cầu cuối cùng của Oaboom trước khi cô gặp tai nạn vào ngày cưới. Tuy nhiên, khi Ai-oon gặp May, cô nhận ra rằng May bị mù. Hơn nữa, nụ hôn của May khiến trái tim Ai-oon rung động theo những cách mà cô chưa từng cảm nhận trước đây. Tất cả điều này khiến Ai-oon từ chối chia tay với cô ấy, thay vào đó bày tỏ tình yêu của mình và giả vờ là chị gái song sinh giống hệt của cô ấy. Vấn đề này sẽ không đơn giản, vì mối quan hệ này bắt đầu bằng sự lừa dối.",
+    credit: "“Pluto” © GMMTV / GMM 25 / Viu."
+  },
+  {
+    trailer: "mdOlxH11WnQ", title: "23.5", year: 2024,
+    episodes: [
+      { name: "Tập 1 [1/4]", yt: "" },
+      { name: "Tập 1 [2/4]", yt: "" },
+      { name: "Tập 1 [3/4]", yt: "" },
+      { name: "Tập 1 [4/4]", yt: "" },
+      { name: "Tập 2 [1/4]", yt: "" },
+      { name: "Tập 2 [2/4]", yt: "" },
+      { name: "Tập 2 [3/4]", yt: "" },
+      { name: "Tập 2 [4/4]", yt: "" },
+      { name: "Tập 3 [1/4]", yt: "" },
+      { name: "Tập 3 [2/4]", yt: "" },
+      { name: "Tập 3 [3/4]", yt: "" },
+      { name: "Tập 3 [4/4]", yt: "" },
+      { name: "Tập 4 [1/4]", yt: "" },
+      { name: "Tập 4 [2/4]", yt: "" },
+      { name: "Tập 4 [3/4]", yt: "" },
+      { name: "Tập 4 [4/4]", yt: "" },
+      { name: "Tập 5 [1/4]", yt: "" },
+      { name: "Tập 5 [2/4]", yt: "" },
+      { name: "Tập 5 [3/4]", yt: "" },
+      { name: "Tập 5 [4/4]", yt: "" },
+      { name: "Tập 6 [1/4]", yt: "" },
+      { name: "Tập 6 [2/4]", yt: "" },
+      { name: "Tập 6 [3/4]", yt: "" },
+      { name: "Tập 6 [4/4]", yt: "" },
+      { name: "Tập 7 [1/4]", yt: "" },
+      { name: "Tập 7 [2/4]", yt: "" },
+      { name: "Tập 7 [3/4]", yt: "" },
+      { name: "Tập 7 [4/4]", yt: "" },
+      { name: "Tập 8 [1/4]", yt: "" },
+      { name: "Tập 8 [2/4]", yt: "" },
+      { name: "Tập 8 [3/4]", yt: "" },
+      { name: "Tập 8 [4/4]", yt: "" },
+      { name: "Tập 9 [1/4]", yt: "" },
+      { name: "Tập 9 [2/4]", yt: "" },
+      { name: "Tập 9 [3/4]", yt: "" },
+      { name: "Tập 9 [4/4]", yt: "" },
+      { name: "Tập 10 [1/4]", yt: "" },
+      { name: "Tập 10 [2/4]", yt: "" },
+      { name: "Tập 10 [3/4]", yt: "" },
+      { name: "Tập 10 [4/4]", yt: "" },
+      { name: "Tập 11 [1/4]", yt: "" },
+      { name: "Tập 11 [2/4]", yt: "" },
+      { name: "Tập 11 [3/4]", yt: "" },
+      { name: "Tập 11 [4/4]", yt: "" },
+      { name: "Tập 12 [1/4]", yt: "" },
+      { name: "Tập 12 [2/4]", yt: "" },
+      { name: "Tập 12 [3/4]", yt: "" },
+      { name: "Tập 12 [4/4]", yt: "" },
+      { name: "Tập Đặc Biệt [1/4] | 23.5 Special (Khi Trái Đất Bắt Đầu Nghiêng 23.5 Độ)", yt: "QoI3f44_LuE" },
+      { name: "Tập Đặc Biệt [2/4] | 23.5 Special (Khi Trái Đất Bắt Đầu Nghiêng 23.5 Độ)", yt: "aREJIxEfov8" },
+      { name: "Tập Đặc Biệt [3/4] | 23.5 Special (Khi Trái Đất Bắt Đầu Nghiêng 23.5 Độ)", yt: "4L9nVvZb8VM" },
+      { name: "Tập Đặc Biệt [4/4] | 23.5 Special (Khi Trái Đất Bắt Đầu Nghiêng 23.5 Độ)", yt: "XD5C177zLBg" }
+    ],
+    totalEps: 12, runtime: "45 phút", genre: "Lãng mạn, Hài lãng mạn",
+    desc: "Ongsa bắt đầu cuộc sống trung học mới với tư cách là một học sinh chuyển trường vụng về, nhưng mọi thứ nhanh chóng thay đổi khi Ongsa sử dụng tên Instagram là Earth để nói chuyện với bạn cùng lớp Sun, một trong những cô gái nổi tiếng nhất trường. Tuy nhiên, tên người dùng của Ongsa khiến Sun tin rằng cô ấy đang nói chuyện với một chàng trai. Không muốn bỏ lỡ cơ hội tiếp tục nói chuyện với Sun, Ongsa giữ kín danh tính của mình và tiếp tục sử dụng tên Earth.",
+    credit: "“23.5” © GMMTV / GMM 25 / Netflix."
+  },
+  {
+    trailer: "P2YZ7d1aI6k", title: "Whale Store xoxo", year: 2025,
+    episodes: [
+      { name: "Tập 1 [1/4]", yt: "" },
+      { name: "Tập 1 [2/4]", yt: "" },
+      { name: "Tập 1 [3/4]", yt: "" },
+      { name: "Tập 1 [4/4]", yt: "" },
+      { name: "Tập 2 [1/4]", yt: "" },
+      { name: "Tập 2 [2/4]", yt: "" },
+      { name: "Tập 2 [3/4]", yt: "" },
+      { name: "Tập 2 [4/4]", yt: "" },
+      { name: "Tập 3 [1/4]", yt: "" },
+      { name: "Tập 3 [2/4]", yt: "" },
+      { name: "Tập 3 [3/4]", yt: "" },
+      { name: "Tập 3 [4/4]", yt: "" },
+      { name: "Tập 4 [1/4]", yt: "" },
+      { name: "Tập 4 [2/4]", yt: "" },
+      { name: "Tập 4 [3/4]", yt: "" },
+      { name: "Tập 4 [4/4]", yt: "" },
+      { name: "Tập 5 [1/4]", yt: "" },
+      { name: "Tập 5 [2/4]", yt: "" },
+      { name: "Tập 5 [3/4]", yt: "" },
+      { name: "Tập 5 [4/4]", yt: "" },
+      { name: "Tập 6 [1/4]", yt: "" },
+      { name: "Tập 6 [2/4]", yt: "" },
+      { name: "Tập 6 [3/4]", yt: "" },
+      { name: "Tập 6 [4/4]", yt: "" },
+      { name: "Tập 7 [1/4]", yt: "" },
+      { name: "Tập 7 [2/4]", yt: "" },
+      { name: "Tập 7 [3/4]", yt: "" },
+      { name: "Tập 7 [4/4]", yt: "" },
+      { name: "Tập 8 [1/4]", yt: "" },
+      { name: "Tập 8 [2/4]", yt: "" },
+      { name: "Tập 8 [3/4]", yt: "" },
+      { name: "Tập 8 [4/4]", yt: "" },
+      { name: "Tập 9 [1/4]", yt: "" },
+      { name: "Tập 9 [2/4]", yt: "" },
+      { name: "Tập 9 [3/4]", yt: "" },
+      { name: "Tập 9 [4/4]", yt: "" },
+      { name: "Tập 10 [1/4]", yt: "" },
+      { name: "Tập 10 [2/4]", yt: "" },
+      { name: "Tập 10 [3/4]", yt: "" },
+      { name: "Tập 10 [4/4]", yt: "" },
+      { name: "Tập Đặc Biệt [1/4] | Whale Store xoxo Special: First Day Opening the Store", yt: "HOJhDiWvQN8" },
+      { name: "Tập Đặc Biệt [2/4] | Whale Store xoxo Special: First Day Opening the Store", yt: "1BV7N9KZayE" },
+      { name: "Tập Đặc Biệt [3/4] | Whale Store xoxo Special: First Day Opening the Store", yt: "MNMiNF-WglA" },
+      { name: "Tập Đặc Biệt [4/4] | Whale Store xoxo Special: First Day Opening the Store", yt: "ZYIgyjauxPk" }
+    ],
+    totalEps: 10, runtime: "50 phút", genre: "Lãng mạn, Hài lãng mạn",
+    desc: "Khi trời mưa thì mưa như trút nước. Wan cảm thấy buồn bã sau khi bị ông chủ sa thải và cha cô qua đời vì đau tim. Kết quả là, cô thừa kế cửa hàng tạp hóa đang gặp khó khăn của cha mình. Một ngày nọ, cô gặp Maewnam, một khách hàng quen thuộc quyến rũ, đang cầm nửa cốc mì với một mẩu giấy ghi: “Giao cho khách lúc 11 giờ đêm.” Wan bối rối, ai lại đến cửa hàng tạp hóa vào giờ đó? Sau này, khách hàng đó được tiết lộ là Maewnam. Hơn nữa, Wan lại chính là mối tình đầu của Maewnam! Sau đó, Maewnam bắt đầu tiếp cận Wan một lần nữa như thể không còn ngày mai. Hành động của cô cuối cùng cũng đến tai bạn bè của Maewnam, Tonnam và Chompoo. Mỗi khi Maewnam kể cho họ nghe về Wan, hai người thường có ý kiến ​​rất trái ngược nhau, vì gia đình của Maewnam có một công việc kinh doanh có thể đe dọa cửa hàng của Wan. Sau tất cả, Maewnam phải làm mọi thứ có thể để giành được trái tim của Wan.",
+    credit: "“Whale Store xoxo” © GMMTV / GMM 25 / Netflix."
+  },
+  {
+    trailer: "E2KFC2etiWc", title: "Us", year: 2027,
+    episodes: [
+      { name: "Tập 1 [1/4]", yt: "" },
+      { name: "Tập 1 [2/4]", yt: "" },
+      { name: "Tập 1 [3/4]", yt: "" },
+      { name: "Tập 1 [4/4]", yt: "" },
+      { name: "Tập 2 [1/4]", yt: "" },
+      { name: "Tập 2 [2/4]", yt: "" },
+      { name: "Tập 2 [3/4]", yt: "" },
+      { name: "Tập 2 [4/4]", yt: "" },
+      { name: "Tập 3 [1/4]", yt: "" },
+      { name: "Tập 3 [2/4]", yt: "" },
+      { name: "Tập 3 [3/4]", yt: "" },
+      { name: "Tập 3 [4/4]", yt: "" },
+      { name: "Tập 4 [1/4]", yt: "" },
+      { name: "Tập 4 [2/4]", yt: "" },
+      { name: "Tập 4 [3/4]", yt: "" },
+      { name: "Tập 4 [4/4]", yt: "" },
+      { name: "Tập 5 [1/4]", yt: "" },
+      { name: "Tập 5 [2/4]", yt: "" },
+      { name: "Tập 5 [3/4]", yt: "" },
+      { name: "Tập 5 [4/4]", yt: "" },
+      { name: "Tập 6 [1/4]", yt: "" },
+      { name: "Tập 6 [2/4]", yt: "" },
+      { name: "Tập 6 [3/4]", yt: "" },
+      { name: "Tập 6 [4/4]", yt: "" },
+      { name: "Tập 7 [1/4]", yt: "" },
+      { name: "Tập 7 [2/4]", yt: "" },
+      { name: "Tập 7 [3/4]", yt: "" },
+      { name: "Tập 7 [4/4]", yt: "" },
+      { name: "Tập 8 [1/4]", yt: "" },
+      { name: "Tập 8 [2/4]", yt: "" },
+      { name: "Tập 8 [3/4]", yt: "" },
+      { name: "Tập 8 [4/4]", yt: "" },
+      { name: "Tập 9 [1/4]", yt: "" },
+      { name: "Tập 9 [2/4]", yt: "" },
+      { name: "Tập 9 [3/4]", yt: "" },
+      { name: "Tập 9 [4/4]", yt: "" },
+      { name: "Tập 10 [1/4]", yt: "" },
+      { name: "Tập 10 [2/4]", yt: "" },
+      { name: "Tập 10 [3/4]", yt: "" },
+      { name: "Tập 10 [4/4]", yt: "" },
+      { name: "Tập 11 [1/4]", yt: "" },
+      { name: "Tập 11 [2/4]", yt: "" },
+      { name: "Tập 11 [3/4]", yt: "" },
+      { name: "Tập 11 [4/4]", yt: "" },
+      { name: "Tập 12 [1/4]", yt: "" },
+      { name: "Tập 12 [2/4]", yt: "" },
+      { name: "Tập 12 [3/4]", yt: "" },
+      { name: "Tập 12 [4/4]", yt: "" },
+      { name: "Tập The Story of Us [1/4] | Us Special Episode", yt: "GcZ6rI98sUs" },
+      { name: "Tập The Story of Us [2/4] | Us Special Episode", yt: "P96yNIgH3OI" },
+      { name: "Tập The Story of Us [3/4] | Us Special Episode", yt: "xVN_6ZXe9uM" },
+      { name: "Tập The Story of Us [4/4] | Us Special Episode", yt: "2ceZY4cOJSA" }
+    ],
+    totalEps: 12, runtime: "50-76 phút", genre: "Lãng mạn, Chính kịch",
+    desc: "Để thoát khỏi người cha kiểm soát, Dokrak (Pattraphus Borattasuwan), 19 tuổi, chọn sống một mình và nghỉ học một năm sau khi tốt nghiệp trung học. Cô bắt đầu làm việc bán thời gian tại một quán cà phê trong phòng trưng bày tranh “Art & Us”, nơi cô gặp Pam (Thasorn Klinnium), 22 tuổi, một sinh viên nha khoa thường xuyên lui tới quán cà phê. Điều này cho phép Dokrak làm quen với Pam và thầm ngưỡng mộ cô ấy. Cho đến khi Kawi (Harit Cheewagaroon), anh trai của Dokrak, 27 tuổi, một sinh viên y khoa, tình cờ gặp Pam và yêu cô ngay từ cái nhìn đầu tiên. Kawi nhờ Dokrak làm mai mối giữa anh và Pam. Điều này buộc Dokrak phải kìm nén tình cảm của mình vì cô biết mình không thể yêu bạn gái của anh trai mình. Cuối cùng, tình yêu của Dokrak dành cho Pam sẽ tiếp diễn như thế nào?",
+    credit: "“Us” © GMMTV / GMM 25."
+  },
+  {
+    trailer: "4K__c9385LE", title: "Enemies With Benefits", year: 2026,
+    episodes: [
+      { name: "Tập 1 [1/4]", yt: "" },
+      { name: "Tập 1 [2/4]", yt: "" },
+      { name: "Tập 1 [3/4]", yt: "" },
+      { name: "Tập 1 [4/4]", yt: "" },
+      { name: "Tập 2 [1/4]", yt: "" },
+      { name: "Tập 2 [2/4]", yt: "" },
+      { name: "Tập 2 [3/4]", yt: "" },
+      { name: "Tập 2 [4/4]", yt: "" },
+      { name: "Tập 3 [1/4]", yt: "" },
+      { name: "Tập 3 [2/4]", yt: "" },
+      { name: "Tập 3 [3/4]", yt: "" },
+      { name: "Tập 3 [4/4]", yt: "" },
+      { name: "Tập 4 [1/4]", yt: "" },
+      { name: "Tập 4 [2/4]", yt: "" },
+      { name: "Tập 4 [3/4]", yt: "" },
+      { name: "Tập 4 [4/4]", yt: "" },
+      { name: "Tập 5 [1/4]", yt: "" },
+      { name: "Tập 5 [2/4]", yt: "" },
+      { name: "Tập 5 [3/4]", yt: "" },
+      { name: "Tập 5 [4/4]", yt: "" },
+      { name: "Tập 6 [1/4]", yt: "" },
+      { name: "Tập 6 [2/4]", yt: "" },
+      { name: "Tập 6 [3/4]", yt: "" },
+      { name: "Tập 6 [4/4]", yt: "" },
+      { name: "Tập 7 [1/4]", yt: "" },
+      { name: "Tập 7 [2/4]", yt: "" },
+      { name: "Tập 7 [3/4]", yt: "" },
+      { name: "Tập 7 [4/4]", yt: "" },
+      { name: "Tập 8 [1/4]", yt: "" },
+      { name: "Tập 8 [2/4]", yt: "" },
+      { name: "Tập 8 [3/4]", yt: "" },
+      { name: "Tập 8 [4/4]", yt: "" },
+      { name: "Tập 9 [1/4]", yt: "" },
+      { name: "Tập 9 [2/4]", yt: "" },
+      { name: "Tập 9 [3/4]", yt: "" },
+      { name: "Tập 9 [4/4]", yt: "" },
+      { name: "Tập 10 [1/4]", yt: "" },
+      { name: "Tập 10 [2/4]", yt: "" },
+      { name: "Tập 10 [3/4]", yt: "" },
+      { name: "Tập 10 [4/4]", yt: "" },
+      { name: "Tập 11 [1/4] | Married to My Enemy", yt: "Q7Swbt7IsjI" }
+    ],
+    totalEps: 11, runtime: "45-55 phút", genre: "Lãng mạn, Hài hước, Hài lãng mạn",
+    desc: "Lal (Ployshompoo Supasap), Trưởng phòng Kinh doanh, luôn cố gắng vượt mặt Wine (JingJing Yu), Trưởng phòng Kế toán, người hoàn toàn trái ngược với cô và nổi tiếng với thái độ tàn nhẫn. Sau một số tình huống dẫn họ đến một thỏa thuận “bạn bè có lợi ích” bí mật, cả hai phải giả vờ là kẻ thù để che giấu mối quan hệ khỏi đồng nghiệp. Tuy nhiên, sự thân thiết của họ cuối cùng phát triển thành một tình yêu bất ngờ.",
+    credit: "“Enemies With Benefits” © GMMTV / GMM 25 / OneD."
+  },
+  //367 - THÊM DESCRIPTIONS - NHỮNG PHIM CHƯA RA MẮT CỦA GMMTVNEXT//
   {
     trailer: "59xj48qtdJU", title: "Be Mine", year: 2027, totalEps: 0, runtime: "00 phút", genre: "Lãng mạn, Chính kịch",
     desc: "",
     credit: "“Be Mine” © GMMTV / GMM 25."
+  },
+  {
+    trailer: "5ZxEKVDFuV8", title: "Love's Echoes", year: 2027, totalEps: 0, runtime: "00 phút", genre: "Lãng mạn, Chính kịch",
+    desc: "",
+    credit: "“Love's Echoes” © GMMTV / GMM 25."
+  },
+  {
+    trailer: "gniuiRNJh10", title: "Wish upon a star", year: 2027, totalEps: 0, runtime: "00 phút", genre: "Lãng mạn, Chính kịch, Tâm lý, Kỳ ảo",
+    desc: "",
+    credit: "“Wish upon a star” © GMMTV / GMM 25."
+  },
+  {
+    trailer: "30LfbsWHCW4", title: "Ditto", year: 2027, totalEps: 0, runtime: "00 phút", genre: "Lãng mạn, Chính kịch, Chữa lành",
+    desc: "",
+    credit: "“Ditto” © GMMTV / GMM 25."
+  },
+  {
+    trailer: "DP6moz0WjXg", title: "Cherish", year: 2027, totalEps: 0, runtime: "00 phút", genre: "Lãng mạn, Chính kịch, Bí ẩn, Tâm lý",
+    desc: "",
+    credit: "“Cherish” © GMMTV / GMM 25."
+  },
+  {
+    trailer: "-1jb8AVZOro", title: "Above Her Class", year: 2027, totalEps: 0, runtime: "00 phút", genre: "Lãng mạn, Chính kịch, Hài hước, Hài lãng mạn",
+    desc: "",
+    credit: "“Above Her Class” © GMMTV / GMM 25."
+  },
+  {
+    trailer: "oELD3rBjA0k", title: "Kiss me, Stranger", year: 2027, totalEps: 0, runtime: "00 phút", genre: "Lãng mạn, Chính kịch, Hài hước, Hài lãng mạn",
+    desc: "",
+    credit: "“Kiss me, Stranger” © GMMTV / GMM 25."
+  },
+  {
+    trailer: "TtMyOQrVHGE", title: "Lost in your eyes", year: 2027, totalEps: 0, runtime: "00 phút", genre: "Lãng mạn, Chính kịch, Hành động, Giật gân",
+    desc: "",
+    credit: "“Lost in your eyes” © GMMTV / GMM 25."
+  },
+  {
+    trailer: "OVggdEwHBaU", title: "Pie and the 7 Witches", year: 2027, totalEps: 0, runtime: "00 phút", genre: "Lãng mạn, Hài hước, Siêu nhiên, Học đường",
+    desc: "",
+    credit: "“Pie and the 7 Witches” © GMMTV / GMM 25."
+  },
+  {
+    trailer: "VkvBxxLEnCY", title: "Shooting Stars", year: 2027, totalEps: 0, runtime: "00 phút", genre: "Lãng mạn, Hài hước, Giải trí",
+    desc: "",
+    credit: "“Shooting Stars” © GMMTV / GMM 25."
+  },
+  {
+    trailer: "StQ47CcKciE", title: "Safety Flirt", year: 2027, totalEps: 0, runtime: "00 phút", genre: "Lãng mạn, Chính kịch, Hài hước, Công sở",
+    desc: "",
+    credit: "“Safety Flirt” © GMMTV / GMM 25."
+  },
+  {
+    trailer: "6uVfmIS6Z8g", title: "Beyond You", year: 2027, totalEps: 0, runtime: "00 phút", genre: "Lãng mạn, Chính kịch, Oan gia ngõ hẹp, Ngược tâm",
+    desc: "",
+    credit: "“Beyond You” © GMMTV / GMM 25."
+  },
+  {
+    trailer: "7-IoE3BUu_U", title: "MY BEAUTIFUL ENEMY", year: 2027, totalEps: 0, runtime: "00 phút", genre: "Lãng mạn, Chính kịch, Hài hước, Oan gia ngõ hẹp",
+    desc: "",
+    credit: "“MY BEAUTIFUL ENEMY” © GMMTV / GMM 25."
+  },
+  {
+    trailer: "eWlG6hutX8g", title: "HiGH & LOW Born to be High", year: 0, totalEps: 0, runtime: "00 phút", genre: "Hành động, Chính kịch, Tội phạm, Thanh xuân",
+    desc: "",
+    credit: "“HiGH & LOW Born to be High” © GMMTV / GMM 25."
+  },
+  {
+    trailer: "saEbjLgBHko", title: "ITAEWON CLASS THAI EDITION", year: 2027, totalEps: 0, runtime: "00 phút", genre: "Lãng mạn, Chính kịch, Trả thù, Thanh xuân",
+    desc: "",
+    credit: "“ITAEWON CLASS THAI EDITION” © GMMTV / GMM 25."
+  },
+  {
+    trailer: "FxvRdxaojSI", title: "Blueprint", year: 2027, totalEps: 0, runtime: "00 phút", genre: "Đồng đội, Chính kịch, Thể thao",
+    desc: "",
+    credit: "“Blueprint” © GMMTV / GMM 25."
+  },
+  {
+    trailer: "J5Ac57cHoFY", title: "The Jigsoul", year: 2027, totalEps: 0, runtime: "00 phút", genre: "Lãng mạn, Chính kịch, Hài lãng mạn, Truyền hình thực tế",
+    desc: "",
+    credit: "“The Jigsoul” © GMMTV / GMM 25."
+  },
+  {
+    trailer: "NFFWV0X4i_c", title: "Bake Love Feeling", year: 2027, totalEps: 0, runtime: "00 phút", genre: "Lãng mạn, Chính kịch, Chữa lành",
+    desc: "Cheese (Rattanawadee Wongthong), một thợ làm bánh trẻ tuổi điều hành cửa hàng của riêng mình, sống một cuộc sống giản dị nhưng mãn nguyện cho đến khi cô bị một đối thủ kiện đòi 5 triệu baht vì tội ăn cắp công thức. Tuyệt vọng tìm kiếm sự giúp đỡ, cô được người bạn thân giới thiệu với Noey (Benyapa Jeenprasom), một luật sư trẻ tuổi và bất bại. Quyết tâm không để bị lợi dụng, Cheese bắt đầu học luật cùng với Noey trong khi họ chuẩn bị bào chữa cho cô. Khi cả hai dành nhiều thời gian bên nhau hơn, mối quan hệ chuyên nghiệp giữa họ dần dần phát triển thành một mối quan hệ lãng mạn.",
+    credit: "“Bake Love Feeling” © GMMTV / GMM 25."
+  },
+  {
+    trailer: "OXfExloO350", title: "Her", year: 2027, totalEps: 0, runtime: "00 phút", genre: "Lãng mạn, Chính kịch, Ngược tâm",
+    desc: "",
+    credit: "“Her” © GMMTV / GMM 25."
   },
   // <<< HẾT DANH SÁCH PHIM (dòng dưới là dấu đóng danh sách, đừng xóa) >>>
 ];
@@ -803,13 +1175,13 @@ const EXTRA = {
   "Sprite Fright": { country: "Hà Lan", type: "le", score: 7.5 }, "Coffee Run": { country: "Hà Lan", type: "le", score: 7.1 }, "The Daily Dweebs": { country: "Hà Lan", type: "le", score: 6.4, quality: "8K" },
   "Agent 327: Operation Barbershop": { country: "Hà Lan", type: "le", score: 6.9 }, "Caminandes 3: Llamigos": { country: "Hà Lan", type: "le", score: 6.9 }, "Glass Half ": { country: "Hà Lan", type: "le", score: 6.9 },
   "Tantara": { country: "Hàn Quốc", type: "bo", score: 8.1 }, "Boyfriend on Demand": { country: "Hàn Quốc", type: "bo", score: 7.3 }, "Perfect Crown": { country: "Hàn Quốc", type: "bo", score: 7.8 },
-  "The Ancestral Home": { country: "Việt Nam", type: "le", score: 6.8 }, "Hem Cut": { country: "Việt Nam", type: "bo" }, "Dad, I'm Sorry": { country: "Việt Nam", type: "bo", score: 6.6 },
+  "The Ancestral Home": { country: "Việt Nam", type: "le", score: 6.8 }, "Hẻm Cụt": { country: "Việt Nam", type: "bo" }, "Dad, I'm Sorry": { country: "Việt Nam", type: "bo", score: 6.6 },
   "Cuc's Uncle": { country: "Việt Nam", type: "le" }, "Cuc's Uncle 2": { country: "Việt Nam", type: "le" }, "Cuc's Uncle 3": { country: "Việt Nam", type: "le" },
   "Cuc's Uncle 4": { country: "Việt Nam", type: "le" }, "Cuc's Uncle 5": { country: "Việt Nam", type: "le" }, "Bunnie!!": { country: "Việt Nam", type: "le", score: 5.6 },
   "Mai": { country: "Việt Nam", type: "le", score: 6.9 }, "Gia đình Cục Súc": { country: "Việt Nam", type: "bo" }, "Gia đình Cục Súc đón Tết 2026": { country: "Việt Nam", type: "le" },
   "Gia đình Cục Súc 2": { country: "Việt Nam", type: "le" }, "Gia đình Cục Súc 3": { country: "Việt Nam", type: "le" }, "Gia đình Cục Súc đón Tết": { country: "Việt Nam", type: "le" },
   "Gia đình Cục Súc đón Tết 2": { country: "Việt Nam", type: "le" }, "The One Piece": { country: "Nhật Bản", type: "bo" }, "Swapped": { country: "Mỹ", type: "le", score: 7.2 },
-  "Castaway Diva": { country: "Hàn Quốc", type: "bo", score: 8.0 }, "Believer 2": { country: "Hàn Quốc", type: "bo", score: 5.6 }, "Strong Girl Nam-soon": { country: "Hàn Quốc", type: "bo", score: 6.6 },
+  "Castaway Diva": { country: "Hàn Quốc", type: "bo", score: 8.0 }, "Believer 2": { country: "Hàn Quốc", type: "le", score: 5.6 }, "Strong Girl Nam-soon": { country: "Hàn Quốc", type: "bo", score: 6.6 },
   "A Time Called You": { country: "Hàn Quốc", type: "bo", score: 8.0 }, "King the Land": { country: "Hàn Quốc", type: "bo", score: 5.9 }, "The Uncanny Counter 2": { country: "Hàn Quốc", type: "bo", score: 8.0 },
   "Unlocked": { country: "Hàn Quốc", type: "le", score: 6.5 }, "Extraordinary Attorney Woo": { country: "Hàn Quốc", type: "bo", score: 8.5 }, "My Liberation Notes": { country: "Hàn Quốc", type: "bo", score: 8.2 },
   "The Parades": { country: "Nhật Bản", type: "le", score: 6.7 }, "House of Ninjas": { country: "Nhật Bản", type: "bo", score: 7.1 }, "The Apothecary Diaries": { country: "Nhật Bản", type: "bo", score: 7.6 },
@@ -824,7 +1196,16 @@ const EXTRA = {
   "Dear X": { country: "Hàn Quốc", type: "bo", score: 7.6 }, "Head Over Heels": { country: "Hàn Quốc", type: "bo", score: 7.4 }, "Detective Kien: The Golden Curse": { country: "Việt Nam", type: "le" },
   "Inherit": { country: "Thái Lan", type: "le", score: 6.4 }, "Case Closed: The Counterfeit Case of Ultra 30": { country: "Nhật Bản", type: "le", score: 5.6 }, "Running Man Việt Nam 2026: Về Nhà": { country: "Việt Nam", type: "le" },
   "Running Man Việt Nam Mùa 3: Con Rối Tự Do": { country: "Việt Nam", type: "le" }, "Wednesday Addams": { country: "Mỹ", type: "bo", score: 8.0 }, "Wednesday: Season 2": { country: "Mỹ", type: "bo", score: 8.0 },
-  "Under the Queen's Umbrella": { country: "Hàn Quốc", type: "bo", score: 8.4 }, "Be Mine": { country: "Thái Lan", type: "bo" },
+  "Under the Queen's Umbrella": { country: "Hàn Quốc", type: "bo", score: 8.4 }, "Be Mine": { country: "Thái Lan", type: "bo" }, "Love's Echoes": { country: "Thái Lan", type: "bo" },
+  "Wish upon a star": { country: "Thái Lan", type: "bo" }, "Ditto": { country: "Thái Lan", type: "bo" }, "Cherish": { country: "Thái Lan", type: "bo" },
+  "Detective Kien: The Headless Horror": { country: "Việt Nam", type: "le", score: 6.5 }, "Above Her Class": { country: "Thái Lan", type: "bo" }, "Kiss me, Stranger": { country: "Thái Lan", type: "bo" },
+  "Lost in your eyes": { country: "Thái Lan", type: "bo" }, "Pie and the 7 Witches": { country: "Thái Lan", type: "bo" }, "Shooting Stars": { country: "Thái Lan", type: "bo" },
+  "HiGH & LOW Born to be High": { country: "Thái Lan", type: "bo" }, "ITAEWON CLASS THAI EDITION": { country: "Thái Lan", type: "bo" }, "MY BEAUTIFUL ENEMY": { country: "Thái Lan", type: "bo" },
+  "Blueprint": { country: "Thái Lan", type: "bo" }, "Beyond You": { country: "Thái Lan", type: "bo" }, "Safety Flirt": { country: "Thái Lan", type: "bo" },
+  "The Jigsoul": { country: "Thái Lan", type: "bo" }, "Bake Love Feeling": { country: "Thái Lan", type: "bo" }, "Her": { country: "Thái Lan", type: "bo" },
+  "Pluto": { country: "Thái Lan", type: "bo", score: 8.6 }, "23.5": { country: "Thái Lan", type: "bo", score: 8.2 }, "Whale Store xoxo": { country: "Thái Lan", type: "bo", score: 7.4 },
+  "Us": { country: "Thái Lan", type: "bo", score: 8.3 }, "Enemies With Benefits": { country: "Thái Lan", type: "bo", score: 8.7 },
+
 };
 
 // =====================================================================
@@ -899,4 +1280,10 @@ const VI_TITLES = {
   "Inherit": "Độc Phụ",
   "Case Closed: The Counterfeit Case of Ultra 30": "Thám Tử Lừng Danh Conan: Vụ Án Mạng Số 30",
   "Under the Queen's Umbrella": "Dưới bóng trung điện",
+  "Detective Kien: The Headless Horror": "Thám tử Kiên: Kỳ án không đầu",
+  "Pluto": "Chuyện Tình Sao Diêm Vương",
+  "23.5": "23.5 Độ Nghiêng Của Trái Đất",
+  "Whale Store xoxo": "Cửa Hàng Tạp Hóa Cá Voi",
+  "Us": "Chúng ta",
+  "Enemies With Benefits": "Kẻ Thù Có Lợi Ích"
 };
